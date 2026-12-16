@@ -1351,6 +1351,18 @@
   <!-- COMPLETE APPLICATION LOGIC (VERIFIED & ZERO-ERROR)                    -->
   <!-- ===================================================================== -->
   <script>
+    // =========================================================================
+    // ЦЕНТРАЛНА ПУБЛИЧНА КОНФИГУРАЦИЯ (Попълва се в Етап 2 и Етап 3)
+    // Постави своите публични ключове тук, за да работят за всички потребители:
+    // =========================================================================
+    window.BLSWIM_PUBLIC_CONFIG = {
+      supabaseUrl: '',       // напр. 'https://abcdefghijkl.supabase.co'
+      supabaseAnonKey: '',   // публичният anon key от Supabase -> Settings -> API
+      stripePk: '',          // напр. 'pk_live_...' или 'pk_test_...'
+      stripeCheckoutUrl: '', // Payment Link ('https://buy.stripe.com/...') или Edge Function URL
+      aiCoachEndpoint: ''    // Сървърен AI Coach endpoint (добавя се в Етап 4)
+    };
+
     const STORAGE_KEY = 'blswim_production_v5';
 
     const GLOBAL_DIAL_CODES = [
@@ -2129,10 +2141,10 @@
         polar: { connected: false, lastSync: 'Not linked', hrv: 74, rhr: 51, sleep: 7.6 }
       },
       cloudConfig: {
-        supabaseUrl: '',
-        supabaseAnonKey: '',
-        stripePk: '',
-        stripeCheckoutUrl: ''
+        supabaseUrl: window.BLSWIM_PUBLIC_CONFIG.supabaseUrl || '',
+        supabaseAnonKey: window.BLSWIM_PUBLIC_CONFIG.supabaseAnonKey || '',
+        stripePk: window.BLSWIM_PUBLIC_CONFIG.stripePk || '',
+        stripeCheckoutUrl: window.BLSWIM_PUBLIC_CONFIG.stripeCheckoutUrl || ''
       },
       account: {
         verified: false,
@@ -2163,7 +2175,12 @@
             subTabs: { ...defaultState.subTabs, ...(parsed.subTabs || {}) },
             biomechMetrics: { ...defaultState.biomechMetrics, ...(parsed.biomechMetrics || {}) },
             wearables: { ...defaultState.wearables, ...(parsed.wearables || {}) },
-            cloudConfig: { ...defaultState.cloudConfig, ...(parsed.cloudConfig || {}) },
+            cloudConfig: {
+              supabaseUrl: (parsed.cloudConfig?.supabaseUrl || window.BLSWIM_PUBLIC_CONFIG.supabaseUrl || ''),
+              supabaseAnonKey: (parsed.cloudConfig?.supabaseAnonKey || window.BLSWIM_PUBLIC_CONFIG.supabaseAnonKey || ''),
+              stripePk: (parsed.cloudConfig?.stripePk || window.BLSWIM_PUBLIC_CONFIG.stripePk || ''),
+              stripeCheckoutUrl: (parsed.cloudConfig?.stripeCheckoutUrl || window.BLSWIM_PUBLIC_CONFIG.stripeCheckoutUrl || '')
+            },
             account: { ...defaultState.account, ...(parsed.account || {}) }
           };
         }
@@ -2202,6 +2219,14 @@
         link.rel = 'manifest';
         link.href = URL.createObjectURL(blob);
         document.head.appendChild(link);
+
+        // Register Offline Service Worker for Poolside Zero-Signal Reliability
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').then(() => {
+            const st = document.getElementById('header-live-status');
+            if (st) st.textContent = 'OFFLINE POOL PWA & CLOUD READY';
+          }).catch(() => {});
+        }
       } catch (e) {}
     }
 
@@ -2498,25 +2523,32 @@
       const volMod = document.getElementById('readiness-vol-mod');
       const paceMod = document.getElementById('readiness-pace-mod');
 
+      const isBg = state.lang === 'bg';
       if (score >= 75) {
         ring.style.stroke = '#0D9488';
-        statusPill.textContent = 'Peak / Optimal';
+        statusPill.textContent = isBg ? 'Пикова форма / Оптимално' : 'Peak / Optimal';
         statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-coastal-sageTint text-coastal-sage';
-        adviceEl.textContent = 'Strong autonomic recovery. Full prescribed meters and race-pace threshold sets unlocked.';
+        adviceEl.textContent = isBg
+          ? 'Отлично възстановяване на нервната система. Пълният обем метри и състезателните серии са отключени.'
+          : 'Strong autonomic recovery. Full prescribed meters and race-pace threshold sets unlocked.';
         volMod.textContent = '100%';
         paceMod.textContent = '100%';
       } else if (score >= 58) {
         ring.style.stroke = '#D97706';
-        statusPill.textContent = 'Moderate';
+        statusPill.textContent = isBg ? 'Умерена умора' : 'Moderate';
         statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-coastal-amberTint text-coastal-amber';
-        adviceEl.textContent = 'Moderate central fatigue detected. Keep aerobic stroke efficiency high and cap anaerobic sprints.';
+        adviceEl.textContent = isBg
+          ? 'Отчетена е умерена централна умора. Поддържай висока ефективност на загребването и ограничи максималните спринтове.'
+          : 'Moderate central fatigue detected. Keep aerobic stroke efficiency high and cap anaerobic sprints.';
         volMod.textContent = '90%';
         paceMod.textContent = '96%';
       } else {
         ring.style.stroke = '#E11D48';
-        statusPill.textContent = 'Recovery Priority';
+        statusPill.textContent = isBg ? 'Приоритет възстановяване' : 'Recovery Priority';
         statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-coastal-roseTint text-coastal-rose';
-        adviceEl.textContent = 'Low HRV / high fatigue. Workout automatically scaled down to preserve shoulder health and technique.';
+        adviceEl.textContent = isBg
+          ? 'Нисък HRV / висока умора. Тренировката е автоматично олекотена, за да предпази раменете и техниката.'
+          : 'Low HRV / high fatigue. Workout automatically scaled down to preserve shoulder health and technique.';
         volMod.textContent = '75%';
         paceMod.textContent = '88%';
       }
@@ -2526,7 +2558,12 @@
 
       const totalM = state.customSwimMeters;
       document.getElementById('chart-total-m').textContent = `${totalM.toLocaleString()}m`;
-      const zones = [
+      const zones = isBg ? [
+        { code: 'EN1 (Аеробна база)', pct: 35, color: 'bg-sky-500' },
+        { code: 'EN2 (Анаеробен праг / CSS)', pct: 35, color: 'bg-coastal-teal' },
+        { code: 'EN3 (Максимална кислородна консумация VO2)', pct: 15, color: 'bg-coastal-sage' },
+        { code: 'SP1–SP3 (Спринт и подводни UDK)', pct: 15, color: 'bg-coastal-amber' }
+      ] : [
         { code: 'EN1 (Aerobic Base)', pct: 35, color: 'bg-sky-500' },
         { code: 'EN2 (Threshold / CSS)', pct: 35, color: 'bg-coastal-teal' },
         { code: 'EN3 (VO2 Max)', pct: 15, color: 'bg-coastal-sage' },
@@ -2578,6 +2615,15 @@
       openwater: '<strong>Tower 26 / FINA Open Water System:</strong> Integrates sighting every 6–8 strokes, pack-drafting surge pace changes, and bilateral breathing.'
     };
 
+    const COACH_NOTES_BG = {
+      bowman: '<strong>Методология на Bob Bowman (NBAC / ASU):</strong> Приоритет върху 7+ подводни делфинови удара след всяко обръщане, низходящи (descend) серии и висок лактатен толеранс с активно възстановяване.',
+      maglischo: '<strong>Физиология на Ernest Maglischo:</strong> Структурирана по зоните EN1 (аеробна база), EN2 (анаеробен праг), EN3 (VO2 max) и спринтовите лактатни системи SP1–SP3.',
+      usrpt: '<strong>Система USRPT на Brent Rushall:</strong> Многократни повторения на състезателно темпо с кратки почивки (15–20 сек.) за изграждане на невромускулна скорост без прекомерно натрупване на лактат.',
+      sweetenham: '<strong>Прагова система на Bill Sweetenham:</strong> Акцент върху негативни сплитове (по-бърза втора половина), контрол на броя загребвания на дължина и прогресивно покачване на пулса.',
+      salo: '<strong>Спринтова скорост на Dave Salo:</strong> Висока честота на загребване, експлозивни отсечки и пълно нервно възстановяване между спринтовете.',
+      openwater: '<strong>Система за открити води Tower 26 / FINA:</strong> Включва ориентиране (sighting) на всеки 6–8 загребвания, ускорения за излизане от групата и двустранно дишане.'
+    };
+
     function setCustomSwimMeters(meters) {
       const inp = document.getElementById('inp-custom-volume');
       if (inp) inp.value = meters;
@@ -2589,10 +2635,17 @@
       saveAppState();
       generateWorkout();
       updateWatchHud();
-      showToast(checked ? 'Crowded Lane Mode (USRPT) enabled: Long repeats converted to 25m/50m sprints.' : 'Standard lane intervals restored.', checked ? 'warning' : 'info');
+      const isBg = state.lang === 'bg';
+      showToast(
+        checked
+          ? (isBg ? 'Режим „Препълнен коридор (USRPT)“ е включен: дългите отсечки са преобразувани в спринтове по 25м/50м.' : 'Crowded Lane Mode (USRPT) enabled: Long repeats converted to 25m/50m sprints.')
+          : (isBg ? 'Стандартните интервали в коридора са възстановени.' : 'Standard lane intervals restored.'),
+        checked ? 'warning' : 'info'
+      );
     }
 
     function generateWorkout() {
+      const isBg = state.lang === 'bg';
       const venueEl = document.getElementById('sel-pool-len');
       const volEl = document.getElementById('inp-custom-volume');
       const methEl = document.getElementById('sel-methodology');
@@ -2611,7 +2664,10 @@
       saveAppState();
 
       const noteBox = document.getElementById('coach-methodology-note');
-      if (noteBox) noteBox.innerHTML = COACH_NOTES[state.methodology] || COACH_NOTES.bowman;
+      if (noteBox) {
+        const dictNotes = isBg ? COACH_NOTES_BG : COACH_NOTES;
+        noteBox.innerHTML = dictNotes[state.methodology] || dictNotes.bowman;
+      }
 
       const baseCss = getCssPace100();
       const capFactor = { beginner: 1.24, masters: 1.08, competitive: 1.0, elite: 0.91 }[state.capability] || 1.0;
@@ -2623,13 +2679,19 @@
       const hasSnorkel = document.getElementById('gear-snorkel')?.checked;
       const hasBoard = document.getElementById('gear-board')?.checked;
 
-      const strokeLabel = {
+      const strokeLabel = (isBg ? {
+        freestyle: 'Свободен стил (Кроул)',
+        backstroke: 'Гръб',
+        breaststroke: 'Бруст',
+        butterfly: 'Бътерфлай',
+        im: 'Съчетано плуване (IM)'
+      } : {
         freestyle: 'Freestyle',
         backstroke: 'Backstroke',
         breaststroke: 'Breaststroke',
         butterfly: 'Butterfly',
         im: 'Individual Medley (IM)'
-      }[state.stroke] || 'Freestyle';
+      })[state.stroke] || (isBg ? 'Свободен стил' : 'Freestyle');
 
       const isOws = state.venue === 'ows';
       const unitDist = state.venue === '50m' ? 50 : 25;
@@ -2647,41 +2709,63 @@
       const sets = [];
 
       sets.push({
-        tag: isOws ? 'OPEN WATER ACCLIMATION WARM-UP' : 'WARM-UP (EN1)',
-        title: isOws
-          ? `${warmupM}m Continuous Open Water Acclimation (Sighting every 8 strokes)`
-          : `${warmupM}m Progressive Warm-Up (${strokeLabel} / Choice)`,
+        tag: isBg
+          ? (isOws ? 'АКЛИМАТИЗАЦИЯ В ОТКРИТИ ВОДИ' : 'ЗАГРЯВКА (EN1)')
+          : (isOws ? 'OPEN WATER ACCLIMATION WARM-UP' : 'WARM-UP (EN1)'),
+        title: isBg
+          ? (isOws
+            ? `${warmupM}м Непрекъснато плуване в открити води (ориентиране на всеки 8 загребвания)`
+            : `${warmupM}м Прогресивна загрявка (${strokeLabel} / по избор)`)
+          : (isOws
+            ? `${warmupM}m Continuous Open Water Acclimation (Sighting every 8 strokes)`
+            : `${warmupM}m Progressive Warm-Up (${strokeLabel} / Choice)`),
         pace100: effectiveCss * 1.18,
         rest: isOws ? 0 : 20,
         meters: warmupM,
-        note: isOws
-          ? 'Gradual heart rate ramp, bilateral breathing, and water temperature adaptation.'
-          : `${state.venue} pool: Focus on long streamline push-offs and relaxed exhale.`
+        note: isBg
+          ? (isOws
+            ? 'Плавно покачване на пулса, двустранно дишане и адаптация към температурата на водата.'
+            : `Басейн ${state.venue}: Фокус върху дълго плъзгане в стреличка след стената и спокойно издишване във водата.`)
+          : (isOws
+            ? 'Gradual heart rate ramp, bilateral breathing, and water temperature adaptation.'
+            : `${state.venue} pool: Focus on long streamline push-offs and relaxed exhale.`)
       });
 
       if (presetM > 0) {
-        const injectedNames = state.injectedDrills.map(d => d.name).join(' + ');
-        const drillName = injectedNames
-          ? `AI Corrective Drills (${injectedNames})`
-          : state.sessionFocus === 'underwater'
-          ? `Underwater Dolphin Kick (7 kicks/wall) + ${hasBoard ? 'Kickboard' : 'Vertical Kick'}`
-          : `${strokeLabel} Catch-Up & Sculling ${hasSnorkel ? '(Center Snorkel)' : ''}`;
+        const injectedNames = state.injectedDrills.map(d => isBg ? (d.nameBg || d.name) : d.name).join(' + ');
+        const drillName = isBg
+          ? (injectedNames
+            ? `AI коригиращи упражнения (${injectedNames})`
+            : state.sessionFocus === 'underwater'
+            ? `Подводен делфин (7 удара след стена) + ${hasBoard ? 'Дъска за крака' : 'Вертикални крака'}`
+            : `${strokeLabel} — упражнения за захват (Catch-Up) и гребане (Sculling) ${hasSnorkel ? '(с фронтален шнорхел)' : ''}`)
+          : (injectedNames
+            ? `AI Corrective Drills (${injectedNames})`
+            : state.sessionFocus === 'underwater'
+            ? `Underwater Dolphin Kick (7 kicks/wall) + ${hasBoard ? 'Kickboard' : 'Vertical Kick'}`
+            : `${strokeLabel} Catch-Up & Sculling ${hasSnorkel ? '(Center Snorkel)' : ''}`);
 
         const repSize = isOws ? 100 : unitDist * 2;
         const reps = Math.max(1, Math.floor(presetM / repSize));
         const rem = presetM - reps * repSize;
 
         sets.push({
-          tag: hasBoard ? 'PRE-SET & ZERO-BUTTON KICK' : 'PRE-SET & TECHNIQUE',
+          tag: isBg
+            ? (hasBoard ? 'ПРЕД-СЕРИЯ И ТЕХНИКА С ДЪСКА' : 'ПРЕД-СЕРИЯ И ТЕХНИКА')
+            : (hasBoard ? 'PRE-SET & ZERO-BUTTON KICK' : 'PRE-SET & TECHNIQUE'),
           title: rem > 0
-            ? `${reps} × ${repSize}m + ${rem}m ${drillName}`
-            : `${reps} × ${repSize}m ${drillName}`,
+            ? `${reps} × ${repSize}${isBg ? 'м' : 'm'} + ${rem}${isBg ? 'м' : 'm'} ${drillName}`
+            : `${reps} × ${repSize}${isBg ? 'м' : 'm'} ${drillName}`,
           pace100: effectiveCss * 1.24,
           rest: 15,
           meters: presetM,
-          note: hasBoard
-            ? `Zero-Button Sensor Fusion active: Auto-calculates kick distance via HR & ${formatPace(effectiveCss * 1.45)}/100m kick profile.`
-            : 'Maintain high elbow catch (EVF) and neutral head alignment.'
+          note: isBg
+            ? (hasBoard
+              ? `Автоматично отчитане на крака: изчислява дистанцията по пулс и темпо ${formatPace(effectiveCss * 1.45)}/100м.`
+              : 'Дръж лакътя високо при захвата (EVF) и главата в неутрална линия с гръбнака.')
+            : (hasBoard
+              ? `Zero-Button Sensor Fusion active: Auto-calculates kick distance via HR & ${formatPace(effectiveCss * 1.45)}/100m kick profile.`
+              : 'Maintain high elbow catch (EVF) and neutral head alignment.')
         });
       }
 
@@ -2693,64 +2777,90 @@
         mainM = exactMain;
 
         sets.push({
-          tag: 'CROWDED LANE USRPT MAIN SET',
-          title: `${sprintCount} × ${sprintRep}m ${strokeLabel} @ Race Pace (USRPT Traffic Mode)`,
+          tag: isBg ? 'ОСНОВНА СЕРИЯ USRPT (ПРЕПЪЛНЕН КОРИДОР)' : 'CROWDED LANE USRPT MAIN SET',
+          title: isBg
+            ? `${sprintCount} × ${sprintRep}м ${strokeLabel} на състезателно темпо (USRPT)`
+            : `${sprintCount} × ${sprintRep}m ${strokeLabel} @ Race Pace (USRPT Traffic Mode)`,
           pace100: effectiveCss * 0.95,
           rest: 15,
           meters: mainM,
-          note: `Converted ${mainM}m aerobic block into short ${sprintRep}m intervals with 15s rest — zero lane passing required.`
+          note: isBg
+            ? `Преобразувани ${mainM}м в кратки отсечки по ${sprintRep}м с 15 сек. почивка — без нужда от изпреварване в коридора.`
+            : `Converted ${mainM}m aerobic block into short ${sprintRep}m intervals with 15s rest — zero lane passing required.`
         });
       } else if (isOws) {
         const legDist = mainM >= 2000 ? 500 : 250;
         const legs = Math.max(1, Math.floor(mainM / legDist));
         const remOws = mainM - legs * legDist;
         sets.push({
-          tag: 'OPEN WATER THRESHOLD & SURGE SET',
-          title: remOws > 0
-            ? `${legs} × ${legDist}m + ${remOws}m Buoy-to-Buoy Sighting & Pack Surges`
-            : `${legs} × ${legDist}m Buoy-to-Buoy Sighting & Pack Surges`,
+          tag: isBg ? 'ОСНОВНА СЕРИЯ ОТКРИТИ ВОДИ И УСКОРЕНИЯ' : 'OPEN WATER THRESHOLD & SURGE SET',
+          title: isBg
+            ? (remOws > 0
+              ? `${legs} × ${legDist}м + ${remOws}м Плуване от шамандура до шамандура с ускорения`
+              : `${legs} × ${legDist}м Плуване от шамандура до шамандура с ускорения`)
+            : (remOws > 0
+              ? `${legs} × ${legDist}m + ${remOws}m Buoy-to-Buoy Sighting & Pack Surges`
+              : `${legs} × ${legDist}m Buoy-to-Buoy Sighting & Pack Surges`),
           pace100: effectiveCss * 1.02,
           rest: 15,
           meters: mainM,
-          note: 'First 15 strokes of each buoy turn at 95% effort (pack breakaway), settling into steady CSS rhythm.'
+          note: isBg
+            ? 'Първите 15 загребвания след всяка шамандура на 95% усилие (откъсване от групата), след което преминаване в стабилен CSS ритъм.'
+            : 'First 15 strokes of each buoy turn at 95% effort (pack breakaway), settling into steady CSS rhythm.'
         });
       } else if (state.methodology === 'bowman') {
         const blockRep = mainM >= 1200 ? 200 : 100;
         const count = Math.max(2, Math.floor(mainM / blockRep));
         const rem = mainM - count * blockRep;
         sets.push({
-          tag: 'BOB BOWMAN DESCENDING & PEAK LACTATE SET',
-          title: rem > 0
-            ? `${count} × ${blockRep}m + ${rem}m ${strokeLabel} Descend 1–4 ${hasPaddles ? '(Paddles/Fins on odd reps)' : ''}`
-            : `${count} × ${blockRep}m ${strokeLabel} Descend 1–4 ${hasPaddles ? '(Paddles/Fins on odd reps)' : ''}`,
+          tag: isBg ? 'ОСНОВНА СЕРИЯ BOB BOWMAN (DESCEND & ЛАКТАТ)' : 'BOB BOWMAN DESCENDING & PEAK LACTATE SET',
+          title: isBg
+            ? (rem > 0
+              ? `${count} × ${blockRep}м + ${rem}м ${strokeLabel} низходящо 1–4 ${hasPaddles ? '(лопатки и плавници на нечетните)' : ''}`
+              : `${count} × ${blockRep}м ${strokeLabel} низходящо 1–4 ${hasPaddles ? '(лопатки и плавници на нечетните)' : ''}`)
+            : (rem > 0
+              ? `${count} × ${blockRep}m + ${rem}m ${strokeLabel} Descend 1–4 ${hasPaddles ? '(Paddles/Fins on odd reps)' : ''}`
+              : `${count} × ${blockRep}m ${strokeLabel} Descend 1–4 ${hasPaddles ? '(Paddles/Fins on odd reps)' : ''}`),
           pace100: effectiveCss * 0.98,
           rest: 20,
           meters: mainM,
-          note: 'Mandatory 7 underwater dolphin kicks off every wall; descend each repeat by 1.5s/100m.'
+          note: isBg
+            ? 'Задължителни 7 подводни делфинови удара след всяка стена; сваляй времето с 1.5 сек./100м на всяко повторение.'
+            : 'Mandatory 7 underwater dolphin kicks off every wall; descend each repeat by 1.5s/100m.'
         });
       } else {
         const repDist = mainM >= 1200 ? 200 : 100;
         const count = Math.max(2, Math.floor(mainM / repDist));
         const rem = mainM - count * repDist;
         sets.push({
-          tag: 'MAIN THRESHOLD SET (EN2 / CSS)',
-          title: rem > 0
-            ? `${count} × ${repDist}m + ${rem}m ${strokeLabel} @ Target CSS Pace`
-            : `${count} × ${repDist}m ${strokeLabel} @ Target CSS Pace`,
+          tag: isBg ? 'ОСНОВНА ПРАГОВА СЕРИЯ (EN2 / CSS)' : 'MAIN THRESHOLD SET (EN2 / CSS)',
+          title: isBg
+            ? (rem > 0
+              ? `${count} × ${repDist}м + ${rem}м ${strokeLabel} на целево CSS темпо`
+              : `${count} × ${repDist}м ${strokeLabel} на целево CSS темпо`)
+            : (rem > 0
+              ? `${count} × ${repDist}m + ${rem}m ${strokeLabel} @ Target CSS Pace`
+              : `${count} × ${repDist}m ${strokeLabel} @ Target CSS Pace`),
           pace100: effectiveCss * 1.0,
           rest: 20,
           meters: mainM,
-          note: `Hold stroke count within ±1 stroke per ${unitDist}m length across the entire set.`
+          note: isBg
+            ? `Задръж броя загребвания в рамките на ±1 загребване на всеки ${unitDist}м през цялата серия.`
+            : `Hold stroke count within ±1 stroke per ${unitDist}m length across the entire set.`
         });
       }
 
       sets.push({
-        tag: 'COOL-DOWN',
-        title: `${cooldownM}m Easy Recovery Swim (Backstroke / Freestyle)`,
+        tag: isBg ? 'РАЗПУСКАНЕ (COOL-DOWN)' : 'COOL-DOWN',
+        title: isBg
+          ? `${cooldownM}м Леко възстановително плуване (Гръб / Кроул)`
+          : `${cooldownM}m Easy Recovery Swim (Backstroke / Freestyle)`,
         pace100: effectiveCss * 1.28,
         rest: 0,
         meters: cooldownM,
-        note: 'Lower heart rate below 115 bpm and flush metabolic lactate.'
+        note: isBg
+          ? 'Свали пулса под 115 уд./мин. и изчисти натрупания лактат.'
+          : 'Lower heart rate below 115 bpm and flush metabolic lactate.'
       });
 
       generatedSets = sets;
@@ -3510,22 +3620,22 @@
     // -----------------------------------------------------------------------
     const DRYLAND_DB = {
       power: [
-        { name: 'Band High-Elbow EVF Pull', cue: 'Anchor elbow high and accelerate forearm press.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
-        { name: 'Explosive Medicine Ball / Floor Slam', cue: 'Mimic butterfly/freestyle catch power through core.', work: 40, rest: 20, shoulderSafe: true, kneeSafe: true },
-        { name: 'Streamline Squat Jump / Calf Pop', cue: 'Lock biceps behind ears and drive vertical start power.', work: 35, rest: 25, shoulderSafe: true, kneeSafe: false },
-        { name: 'Hollow-Body Streamline Flutter Kick', cue: 'Press lower back into mat with rapid narrow kicks.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true }
+        { name: 'Band High-Elbow EVF Pull', nameBg: 'Издърпване с ластик с висок лакът (EVF)', cue: 'Anchor elbow high and accelerate forearm press.', cueBg: 'Задръж лакътя високо и ускори избутването с предмишницата.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
+        { name: 'Explosive Medicine Ball / Floor Slam', nameBg: 'Експлозивно хвърляне на медицинска топка', cue: 'Mimic butterfly/freestyle catch power through core.', cueBg: 'Имитирай мощния захват в бътерфлай и кроул през центъра на тялото.', work: 40, rest: 20, shoulderSafe: true, kneeSafe: true },
+        { name: 'Streamline Squat Jump / Calf Pop', nameBg: 'Отскок от клек в позиция стреличка', cue: 'Lock biceps behind ears and drive vertical start power.', cueBg: 'Заключи ръцете зад ушите и развий експлозивна стартова сила.', work: 35, rest: 25, shoulderSafe: true, kneeSafe: false },
+        { name: 'Hollow-Body Streamline Flutter Kick', nameBg: 'Крака кроул от лег в позиция лодка', cue: 'Press lower back into mat with rapid narrow kicks.', cueBg: 'Притисни кръста към постелката и изпълнявай бързи тесни удари с крака.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true }
       ],
       endurance: [
-        { name: 'Alternating Band Freestyle Swim Pulls', cue: 'Steady 65 SPM tempo matching threshold swim cadence.', work: 60, rest: 15, shoulderSafe: true, kneeSafe: true },
-        { name: 'Pallof Anti-Rotation Core Press', cue: 'Resist rotational torque to stabilize freestyle hip roll.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
-        { name: 'Prone Superman Back Extension Hold', cue: 'Strengthen posterior chain for high hip position in water.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
-        { name: 'Plank Shoulder Taps (Zero Hip Sway)', cue: 'Keep pelvis locked level while alternating hand support.', work: 45, rest: 15, shoulderSafe: false, kneeSafe: true }
+        { name: 'Alternating Band Freestyle Swim Pulls', nameBg: 'Редуващи загребвания с ластик (кроул темпо)', cue: 'Steady 65 SPM tempo matching threshold swim cadence.', cueBg: 'Поддържай стабилно темпо 65 загребвания/мин., отговарящо на CSS скоростта.', work: 60, rest: 15, shoulderSafe: true, kneeSafe: true },
+        { name: 'Pallof Anti-Rotation Core Press', nameBg: 'Анти-ротационна преса Pallof за стабилен корпус', cue: 'Resist rotational torque to stabilize freestyle hip roll.', cueBg: 'Устоявай на усукването, за да стабилизираш ротацията на таза във водата.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
+        { name: 'Prone Superman Back Extension Hold', nameBg: 'Гръбна екстензия „Супермен“ за висока позиция', cue: 'Strengthen posterior chain for high hip position in water.', cueBg: 'Укрепи задната верига за висок баланс на таза на повърхността.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
+        { name: 'Plank Shoulder Taps (Zero Hip Sway)', nameBg: 'Планк с докосване на рамо без клатене на таза', cue: 'Keep pelvis locked level while alternating hand support.', cueBg: 'Дръж таза напълно неподвижен при смяна на опорната ръка.', work: 45, rest: 15, shoulderSafe: false, kneeSafe: true }
       ],
       mobility: [
-        { name: 'Thoracic Open-Book Rotation', cue: 'Open chest smoothly to increase freestyle & backstroke roll.', work: 50, rest: 10, shoulderSafe: true, kneeSafe: true },
-        { name: 'Scapular Y-T-W Wall Slides', cue: 'Activate lower trapezius & serratus for rotator cuff health.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
-        { name: 'Banded External Shoulder Rotation', cue: 'Keep elbow pinned to ribs; slow 3-second eccentric return.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
-        { name: 'Ankle Plantarflexion & Hip Flexor Stretch', cue: 'Improve streamline kick whip and underwater dolphin amplitude.', work: 50, rest: 10, shoulderSafe: true, kneeSafe: true }
+        { name: 'Thoracic Open-Book Rotation', nameBg: 'Гръдна ротация „Отворена книга“', cue: 'Open chest smoothly to increase freestyle & backstroke roll.', cueBg: 'Отвори плавно гръдния кош за по-добра ротация в кроул и гръб.', work: 50, rest: 10, shoulderSafe: true, kneeSafe: true },
+        { name: 'Scapular Y-T-W Wall Slides', nameBg: 'Плъзгане по стена Y-T-W за лопатките', cue: 'Activate lower trapezius & serratus for rotator cuff health.', cueBg: 'Активирай долния трапец и стабилизаторите на раменния пояс.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
+        { name: 'Banded External Shoulder Rotation', nameBg: 'Външна ротация на рамото с ластик', cue: 'Keep elbow pinned to ribs; slow 3-second eccentric return.', cueBg: 'Дръж лакътя прибран до ребрата; бавно 3-секундно връщане.', work: 45, rest: 15, shoulderSafe: true, kneeSafe: true },
+        { name: 'Ankle Plantarflexion & Hip Flexor Stretch', nameBg: 'Мобилност на глезени и тазобедрени флексори', cue: 'Improve streamline kick whip and underwater dolphin amplitude.', cueBg: 'Подобрява камшичния удар на краката и подводния делфин.', work: 50, rest: 10, shoulderSafe: true, kneeSafe: true }
       ]
     };
 
@@ -3583,16 +3693,17 @@
       document.getElementById('dryland-total-badge').textContent = `${state.drylandMins} min • ${rounds} Rounds`;
       document.getElementById('today-dryland-summary').textContent = `${state.drylandMins} min`;
 
+      const isBg = state.lang === 'bg';
       const container = document.getElementById('dryland-exercises-container');
       container.innerHTML = pool.map((ex, i) => `
         <div onclick="selectDrylandEx(${i})" class="surface-card p-4 cursor-pointer hover:border-coastal-teal transition flex items-center justify-between gap-3 ${i === drylandTimerState.exIdx ? 'border-coastal-teal bg-coastal-tealTint/25' : ''}">
           <div>
-            <div class="font-extrabold text-xs sm:text-sm text-main">${i + 1}. ${ex.name}</div>
-            <div class="text-xs text-muted mt-0.5">${ex.cue}</div>
+            <div class="font-extrabold text-xs sm:text-sm text-main">${i + 1}. ${isBg ? (ex.nameBg || ex.name) : ex.name}</div>
+            <div class="text-xs text-muted mt-0.5">${isBg ? (ex.cueBg || ex.cue) : ex.cue}</div>
           </div>
           <div class="font-mono text-xs font-bold text-right shrink-0">
-            <div class="text-coastal-teal">${ex.work}s Work</div>
-            <div class="text-subtle">${ex.rest}s Rest</div>
+            <div class="text-coastal-teal">${ex.work}s ${isBg ? 'Работа' : 'Work'}</div>
+            <div class="text-subtle">${ex.rest}s ${isBg ? 'Почивка' : 'Rest'}</div>
           </div>
         </div>
       `).join('');
@@ -3679,6 +3790,7 @@
 
     // RICHARD CHESSOR BIOMETRIC NUTRITION ENGINE
     function renderNutrition() {
+      const isBg = state.lang === 'bg';
       const w = state.account.weight || 75;
       const h = state.account.height || 182;
       const age = state.account.age || 27;
@@ -3690,13 +3802,13 @@
       const totalKcal = Math.round(bmr * 1.38 + swimKcal + drylandKcal);
 
       let carbGPerKg = 4.5;
-      let loadLabel = 'Light / Technical Load (4.5 g/kg Carbs)';
+      let loadLabel = isBg ? 'Леко / техническо натоварване (4.5 г/кг въглехидрати)' : 'Light / Technical Load (4.5 g/kg Carbs)';
       if (state.customSwimMeters >= 5000) {
         carbGPerKg = 7.5;
-        loadLabel = 'High Endurance / OWS Load (7.5 g/kg Carbs)';
+        loadLabel = isBg ? 'Висока издръжливост / открити води (7.5 г/кг въглехидрати)' : 'High Endurance / OWS Load (7.5 g/kg Carbs)';
       } else if (state.customSwimMeters >= 2800) {
         carbGPerKg = 5.8;
-        loadLabel = 'Threshold / Race-Pace Load (5.8 g/kg Carbs)';
+        loadLabel = isBg ? 'Прагово / състезателно натоварване (5.8 г/кг въглехидрати)' : 'Threshold / Race-Pace Load (5.8 g/kg Carbs)';
       }
 
       const carbsG = Math.round(w * carbGPerKg);
@@ -3707,14 +3819,19 @@
 
       document.getElementById('nutri-load-badge').textContent = loadLabel;
       document.getElementById('mac-kcal').textContent = `${totalKcal.toLocaleString()} kcal`;
-      document.getElementById('mac-carbs').textContent = `${carbsG} g`;
-      document.getElementById('mac-protein').textContent = `${proteinG} g`;
-      document.getElementById('mac-fats').textContent = `${fatsG} g`;
+      document.getElementById('mac-carbs').textContent = `${carbsG} ${isBg ? 'г' : 'g'}`;
+      document.getElementById('mac-protein').textContent = `${proteinG} ${isBg ? 'г' : 'g'}`;
+      document.getElementById('mac-fats').textContent = `${fatsG} ${isBg ? 'г' : 'g'}`;
       document.getElementById('mac-fluid').textContent = `${fluidLiters} L • ${sodiumMg}mg`;
       document.getElementById('today-kcal-summary').textContent = `${totalKcal.toLocaleString()} kcal`;
 
       const isOwsOrLong = state.venue === 'ows' || state.customSwimMeters >= 4500;
-      document.getElementById('chessor-protocol-box').innerHTML = `
+      document.getElementById('chessor-protocol-box').innerHTML = isBg ? `
+        <div class="font-extrabold text-coastal-amber">Клиничен протокол на Richard Chessor (British Swimming):</div>
+        <div>• <strong>Стандарт за закрит басейн:</strong> 4,000 IU Витамин D3 дневно + Омега-3 EPA/DHA за възстановяване на раменните сухожилия.</div>
+        <div>• <strong>Състезателни ергогеници:</strong> 400–500 мг нитрати (сок от червено цвекло) 2.5 ч. преди старт; 0.3 г/кг натриев бикарбонат като буфер за 100м–400м.</div>
+        ${isOwsOrLong ? `<div class="text-coastal-teal font-bold">• Внимание за открити води / голям обем: Приемай 45–60 г изотоничен въглехидратен гел + 500 мг натрий на всеки 45 мин. по време на плуване.</div>` : ''}
+      ` : `
         <div class="font-extrabold text-coastal-amber">Richard Chessor (British Swimming) Clinical Guidance:</div>
         <div>• <strong>Indoor Swimmer Micronutrient Standard:</strong> 4,000 IU Vitamin D3 daily + Omega-3 EPA/DHA for shoulder tendon recovery.</div>
         <div>• <strong>Race-Day Ergogenics:</strong> 400–500mg dietary nitrate (beetroot shot) 2.5h pre-race; 0.3g/kg Sodium Bicarbonate split buffer for 100m–400m lactate events.</div>
@@ -3727,18 +3844,31 @@
       const noGluten = document.getElementById('ex-gluten')?.checked;
       const noNuts = document.getElementById('ex-nuts')?.checked;
 
-      const proteinSrc = diet === 'vegan' ? 'Tofu, Tempeh & Pea Isolate' : diet === 'vegetarian' ? (noDairy ? 'Eggs & Hemp Protein' : 'Eggs & Greek Yogurt') : diet === 'pescatarian' ? 'Wild Salmon & Prawns' : 'Chicken Breast, Eggs & Salmon';
-      const grainSrc = noGluten ? 'Jasmine Rice, Quinoa & Potatoes' : 'Oats, Sourdough & Basmati Rice';
-      const fatSrc = noNuts ? 'Extra Virgin Olive Oil, Avocado & Chia Seeds' : 'Almonds, Walnuts, Avocado & Olive Oil';
+      const proteinSrc = isBg
+        ? (diet === 'vegan' ? 'Тофу, темпе и грахов протеин' : diet === 'vegetarian' ? (noDairy ? 'Яйца и конопен протеин' : 'Яйца и цедено кисело мляко') : diet === 'pescatarian' ? 'Дива сьомга и скариди' : 'Пилешко филе, яйца и сьомга')
+        : (diet === 'vegan' ? 'Tofu, Tempeh & Pea Isolate' : diet === 'vegetarian' ? (noDairy ? 'Eggs & Hemp Protein' : 'Eggs & Greek Yogurt') : diet === 'pescatarian' ? 'Wild Salmon & Prawns' : 'Chicken Breast, Eggs & Salmon');
+      const grainSrc = isBg
+        ? (noGluten ? 'Жасминов ориз, киноа и картофи' : 'Овесени ядки, квасен хляб и ориз басмати')
+        : (noGluten ? 'Jasmine Rice, Quinoa & Potatoes' : 'Oats, Sourdough & Basmati Rice');
+      const fatSrc = isBg
+        ? (noNuts ? 'Студенопресован зехтин, авокадо и чиа' : 'Бадеми, орехи, авокадо и зехтин')
+        : (noNuts ? 'Extra Virgin Olive Oil, Avocado & Chia Seeds' : 'Almonds, Walnuts, Avocado & Olive Oil');
 
-      const templates = [
+      const templates = (isBg ? [
+        { time: '06:30 • Зареждане преди плуване', title: `Бърз гликоген (${grainSrc.split(',')[0]} + мед)`, pct: 0.20 },
+        { time: '09:15 • Възстановяване до 30 мин.', title: `Анаболен прозорец (${proteinSrc.split(',')[0]} + вишни и въглехидрати)`, pct: 0.25 },
+        { time: '13:00 • Обяд за енергия', title: `Балансирана купа (${proteinSrc} + ${grainSrc})`, pct: 0.25 },
+        { time: '16:30 • Следобедно хранене преди суха', title: `Устойчива енергия (${noDairy ? 'Кокосов йогурт' : 'Скир'} + горски плодове и ${fatSrc.split(',')[0]})`, pct: 0.12 },
+        { time: '19:45 • Вечеря за възстановяване', title: `Противовъзпалителна вечеря (${proteinSrc} + зеленчуци и ${fatSrc})`, pct: 0.18 },
+        { time: '21:30 • Нощно възстановяване', title: `Бавноусвоим протеин и магнезиев комплекс`, pct: 0.10 }
+      ] : [
         { time: '06:30 • Pre-Swim Fuel', title: `Rapid Glycogen Prime (${grainSrc.split(',')[0]} + Honey)`, pct: 0.20 },
         { time: '09:15 • Post-Swim Anabolic Window', title: `30-Min Recovery (${proteinSrc.split(',')[0]} + Tart Cherry & Carbs)`, pct: 0.25 },
         { time: '13:00 • Midday Performance Lunch', title: `Balanced Bowl (${proteinSrc} + ${grainSrc})`, pct: 0.25 },
         { time: '16:30 • Pre-Dryland / PM Snack', title: `Sustained Energy (${noDairy ? 'Coconut Yogurt' : 'Skyr'} + Berries & ${fatSrc.split(',')[0]})`, pct: 0.12 },
         { time: '19:45 • Overnight Repair Dinner', title: `Anti-Inflammatory Dinner (${proteinSrc} + Greens & ${fatSrc})`, pct: 0.18 },
         { time: '21:30 • Casein / Sleep Recovery', title: `Slow-Release Amino & Magnesium Complex`, pct: 0.10 }
-      ].slice(0, mealCount);
+      ]).slice(0, mealCount);
 
       const sumPct = templates.reduce((a, m) => a + m.pct, 0);
       document.getElementById('nutrition-meals-grid').innerHTML = templates.map(m => {
@@ -4227,7 +4357,13 @@
     }
 
     function renderCoachChips() {
-      const chips = [
+      const isBg = state.lang === 'bg';
+      const chips = isBg ? [
+        'Как да разпределя темпото в днешната основна серия?',
+        'Как да коригирам паднал лакът (EVF) при захвата?',
+        'Какво да ям преди и след тренировката по плуване?',
+        'Как да тренирам ориентирането в открити води?'
+      ] : [
         'How should I pace today’s main set?',
         'How do I fix a dropped elbow (EVF)?',
         'What should I eat before & after my swim?',
@@ -4241,7 +4377,12 @@
       }
       const log = document.getElementById('coach-chat-log');
       if (log && !log.innerHTML.trim()) {
-        appendCoachMsg('ai', `Welcome to BLSwim AI! Your current CSS is ${formatPace(getCssPace100())}/100m and today's plan is ${state.customSwimMeters}m (${state.venue.toUpperCase()}). Ask me anything about pacing, technique, dryland, or nutrition.`);
+        appendCoachMsg(
+          'ai',
+          isBg
+            ? `Добре дошъл в BLSwim AI! Твоето текущо CSS темпо е ${formatPace(getCssPace100())}/100м, а днешният план е ${state.customSwimMeters}м (${state.venue.toUpperCase()}). Попитай ме за темпо, техника, суха тренировка или хранене.`
+            : `Welcome to BLSwim AI! Your current CSS is ${formatPace(getCssPace100())}/100m and today's plan is ${state.customSwimMeters}m (${state.venue.toUpperCase()}). Ask me anything about pacing, technique, dryland, or nutrition.`
+        );
       }
     }
 
@@ -4270,16 +4411,25 @@
 
     function askAiCoach(question) {
       appendCoachMsg('user', question);
+      const isBg = state.lang === 'bg';
       const q = question.toLowerCase();
       const css = formatPace(getCssPace100());
-      let reply = `Based on your CSS of <strong>${css}/100m</strong> and <strong>${computeReadinessScore()}%</strong> readiness, hold 7 underwater dolphin kicks off every wall and keep your stroke count steady across your ${state.customSwimMeters}m session.`;
+      let reply = isBg
+        ? `На база твоето CSS темпо от <strong>${css}/100м</strong> и <strong>${computeReadinessScore()}%</strong> дневна готовност, изпълнявай по 7 подводни делфинови удара след всяка стена и дръж стабилен брой загребвания през цялата дистанция от ${state.customSwimMeters}м.`
+        : `Based on your CSS of <strong>${css}/100m</strong> and <strong>${computeReadinessScore()}%</strong> readiness, hold 7 underwater dolphin kicks off every wall and keep your stroke count steady across your ${state.customSwimMeters}m session.`;
 
-      if (q.includes('elbow') || q.includes('evf') || q.includes('technique')) {
-        reply = `To fix a dropped elbow (EVF), initiate the catch by pressing your fingertips down while keeping the elbow anchored near the surface. Use <em>Catch-Up + EVF Sculling</em> in the Technique Lab.`;
-      } else if (q.includes('eat') || q.includes('fuel') || q.includes('nutrition')) {
-        reply = `Per Richard Chessor's protocol for your ${state.account.weight}kg frame and ${state.customSwimMeters}m swim, target ~${Math.round(state.account.weight * 5.8)}g carbohydrates and ${Math.round(state.account.weight * 2.0)}g protein, with a 30-minute post-swim recovery meal.`;
-      } else if (q.includes('open water') || q.includes('sight')) {
-        reply = `In Open Water, lift just your eyes ("crocodile sighting") every 6–8 strokes right before turning your head to breathe so your hips never drop.`;
+      if (q.includes('elbow') || q.includes('evf') || q.includes('technique') || q.includes('лакът') || q.includes('техник')) {
+        reply = isBg
+          ? `За да коригираш падналия лакът (EVF), започни захвата с насочване на пръстите надолу, докато лакътят остава закотвен високо близо до повърхността. Вмъкни упражнението <em>Catch-Up + EVF Sculling</em> от лабораторията за техника.`
+          : `To fix a dropped elbow (EVF), initiate the catch by pressing your fingertips down while keeping the elbow anchored near the surface. Use <em>Catch-Up + EVF Sculling</em> in the Technique Lab.`;
+      } else if (q.includes('eat') || q.includes('fuel') || q.includes('nutrition') || q.includes('ям') || q.includes('хранене')) {
+        reply = isBg
+          ? `По протокола на Richard Chessor за твоите ${state.account.weight} кг и дистанция ${state.customSwimMeters}м, приеми ~${Math.round(state.account.weight * 5.8)} г въглехидрати и ${Math.round(state.account.weight * 2.0)} г протеин, като задължително се подкрепиш до 30 мин. след излизане от басейна.`
+          : `Per Richard Chessor's protocol for your ${state.account.weight}kg frame and ${state.customSwimMeters}m swim, target ~${Math.round(state.account.weight * 5.8)}g carbohydrates and ${Math.round(state.account.weight * 2.0)}g protein, with a 30-minute post-swim recovery meal.`;
+      } else if (q.includes('open water') || q.includes('sight') || q.includes('открити') || q.includes('ориентир')) {
+        reply = isBg
+          ? `В открити води повдигай само очите си („крокодилско поглеждане“) на всеки 6–8 загребвания непосредствено преди завъртане на главата за вдишване, за да не пропада тазът ти.`
+          : `In Open Water, lift just your eyes ("crocodile sighting") every 6–8 strokes right before turning your head to breathe so your hips never drop.`;
       }
       setTimeout(() => appendCoachMsg('ai', reply), 220);
     }
@@ -4450,8 +4600,28 @@
       document.getElementById('policies-modal').classList.add('hidden');
     }
 
+    const POLICY_TEXTS_BG = {
+      terms: `
+        <h4 class="font-extrabold text-sm text-coastal-teal">1. Общи условия и 14-дневен безплатен пробен период</h4>
+        <p>• Всеки нов абонамент в BLSwim (Core, Pro AI или Elite Club) започва с 14-дневен безплатен тест ($0.00 дължими днес).</p>
+        <p>• Годишните планове получават автоматична 10% отстъпка спрямо месечното таксуване.</p>
+        <p>• Можеш да прекратиш абонамента с 1 клик по всяко време преди изтичането на 14-ия ден без никакво таксуване.</p>
+      `,
+      privacy: `
+        <h4 class="font-extrabold text-sm text-coastal-teal">2. Глобална политика за защита на личните данни (GDPR / CCPA)</h4>
+        <p>• Имейл адресът и международният телефон (E.164) се обработват единствено за синхронизация на профила, сигурност и доставка на тренировки.</p>
+        <p>• Биометричните данни (HRV, пулс в покой, сън, тегло и видео анализ на техниката) никога не се продават на трети страни.</p>
+      `,
+      database: `
+        <h4 class="font-extrabold text-sm text-coastal-teal">3. Съхранение на базата данни, криптиране AES-256 и изтриване</h4>
+        <p>• Основният клъстер за европейски потребители е разположен в EU-Central (Франкфурт, Германия) при пълно съответствие с GDPR.</p>
+        <p>• Всички данни са криптирани при пренос (TLS 1.3) и в покой (AES-256-GCM). Качените видеа се изтриват автоматично след извличане на координатите.</p>
+      `
+    };
+
     function switchPolicyTab(tab) {
-      document.getElementById('policy-content-box').innerHTML = POLICY_TEXTS[tab] || POLICY_TEXTS.terms;
+      const dict = state.lang === 'bg' ? POLICY_TEXTS_BG : POLICY_TEXTS;
+      document.getElementById('policy-content-box').innerHTML = dict[tab] || dict.terms;
       document.querySelectorAll('.pol-tab-btn').forEach(btn => {
         const active = btn.getAttribute('data-pol') === tab;
         btn.className = active
