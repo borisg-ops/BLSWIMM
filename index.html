@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -3114,46 +3114,7 @@
     let deferredPwaPrompt = null;
     let offlineSwReady = false;
 
-    function function normalizeDrillLabel(drill, lang = 'en') {
-      if (!drill) return '';
-      if (typeof drill === 'string') {
-        return drill === '[object Object]' ? '' : drill.trim();
-      }
-      if (typeof drill === 'object') {
-        return String(drill[lang] || drill.en || drill.name || drill.title || '').trim();
-      }
-      return '';
-    }
-
     function loadAppState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const activeLang = parsed.lang || 'en';
-          const cleanDrills = Array.isArray(parsed.injectedDrills)
-            ? parsed.injectedDrills.map(d => normalizeDrillLabel(d, activeLang)).filter(Boolean)
-            : [];
-
-          return {
-            ...defaultState,
-            ...parsed,
-            injectedDrills: cleanDrills,
-            subTabs: { ...defaultState.subTabs, ...(parsed.subTabs || {}) },
-            biomechMetrics: { ...defaultState.biomechMetrics, ...(parsed.biomechMetrics || {}) },
-            wearables: { ...defaultState.wearables, ...(parsed.wearables || {}) },
-            cloudConfig: {
-              supabaseUrl: (parsed.cloudConfig?.supabaseUrl || window.BLSWIM_PUBLIC_CONFIG.supabaseUrl || ''),
-              supabaseAnonKey: (parsed.cloudConfig?.supabaseAnonKey || window.BLSWIM_PUBLIC_CONFIG.supabaseAnonKey || ''),
-              stripePk: (parsed.cloudConfig?.stripePk || window.BLSWIM_PUBLIC_CONFIG.stripePk || ''),
-              stripeCheckoutUrl: (parsed.cloudConfig?.stripeCheckoutUrl || window.BLSWIM_PUBLIC_CONFIG.stripeCheckoutUrl || '')
-            },
-            account: { ...defaultState.account, ...(parsed.account || {}) }
-          };
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(defaultState));
-    }() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -6525,4 +6486,4 @@
     });
   </script>
 </body>
-</html>              
+</html>
