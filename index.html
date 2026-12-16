@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -3114,14 +3114,31 @@
     let deferredPwaPrompt = null;
     let offlineSwReady = false;
 
+function normalizeDrillLabel(drill, lang = 'en') {
+      if (!drill) return '';
+      if (typeof drill === 'string') {
+        return drill === '[object Object]' ? '' : drill.trim();
+      }
+      if (typeof drill === 'object') {
+        return String(drill[lang] || drill.en || drill.name || drill.title || '').trim();
+      }
+      return '';
+    }
+
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const activeLang = parsed.lang || 'en';
+          const cleanDrills = Array.isArray(parsed.injectedDrills)
+            ? parsed.injectedDrills.map(d => normalizeDrillLabel(d, activeLang)).filter(Boolean)
+            : [];
+
           return {
             ...defaultState,
             ...parsed,
+            injectedDrills: cleanDrills,
             subTabs: { ...defaultState.subTabs, ...(parsed.subTabs || {}) },
             biomechMetrics: { ...defaultState.biomechMetrics, ...(parsed.biomechMetrics || {}) },
             wearables: { ...defaultState.wearables, ...(parsed.wearables || {}) },
@@ -4145,11 +4162,15 @@
         noteBox.innerHTML = notesMap[state.methodology] || notesMap.bowman;
       }
 
+const cleanInjectedDrills = (state.injectedDrills || [])
+        .map(d => normalizeDrillLabel(d, state.lang))
+        .filter(Boolean);
+
       const injBar = document.getElementById('injected-drills-bar');
       if (injBar) {
-        if (state.injectedDrills.length > 0) {
+        if (cleanInjectedDrills.length > 0) {
           injBar.classList.remove('hidden');
-          document.getElementById('injected-drills-names').textContent = state.injectedDrills.join(' • ');
+          document.getElementById('injected-drills-names').textContent = cleanInjectedDrills.join(' • ');
         } else {
           injBar.classList.add('hidden');
         }
@@ -4171,8 +4192,8 @@
 
       let preTitle = fmtW(wDict.preTitleStd, { m: preM });
       let preDesc = wDict.preDescStd;
-      if (state.injectedDrills.length > 0) {
-        preTitle = fmtW(wDict.preTitleInjected, { m: preM, drills: state.injectedDrills.join(' + ') });
+if (cleanInjectedDrills.length > 0) {
+        preTitle = fmtW(wDict.preTitleInjected, { m: preM, drills: cleanInjectedDrills.join(' + ') });
         preDesc = wDict.preDescInjected;
       } else if (state.venue === 'ows' || state.sessionFocus === 'endurance') {
         preTitle = fmtW(wDict.preTitleOws, { m: preM });
@@ -5071,7 +5092,10 @@
         return { ...item, name: resolvedName, cue: resolvedCue };
       });
 
-      const injected = state.injectedDrills.map(d => ({ name: `AI: ${d}`, cue: dt.aiDrillCue, work: 45, rest: 15 }));
+const injected = (state.injectedDrills || [])
+        .map(d => normalizeDrillLabel(d, state.lang))
+        .filter(Boolean)
+        .map(name => ({ name: `AI: ${name}`, cue: dt.aiDrillCue, work: 45, rest: 15 }));
       drylandList = [...injected, ...base];
 
       const cycleMinutes = drylandList.length;
@@ -6487,3 +6511,4 @@
   </script>
 </body>
 </html>
+
