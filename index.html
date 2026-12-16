@@ -16,6 +16,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- MediaPipe Pose AI (Real-Time Swim Biomechanics) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
 
   <script>
     tailwind.config = {
@@ -722,7 +724,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- MODULE 3: TECHNIQUE (4-STROKE BIOMECHANICS CANVAS LAB)              -->
+    <!-- MODULE 3: TECHNIQUE (4-STROKE MEDIAPIPE POSE AI BIOMECHANICS LAB)    -->
     <!-- =================================================================== -->
     <section id="view-technique" class="module-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -744,8 +746,9 @@
         <div class="lg:col-span-7 surface-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-coastal-sage animate-pulse"></span>
-              <span class="font-extrabold text-sm text-main">RTMPose-Swim Kinematic Overlay (60 FPS)</span>
+              <span id="mp-status-dot" class="w-2.5 h-2.5 rounded-full bg-coastal-sage animate-pulse"></span>
+              <span class="font-extrabold text-sm text-main">MediaPipe Pose AI • Kinematic Overlay</span>
+              <span id="mp-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-coastal-tealTint text-coastal-teal">SIMULATOR</span>
             </div>
 
             <div class="flex items-center gap-2">
@@ -753,18 +756,37 @@
               <button type="button" onclick="toggleBiomechMode('fault')" id="btn-mode-fault" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">Fault Sim</button>
               <label class="cursor-pointer px-3 py-1.5 rounded-xl surface-subcard hover:border-coastal-teal text-xs font-bold text-coastal-teal flex items-center gap-1.5">
                 <i class="fa-solid fa-upload"></i>
-                <span data-i18n="btn_upload_frame">Upload Frame</span>
+                <span data-i18n="btn_upload_frame">Upload Video / Photo</span>
                 <input type="file" accept="image/*,video/*" class="hidden" onchange="handleBiomechUpload(event)" />
               </label>
             </div>
           </div>
 
           <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#0B1F33] border border-soft">
+            <video id="biomech-video" playsinline muted loop crossorigin="anonymous" class="hidden"></video>
             <canvas id="biomech-canvas" class="w-full h-full block"></canvas>
             <div class="absolute top-3 left-3 bg-slate-950/80 text-white px-3 py-1.5 rounded-xl text-[11px] font-mono">
               <div>EVF Catch Angle: <span id="hud-evf-val" class="text-teal-300 font-bold">114°</span></div>
               <div>Streamline Pitch: <span id="hud-pitch-val" class="text-sky-300 font-bold">11°</span></div>
+              <div id="hud-tracked-side" class="text-[10px] text-slate-400">Mode: 60 FPS Model</div>
             </div>
+          </div>
+
+          <!-- Video Playback & Slow-Motion Controls (Shown when Video/Photo is loaded) -->
+          <div id="biomech-media-controls" class="hidden surface-subcard p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-video-play" onclick="toggleBiomechVideoPlay()" class="px-3 py-1.5 rounded-lg bg-coastal-teal text-white font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-pause"></i><span>Pause</span>
+              </button>
+              <div class="flex items-center gap-1 bg-[var(--bg-card)] p-1 rounded-lg border border-soft font-mono text-[11px]">
+                <button type="button" onclick="setBiomechPlaybackRate(1.0)" data-rate="1" class="rate-btn px-2 py-0.5 rounded bg-coastal-teal text-white font-bold">1.0x</button>
+                <button type="button" onclick="setBiomechPlaybackRate(0.5)" data-rate="0.5" class="rate-btn px-2 py-0.5 rounded text-muted font-bold">0.5x</button>
+                <button type="button" onclick="setBiomechPlaybackRate(0.25)" data-rate="0.25" class="rate-btn px-2 py-0.5 rounded text-muted font-bold">0.25x</button>
+              </div>
+            </div>
+            <button type="button" onclick="resetBiomechMedia()" class="px-3 py-1.5 rounded-lg bg-coastal-roseTint text-coastal-rose font-bold">
+              <i class="fa-solid fa-rotate-left mr-1"></i>Reset to 60 FPS Sim
+            </button>
           </div>
         </div>
 
@@ -2855,7 +2877,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // MODULE 3: 4-STROKE BIOMECHANICS 60FPS CANVAS LAB
+    // MODULE 3: 4-STROKE MEDIAPIPE POSE AI BIOMECHANICS LAB
     // -----------------------------------------------------------------------
     const STROKE_PROFILES = {
       freestyle: {
@@ -2890,19 +2912,109 @@
       }
     };
 
-    let biomechUploadedImg = null;
+    const mpState = {
+      instance: null,
+      ready: false,
+      busy: false,
+      sourceType: 'sim', // 'sim' | 'image' | 'video'
+      imageEl: null,
+      videoUrl: null,
+      landmarks: null,
+      activeSide: 'RIGHT'
+    };
+
     let biomechPhase = 0;
+
+    function initMediaPipePose() {
+      if (mpState.instance || typeof Pose === 'undefined') return;
+      try {
+        const pose = new Pose({
+          locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`
+        });
+        pose.setOptions({
+          modelComplexity: 1,
+          smoothLandmarks: true,
+          enableSegmentation: false,
+          minDetectionConfidence: 0.5,
+          minTrackingConfidence: 0.5
+        });
+        pose.onResults(onMediaPipeResults);
+        mpState.instance = pose;
+        mpState.ready = true;
+      } catch (e) {
+        console.warn('MediaPipe Pose init fallback:', e);
+      }
+    }
+
+    function calcJointAngleDeg(a, b, c) {
+      const abx = a.x - b.x;
+      const aby = a.y - b.y;
+      const cbx = c.x - b.x;
+      const cby = c.y - b.y;
+      const dot = abx * cbx + aby * cby;
+      const mag = Math.hypot(abx, aby) * Math.hypot(cbx, cby);
+      if (mag < 1e-6) return 114;
+      const cosVal = Math.min(1, Math.max(-1, dot / mag));
+      return Math.round((Math.acos(cosVal) * 180) / Math.PI);
+    }
+
+    function onMediaPipeResults(results) {
+      mpState.busy = false;
+      if (!results || !results.poseLandmarks) return;
+
+      const lm = results.poseLandmarks;
+      mpState.landmarks = lm;
+
+      // Determine camera-facing side (Left: 11,13,15,23 | Right: 12,14,16,24)
+      const leftVis = (lm[11]?.visibility || 0) + (lm[13]?.visibility || 0) + (lm[15]?.visibility || 0) + (lm[23]?.visibility || 0);
+      const rightVis = (lm[12]?.visibility || 0) + (lm[14]?.visibility || 0) + (lm[16]?.visibility || 0) + (lm[24]?.visibility || 0);
+      const useRight = rightVis >= leftVis;
+      mpState.activeSide = useRight ? 'RIGHT' : 'LEFT';
+
+      const sh = useRight ? lm[12] : lm[11];
+      const el = useRight ? lm[14] : lm[13];
+      const wr = useRight ? lm[16] : lm[15];
+      const hip = useRight ? lm[24] : lm[23];
+
+      if (sh && el && wr && hip) {
+        const rawEvf = Math.min(165, Math.max(95, calcJointAngleDeg(sh, el, wr)));
+        const dx = Math.max(0.02, Math.abs(sh.x - hip.x));
+        const dy = Math.abs(hip.y - sh.y);
+        const rawPitch = Math.min(42, Math.max(5, Math.round((Math.atan2(dy, dx) * 180) / Math.PI)));
+
+        const shoulderSpanY = Math.abs((lm[11]?.y || 0) - (lm[12]?.y || 0));
+        const torsoLen = Math.max(0.05, Math.hypot(sh.x - hip.x, sh.y - hip.y));
+        const rawRot = Math.min(100, Math.max(25, Math.round((shoulderSpanY / torsoLen) * 180)));
+
+        // Smooth live telemetry updates
+        state.biomechMetrics.evf = Math.round(state.biomechMetrics.evf * 0.65 + rawEvf * 0.35);
+        state.biomechMetrics.pitch = Math.round(state.biomechMetrics.pitch * 0.65 + rawPitch * 0.35);
+        state.biomechMetrics.rot = Math.round(state.biomechMetrics.rot * 0.65 + rawRot * 0.35);
+
+        const badge = document.getElementById('mp-status-badge');
+        if (badge) {
+          badge.textContent = `AI TRACKING (${mpState.activeSide})`;
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-coastal-sageTint text-coastal-sage';
+        }
+        renderBiomechUI();
+      }
+    }
 
     function setBiomechStroke(strokeKey) {
       state.biomechStroke = strokeKey;
-      const prof = STROKE_PROFILES[strokeKey] || STROKE_PROFILES.freestyle;
-      state.biomechMetrics = { ...prof[state.biomechMode] };
+      if (mpState.sourceType === 'sim') {
+        const prof = STROKE_PROFILES[strokeKey] || STROKE_PROFILES.freestyle;
+        state.biomechMetrics = { ...prof[state.biomechMode] };
+      }
       saveAppState();
       renderBiomechUI();
     }
 
     function toggleBiomechMode(mode) {
       state.biomechMode = mode;
+      if (mpState.sourceType !== 'sim') {
+        resetBiomechMedia();
+      }
       const prof = STROKE_PROFILES[state.biomechStroke] || STROKE_PROFILES.freestyle;
       state.biomechMetrics = { ...prof[mode] };
       saveAppState();
@@ -2930,10 +3042,10 @@
       const elBtn = document.getElementById('btn-mode-elite');
       const flBtn = document.getElementById('btn-mode-fault');
       if (elBtn && flBtn) {
-        elBtn.className = state.biomechMode === 'elite'
+        elBtn.className = state.biomechMode === 'elite' && mpState.sourceType === 'sim'
           ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-coastal-sage text-white'
           : 'px-3 py-1.5 rounded-xl text-xs font-bold surface-subcard text-muted';
-        flBtn.className = state.biomechMode === 'fault'
+        flBtn.className = state.biomechMode === 'fault' && mpState.sourceType === 'sim'
           ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-coastal-rose text-white'
           : 'px-3 py-1.5 rounded-xl text-xs font-bold surface-subcard text-muted';
       }
@@ -2960,26 +3072,111 @@
 
       document.getElementById('hud-evf-val').textContent = `${m.evf}°`;
       document.getElementById('hud-pitch-val').textContent = `${m.pitch}°`;
+
+      const sideHud = document.getElementById('hud-tracked-side');
+      if (sideHud) {
+        sideHud.textContent = mpState.sourceType === 'sim'
+          ? 'Mode: 60 FPS Kinematic Model'
+          : `MediaPipe AI • ${mpState.activeSide} Side`;
+      }
     }
 
-    function handleBiomechUpload(ev) {
+    async function handleBiomechUpload(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
+
+      initMediaPipePose();
+      mpState.landmarks = null;
+      const videoEl = document.getElementById('biomech-video');
+      const controls = document.getElementById('biomech-media-controls');
+      const badge = document.getElementById('mp-status-badge');
+
+      if (mpState.videoUrl) {
+        URL.revokeObjectURL(mpState.videoUrl);
+        mpState.videoUrl = null;
+      }
+
       if (file.type.startsWith('image/')) {
+        if (videoEl) videoEl.pause();
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
-          img.onload = () => {
-            biomechUploadedImg = img;
-            showToast('Swim frame loaded! Pose skeleton calibrated.', 'success');
+          img.onload = async () => {
+            mpState.sourceType = 'image';
+            mpState.imageEl = img;
+            controls?.classList.remove('hidden');
+            document.getElementById('btn-video-play')?.classList.add('hidden');
+            if (badge) badge.textContent = 'ANALYZING PHOTO...';
+            if (mpState.ready && mpState.instance) {
+              mpState.busy = true;
+              await mpState.instance.send({ image: img });
+            }
+            showToast('Photo loaded! MediaPipe Pose skeleton calibrated.', 'success');
           };
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
-      } else {
-        biomechUploadedImg = null;
-        showToast(`Video "${file.name}" analyzed! Skeleton tracking synced.`, 'success');
+      } else if (file.type.startsWith('video/')) {
+        mpState.sourceType = 'video';
+        mpState.imageEl = null;
+        mpState.videoUrl = URL.createObjectURL(file);
+        if (videoEl) {
+          videoEl.src = mpState.videoUrl;
+          videoEl.playbackRate = 1.0;
+          await videoEl.play();
+        }
+        controls?.classList.remove('hidden');
+        document.getElementById('btn-video-play')?.classList.remove('hidden');
+        if (badge) badge.textContent = 'AI VIDEO ACTIVE';
+        showToast(`Tracking "${file.name}" with MediaPipe Pose AI!`, 'success');
       }
+      ev.target.value = '';
+    }
+
+    function toggleBiomechVideoPlay() {
+      const videoEl = document.getElementById('biomech-video');
+      const btn = document.getElementById('btn-video-play');
+      if (!videoEl || mpState.sourceType !== 'video') return;
+      if (videoEl.paused) {
+        videoEl.play();
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-pause"></i><span>Pause</span>';
+      } else {
+        videoEl.pause();
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i><span>Play</span>';
+      }
+    }
+
+    function setBiomechPlaybackRate(rate) {
+      const videoEl = document.getElementById('biomech-video');
+      if (videoEl) videoEl.playbackRate = rate;
+      document.querySelectorAll('.rate-btn').forEach(b => {
+        const active = parseFloat(b.getAttribute('data-rate')) === rate;
+        b.className = active
+          ? 'rate-btn px-2 py-0.5 rounded bg-coastal-teal text-white font-bold'
+          : 'rate-btn px-2 py-0.5 rounded text-muted font-bold';
+      });
+    }
+
+    function resetBiomechMedia() {
+      const videoEl = document.getElementById('biomech-video');
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+      }
+      if (mpState.videoUrl) {
+        URL.revokeObjectURL(mpState.videoUrl);
+        mpState.videoUrl = null;
+      }
+      mpState.sourceType = 'sim';
+      mpState.imageEl = null;
+      mpState.landmarks = null;
+      document.getElementById('biomech-media-controls')?.classList.add('hidden');
+      const badge = document.getElementById('mp-status-badge');
+      if (badge) {
+        badge.textContent = 'SIMULATOR';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-coastal-tealTint text-coastal-teal';
+      }
+      renderBiomechUI();
     }
 
     function injectBiomechDrills() {
@@ -3002,6 +3199,77 @@
       canvas.height = rect.height || 360;
     }
 
+    function drawMediaFit(ctx, media, mw, mh, cw, ch) {
+      const scale = Math.min(cw / mw, ch / mh);
+      const dw = mw * scale;
+      const dh = mh * scale;
+      const dx = (cw - dw) / 2;
+      const dy = (ch - dh) / 2;
+      ctx.fillStyle = '#071422';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(media, dx, dy, dw, dh);
+      return { dx, dy, dw, dh };
+    }
+
+    function drawMediaPipeSkeleton(ctx, box, lm) {
+      if (!lm) return;
+      const pt = (idx) => ({
+        x: box.dx + lm[idx].x * box.dw,
+        y: box.dy + lm[idx].y * box.dh,
+        vis: lm[idx].visibility || 0
+      });
+
+      const connections = [
+        [11, 12], [11, 23], [12, 24], [23, 24],
+        [11, 13], [13, 15], [12, 14], [14, 16],
+        [23, 25], [25, 27], [24, 26], [26, 28]
+      ];
+
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      connections.forEach(([i, j]) => {
+        const a = pt(i);
+        const b = pt(j);
+        if (a.vis > 0.35 && b.vis > 0.35) {
+          const isArm = (i === 11 || i === 12 || i === 13 || i === 14);
+          ctx.strokeStyle = isArm && state.biomechMetrics.evf > 125 ? '#FB7185' : '#2DD4BF';
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      });
+
+      const keyJoints = [
+        { idx: 0, label: 'Head', warn: state.biomechMetrics.pitch > 20 },
+        { idx: 11, label: 'L-Sh', warn: false },
+        { idx: 12, label: 'R-Sh', warn: false },
+        { idx: 13, label: 'L-Elb', warn: state.biomechMetrics.evf > 125 },
+        { idx: 14, label: 'R-Elb', warn: state.biomechMetrics.evf > 125 },
+        { idx: 15, label: 'L-Wri', warn: false },
+        { idx: 16, label: 'R-Wri', warn: false },
+        { idx: 23, label: 'L-Hip', warn: state.biomechMetrics.pitch > 20 },
+        { idx: 24, label: 'R-Hip', warn: state.biomechMetrics.pitch > 20 },
+        { idx: 25, label: 'L-Knee', warn: false },
+        { idx: 26, label: 'R-Knee', warn: false },
+        { idx: 27, label: 'L-Ank', warn: false },
+        { idx: 28, label: 'R-Ank', warn: false }
+      ];
+
+      keyJoints.forEach(item => {
+        const p = pt(item.idx);
+        if (p.vis > 0.35) {
+          ctx.fillStyle = item.warn ? '#FB7185' : '#38BDF8';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 10px Inter, sans-serif';
+          ctx.fillText(item.label, p.x + 7, p.y - 5);
+        }
+      });
+    }
+
     function renderBiomechLoop() {
       const canvas = document.getElementById('biomech-canvas');
       const techView = document.getElementById('view-technique');
@@ -3011,86 +3279,96 @@
         const h = canvas.height;
         ctx.clearRect(0, 0, w, h);
 
-        if (biomechUploadedImg) {
-          ctx.globalAlpha = 0.45;
-          ctx.drawImage(biomechUploadedImg, 0, 0, w, h);
-          ctx.globalAlpha = 1.0;
+        if (mpState.sourceType === 'video') {
+          const videoEl = document.getElementById('biomech-video');
+          if (videoEl && videoEl.readyState >= 2) {
+            const box = drawMediaFit(ctx, videoEl, videoEl.videoWidth || 640, videoEl.videoHeight || 360, w, h);
+            if (!videoEl.paused && !mpState.busy && mpState.ready && mpState.instance) {
+              mpState.busy = true;
+              mpState.instance.send({ image: videoEl }).catch(() => { mpState.busy = false; });
+            }
+            drawMediaPipeSkeleton(ctx, box, mpState.landmarks);
+          }
+        } else if (mpState.sourceType === 'image' && mpState.imageEl) {
+          const box = drawMediaFit(ctx, mpState.imageEl, mpState.imageEl.width, mpState.imageEl.height, w, h);
+          drawMediaPipeSkeleton(ctx, box, mpState.landmarks);
         } else {
+          // Default 60 FPS Kinematic Simulator
           const grad = ctx.createLinearGradient(0, 0, 0, h);
           grad.addColorStop(0, '#0E3A5D');
           grad.addColorStop(0.4, '#0B5378');
           grad.addColorStop(1, '#081B2E');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
-        }
 
-        const waterY = h * 0.40;
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        ctx.moveTo(0, waterY);
-        ctx.lineTo(w, waterY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        biomechPhase += 0.045;
-        const m = state.biomechMetrics;
-        const hipX = w * 0.44;
-        const hipY = waterY + 14 + (m.pitch - 11) * 0.65;
-        const shoulderX = w * 0.61;
-        const shoulderY = waterY + 6 + Math.sin(biomechPhase) * 4;
-
-        const rad = (m.pitch * Math.PI) / 180;
-        const headX = shoulderX + Math.cos(rad) * 46;
-        const headY = shoulderY - Math.sin(rad) * 46;
-
-        const kneeX = hipX - 65;
-        const kneeY = hipY + 8 + Math.sin(biomechPhase * 2) * 11;
-        const ankleX = kneeX - 65;
-        const ankleY = kneeY + Math.cos(biomechPhase * 2) * 16;
-
-        const cycle = Math.sin(biomechPhase);
-        const dropFactor = (m.evf - 95) / 70;
-        const elbowX = shoulderX + 16 + cycle * 34;
-        const elbowY = shoulderY + 34 + dropFactor * 28;
-        const wristX = elbowX - 16 + cycle * 44;
-        const wristY = elbowY + 46 - dropFactor * 18;
-
-        const drawSeg = (x1, y1, x2, y2, color) => {
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 5;
-          ctx.lineCap = 'round';
+          const waterY = h * 0.40;
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 6]);
           ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
+          ctx.moveTo(0, waterY);
+          ctx.lineTo(w, waterY);
           ctx.stroke();
-        };
+          ctx.setLineDash([]);
 
-        const drawDot = (x, y, warn, text) => {
-          ctx.fillStyle = warn ? '#FB7185' : '#2DD4BF';
-          ctx.beginPath();
-          ctx.arc(x, y, 6, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#F8FAFC';
-          ctx.font = '600 11px Inter, sans-serif';
-          ctx.fillText(text, x - 14, y - 10);
-        };
+          biomechPhase += 0.045;
+          const m = state.biomechMetrics;
+          const hipX = w * 0.44;
+          const hipY = waterY + 14 + (m.pitch - 11) * 0.65;
+          const shoulderX = w * 0.61;
+          const shoulderY = waterY + 6 + Math.sin(biomechPhase) * 4;
 
-        drawSeg(ankleX, ankleY, kneeX, kneeY, '#38BDF8');
-        drawSeg(kneeX, kneeY, hipX, hipY, '#38BDF8');
-        drawSeg(hipX, hipY, shoulderX, shoulderY, '#2DD4BF');
-        drawSeg(shoulderX, shoulderY, headX, headY, m.pitch > 20 ? '#FB7185' : '#2DD4BF');
-        drawSeg(shoulderX, shoulderY, elbowX, elbowY, m.evf > 125 ? '#FB7185' : '#2DD4BF');
-        drawSeg(elbowX, elbowY, wristX, wristY, '#38BDF8');
+          const rad = (m.pitch * Math.PI) / 180;
+          const headX = shoulderX + Math.cos(rad) * 46;
+          const headY = shoulderY - Math.sin(rad) * 46;
 
-        drawDot(ankleX, ankleY, false, 'Ankle');
-        drawDot(kneeX, kneeY, false, 'Knee');
-        drawDot(hipX, hipY, m.pitch > 20, 'Hip');
-        drawDot(shoulderX, shoulderY, m.rot < 60, 'Shoulder');
-        drawDot(headX, headY, m.pitch > 20, 'Head');
-        drawDot(elbowX, elbowY, m.evf > 125, `Elbow ${m.evf}°`);
-        drawDot(wristX, wristY, false, 'Wrist');
+          const kneeX = hipX - 65;
+          const kneeY = hipY + 8 + Math.sin(biomechPhase * 2) * 11;
+          const ankleX = kneeX - 65;
+          const ankleY = kneeY + Math.cos(biomechPhase * 2) * 16;
+
+          const cycle = Math.sin(biomechPhase);
+          const dropFactor = (m.evf - 95) / 70;
+          const elbowX = shoulderX + 16 + cycle * 34;
+          const elbowY = shoulderY + 34 + dropFactor * 28;
+          const wristX = elbowX - 16 + cycle * 44;
+          const wristY = elbowY + 46 - dropFactor * 18;
+
+          const drawSeg = (x1, y1, x2, y2, color) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          };
+
+          const drawDot = (x, y, warn, text) => {
+            ctx.fillStyle = warn ? '#FB7185' : '#2DD4BF';
+            ctx.beginPath();
+            ctx.arc(x, y, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#F8FAFC';
+            ctx.font = '600 11px Inter, sans-serif';
+            ctx.fillText(text, x - 14, y - 10);
+          };
+
+          drawSeg(ankleX, ankleY, kneeX, kneeY, '#38BDF8');
+          drawSeg(kneeX, kneeY, hipX, hipY, '#38BDF8');
+          drawSeg(hipX, hipY, shoulderX, shoulderY, '#2DD4BF');
+          drawSeg(shoulderX, shoulderY, headX, headY, m.pitch > 20 ? '#FB7185' : '#2DD4BF');
+          drawSeg(shoulderX, shoulderY, elbowX, elbowY, m.evf > 125 ? '#FB7185' : '#2DD4BF');
+          drawSeg(elbowX, elbowY, wristX, wristY, '#38BDF8');
+
+          drawDot(ankleX, ankleY, false, 'Ankle');
+          drawDot(kneeX, kneeY, false, 'Knee');
+          drawDot(hipX, hipY, m.pitch > 20, 'Hip');
+          drawDot(shoulderX, shoulderY, m.rot < 60, 'Shoulder');
+          drawDot(headX, headY, m.pitch > 20, 'Head');
+          drawDot(elbowX, elbowY, m.evf > 125, `Elbow ${m.evf}°`);
+          drawDot(wristX, wristY, false, 'Wrist');
+        }
       }
       requestAnimationFrame(renderBiomechLoop);
     }
