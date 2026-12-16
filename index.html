@@ -18,6 +18,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <!-- MediaPipe Pose AI (Real-Time Swim Biomechanics) -->
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+  <!-- Supabase JS v2 (Real-Time Cloud Database & Auth) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Stripe.js v3 (PCI-DSS Global Checkout & 14-Day Trials) -->
+  <script src="https://js.stripe.com/v3/"></script>
 
   <script>
     tailwind.config = {
@@ -165,6 +169,7 @@
         <!-- 5-Language Switcher (EN default, DE, ES, ZH, FR) -->
         <div class="flex items-center surface-subcard p-1 rounded-xl" role="group" aria-label="Language Switcher">
           <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">EN</button>
+          <button type="button" onclick="setLanguage('bg')" data-lang="bg" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">BG</button>
           <button type="button" onclick="setLanguage('de')" data-lang="de" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">DE</button>
           <button type="button" onclick="setLanguage('es')" data-lang="es" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">ES</button>
           <button type="button" onclick="setLanguage('zh')" data-lang="zh" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">中文</button>
@@ -1200,7 +1205,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE-OVER DRAWER: WORLDWIDE ACCOUNT, BIOMETRICS & LIVE CLOUD APIs    -->
   <!-- ===================================================================== -->
-  <div id="profile-drawer" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
+  <div id="profile-drawer" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex justify-end">
     <div class="bg-[var(--bg-card)] w-full max-w-md h-full p-6 overflow-y-auto border-l border-soft space-y-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-soft pb-3">
         <div>
@@ -1277,9 +1282,17 @@
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-coastal-sage">Production Cloud &amp; Stripe Connector</h3>
           <span id="cloud-mode-pill" class="text-[10px] font-mono px-2 py-0.5 rounded bg-coastal-tealTint text-coastal-teal font-bold">SANDBOX READY</span>
         </div>
-        <p class="text-[11px] text-muted">Paste your live Supabase &amp; Stripe keys to switch from local storage to production cloud sync &amp; real billing.</p>
+        <p class="text-[11px] text-muted">Paste your Supabase &amp; Stripe keys to enable live PostgreSQL sync &amp; real 14-day trial Stripe Checkout.</p>
         <input id="cfg-supabase-url" type="url" placeholder="Supabase URL (https://xyz.supabase.co)" class="w-full surface-subcard px-3 py-1.5 font-mono text-[11px] text-main" />
-        <input id="cfg-stripe-pk" type="text" placeholder="Stripe Publishable Key (pk_live_...)" class="w-full surface-subcard px-3 py-1.5 font-mono text-[11px] text-main" />
+        <input id="cfg-supabase-anon" type="password" placeholder="Supabase Anon Public Key (eyJhbGci...)" class="w-full surface-subcard px-3 py-1.5 font-mono text-[11px] text-main" />
+        <input id="cfg-stripe-pk" type="text" placeholder="Stripe Publishable Key (pk_live_... or pk_test_...)" class="w-full surface-subcard px-3 py-1.5 font-mono text-[11px] text-main" />
+        <input id="cfg-stripe-endpoint" type="url" placeholder="Stripe Checkout Edge Function or Payment Link URL" class="w-full surface-subcard px-3 py-1.5 font-mono text-[11px] text-main" />
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="syncStateToSupabase(true)" class="px-3 py-1.5 rounded-lg bg-coastal-sageTint text-coastal-sage font-extrabold text-[11px] hover:opacity-90 transition">
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync Cloud Now
+          </button>
+          <span id="cloud-last-sync-lbl" class="text-[10px] font-mono text-subtle">Local Storage Active</span>
+        </div>
       </div>
 
       <button type="button" onclick="registerGlobalAccount()" class="w-full py-3 rounded-xl bg-coastal-teal hover:bg-coastal-tealHover text-white font-extrabold text-xs transition" data-i18n="btn_create_account">
@@ -1298,7 +1311,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL: LEGAL, DATA PROCESSING & DATABASE STORAGE POLICIES             -->
   <!-- ===================================================================== -->
-  <div id="policies-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="policies-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card max-w-2xl w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-soft pb-3">
         <h2 class="font-extrabold text-base text-main" data-i18n="pol_modal_title">Terms of Use, Data Processing &amp; Database Storage Policy</h2>
@@ -1318,7 +1331,7 @@
   <!-- ===================================================================== -->
   <!-- MODAL: WATERPROOF PRINTABLE POOLSIDE CARD                             -->
   <!-- ===================================================================== -->
-  <div id="poolside-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="poolside-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[88vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
         <div>
@@ -1341,13 +1354,13 @@
     const STORAGE_KEY = 'blswim_production_v5';
 
     const GLOBAL_DIAL_CODES = [
+      { code: '+359', label: '🇧🇬 +359' },
       { code: '+1', label: '🇺🇸/🇨🇦 +1' },
       { code: '+44', label: '🇬🇧 +44' },
       { code: '+49', label: '🇩🇪 +49' },
       { code: '+34', label: '🇪🇸 +34' },
       { code: '+33', label: '🇫🇷 +33' },
       { code: '+86', label: '🇨🇳 +86' },
-      { code: '+359', label: '🇧🇬 +359' },
       { code: '+39', label: '🇮🇹 +39' },
       { code: '+31', label: '🇳🇱 +31' },
       { code: '+41', label: '🇨🇭 +41' },
@@ -1377,6 +1390,123 @@
     ];
 
     const I18N = {
+      bg: {
+        brand_tagline: 'Наука за плуването • Биомеханика • Биометрично хранене',
+        btn_get_app: 'Инсталирай',
+        btn_plans_trial: 'Планове и 14д тест',
+        btn_account: 'Профил',
+        nav_today: 'Днес',
+        nav_pool: 'Басейн',
+        nav_technique: 'Техника',
+        nav_dryland_fuel: 'Суха и хранене',
+        nav_pro_hub: 'Pro Hub',
+        today_title: 'Биометричен команден център за днес',
+        today_subtitle: 'Калибриране в реално време: синхронизира дистанцията в басейна, сухата тренировка и храненето по Richard Chessor.',
+        btn_start_trial: '14-дневен безплатен тест',
+        wearables_title: 'Синхронизация със смарт часовници (Apple Watch • Garmin • WHOOP • Polar)',
+        lbl_readiness_score: 'Дневна готовност (Readiness)',
+        bio_inputs_title: 'Сутрешна биометрия и възстановяване',
+        lbl_hrv: 'HRV (RMSSD)',
+        lbl_rhr: 'Пулс в покой',
+        lbl_sleep: 'Качество и часове сън',
+        lbl_soreness: 'Умора в раменете / мускулите',
+        chart_zones_title: 'Днешно разпределение по зони на Maglischo',
+        chart_si_title: '8-седмичен индекс на загребване (SI) и CSS ефективност',
+        pool_title: 'Лаборатория за басейн и открити води',
+        pool_subtitle: 'Генерирай персонална тренировка за всяка точна дистанция на 25м, 50м или в открити води.',
+        sub_workout_gen: 'Генератор на тренировки',
+        sub_css_analyzer: 'CSS и анализ на загребване',
+        gen_settings_title: 'Персонален плувен архитект (Всяка дистанция и среда)',
+        gen_settings_sub: 'Съобразен с точните метри, нивото на плувеца, средата (25м / 50м / открити води) и треньорската система.',
+        lbl_crowded_lane: 'Препълнен коридор (USRPT)',
+        lbl_pool_unit: 'Басейн / Среда',
+        venue_25m: '25м къс басейн',
+        venue_50m: '50м олимпийски басейн',
+        venue_ows: 'Открити води (Море / Езеро OWS)',
+        lbl_target_volume: 'Точна зададена дистанция (метри)',
+        lbl_methodology: 'Треньорска и научна система',
+        lbl_primary_stroke: 'Основен стил',
+        stroke_free: 'Свободен стил (Кроул)',
+        stroke_back: 'Гръб',
+        stroke_breast: 'Бруст',
+        stroke_fly: 'Бътерфлай',
+        stroke_im: 'Съчетано плуване (IM)',
+        stroke_starts: 'Стартове и делфин под вода',
+        lbl_capability: 'Ниво на плувеца',
+        cap_beginner: 'Начинаещ / Любител',
+        cap_masters: 'Мастърс / Триатлонист',
+        cap_competitive: 'Състезател',
+        cap_elite: 'Елит / Национален отбор',
+        lbl_session_focus: 'Фокус на тренировката',
+        foc_balanced: 'Балансирана периодизация',
+        foc_underwater: 'Подводни (UDK) и крака',
+        foc_racepace: 'Състезателно темпо и лактат',
+        foc_endurance: 'Аеробна издръжливост и ориентиране',
+        foc_shouldersafe: 'Щадяща раменете / Възстановяване',
+        lbl_available_gear: 'Екипировка:',
+        btn_clear: 'Изчисти',
+        btn_push_watch: 'Изпрати на часовник',
+        btn_poolside_card: 'Карта за басейна',
+        watch_hud_title: 'Смарт часовник HUD на живо',
+        css_calc_title: 'Калибриране на критична плувна скорост (CSS)',
+        stroke_ana_title: 'Кинематичен анализатор на ефективността след плуване',
+        tech_title: '4-стилова AI биомеханична лаборатория',
+        tech_subtitle: 'Провери ставните ъгли, качи видео или снимка и вмъкни коригиращи упражнения директно в плана си.',
+        btn_upload_frame: 'Качи видео / снимка',
+        diag_title: 'Кинематична диагностика и ефективност',
+        btn_inject_drills: 'Вмъкни коригиращите упражнения в днешния план',
+        df_title: 'Суха тренировка (S&C) и биометрично хранене',
+        df_subtitle: 'Силова и мобилна подготовка по избрана продължителност, съчетана с храненето по Richard Chessor.',
+        sub_dryland: 'Суха тренировка (S&C)',
+        sub_nutrition: 'AI биометрично хранене',
+        dryland_builder_title: 'Персонален архитект за сухи тренировки',
+        lbl_dryland_dur: 'Продължителност (мин)',
+        lbl_dryland_equip: 'Налично оборудване',
+        lbl_dryland_pillar: 'Тренировъчен фокус',
+        nutri_title: 'Периодизирано хранене по Richard Chessor',
+        nutri_sub: '„Хранене според натоварването“ — автоматично изчислено според теглото, готовността и изплуваните метри.',
+        pro_title: 'BLSwim Pro Hub и глобално членство',
+        pro_subtitle: '14-дневен безплатен тест, научна база на Bob Bowman и Richard Chessor, точки на World Aquatics и AI треньор.',
+        sub_plans_account: 'Планове и 14д тест',
+        sub_science_vault: 'Научна библиотека',
+        sub_wa_records: 'World Aquatics и съпротивление',
+        sub_ai_coach: 'BLSwim AI треньор',
+        trial_badge: '14-ДНЕВЕН БЕЗПЛАТЕН ТЕСТ • $0.00 ДНЕС',
+        plans_heading: 'Избери своя план BLSwim Performance',
+        bill_monthly: 'Месечно плащане',
+        bill_annual: 'Годишно плащане',
+        chk_payment_channel: 'Избери метод на плащане и активирай 14-дневния тест',
+        btn_view_policies: 'Условия, поверителност и база данни',
+        btn_activate_trial: 'Активирай 14-дневен безплатен тест ($0.00 днес)',
+        chk_consent_txt: 'Съгласен съм с Общите условия на BLSwim, условията за 14-дневния тест и криптираната обработка на биометрични данни.',
+        link_read: 'Прочети политиките',
+        vault_title: 'Научна база на лицензирани треньори и спортни нутриционисти',
+        vault_sub: 'Доказани протоколи от Bob Bowman, Richard Chessor, Tower 26 Open Water и олимпийска кондиционна подготовка.',
+        wa_calc_title: 'Точки на World Aquatics и стратегия по сплитове',
+        drag_title: 'Хидродинамично съпротивление и закон за мощността',
+        drag_desc: 'Активното съпротивление нараства с v², докато задвижващата мощност нараства на куб (P ∝ v³).',
+        coach_title: 'BLSwim AI спортен учен и треньор по плуване',
+        coach_subtitle: 'Персонални насоки според твоя CSS, готовност, биомеханика и хранителни цели.',
+        btn_send: 'Изпрати',
+        profile_drawer_title: 'Глобален профил и биометрия',
+        profile_drawer_sub: 'Световна регистрация с имейл и E.164 телефон',
+        acct_verified: 'ПОТВЪРДЕН ГЛОБАЛЕН ПРОФИЛ',
+        lbl_fullname: 'Име и фамилия',
+        lbl_email: 'Имейл адрес *',
+        lbl_phone_global: 'Международен телефон (E.164) *',
+        lbl_data_region: 'Регион на базата данни',
+        lbl_bio_params: 'Биометрично и метаболитно калибриране',
+        lbl_age: 'Възраст',
+        lbl_weight: 'Тегло (кг)',
+        lbl_height: 'Ръст (см)',
+        btn_create_account: 'Запази профила и синхронизирай',
+        btn_export_json: 'Експорт (JSON)',
+        btn_purge_db: 'Изтрий БД',
+        pol_modal_title: 'Условия за ползване, поверителност и съхранение на данни',
+        pol_tab_terms: '1. Условия и 14д тест',
+        pol_tab_privacy: '2. GDPR обработка',
+        pol_tab_database: '3. База данни и криптиране'
+      },
       en: {
         brand_tagline: 'Swim Science • Biomechanics • Biometric Fueling',
         btn_get_app: 'Get App',
@@ -2000,7 +2130,9 @@
       },
       cloudConfig: {
         supabaseUrl: '',
-        stripePk: ''
+        supabaseAnonKey: '',
+        stripePk: '',
+        stripeCheckoutUrl: ''
       },
       account: {
         verified: false,
@@ -3752,7 +3884,156 @@
       });
     }
 
-    function activateTrialSubscription() {
+
+    // -----------------------------------------------------------------------
+    // REAL SUPABASE CLOUD DATABASE & STRIPE CHECKOUT ENGINE
+    // -----------------------------------------------------------------------
+    let supabaseClientInstance = null;
+    let supabaseClientSignature = '';
+
+    function getSupabaseClient() {
+      const url = (state.cloudConfig?.supabaseUrl || '').trim();
+      const key = (state.cloudConfig?.supabaseAnonKey || '').trim();
+      if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
+        return null;
+      }
+      const sig = `${url}::${key}`;
+      if (!supabaseClientInstance || supabaseClientSignature !== sig) {
+        supabaseClientInstance = window.supabase.createClient(url, key);
+        supabaseClientSignature = sig;
+      }
+      return supabaseClientInstance;
+    }
+
+    async function syncStateToSupabase(notify = false) {
+      const sb = getSupabaseClient();
+      const syncLbl = document.getElementById('cloud-last-sync-lbl');
+      if (!sb) {
+        if (notify) {
+          showToast('Enter both Supabase Project URL and Supabase Anon Public Key to sync with PostgreSQL.', 'warning');
+        }
+        return false;
+      }
+      if (!state.account.email) {
+        if (notify) {
+          showToast('Enter your Email Address first so Supabase can key your athlete record.', 'warning');
+        }
+        return false;
+      }
+
+      try {
+        if (syncLbl) syncLbl.textContent = 'Syncing to Supabase...';
+        const payload = {
+          email: state.account.email.toLowerCase(),
+          full_name: state.account.name,
+          phone_e164: `${state.account.dialCode}${state.account.phone.replace(/\s+/g, '')}`,
+          data_region: state.account.region,
+          sex: state.account.sex,
+          age: state.account.age,
+          weight_kg: state.account.weight,
+          height_cm: state.account.height,
+          css_pace_sec: Number(getCssPace100().toFixed(2)),
+          readiness_score: computeReadinessScore(),
+          hrv_ms: state.hrv,
+          rhr_bpm: state.rhr,
+          sleep_hrs: state.sleep,
+          soreness_score: state.soreness,
+          selected_plan: state.selectedPlan,
+          billing_cycle: state.billingCycle,
+          trial_active: Boolean(state.account.verified),
+          preferred_lang: state.lang,
+          updated_at: new Date().toISOString()
+        };
+
+        const { error: upsertErr } = await sb
+          .from('blswim_athletes')
+          .upsert(payload, { onConflict: 'email' });
+
+        if (upsertErr) throw upsertErr;
+
+        await sb.from('blswim_sessions').insert({
+          athlete_email: state.account.email.toLowerCase(),
+          venue: state.venue,
+          target_meters: state.customSwimMeters,
+          methodology: state.methodology,
+          primary_stroke: state.stroke,
+          dryland_mins: state.drylandMins,
+          readiness_score: computeReadinessScore(),
+          workout_json: generatedSets
+        });
+
+        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (syncLbl) syncLbl.textContent = `Supabase synced ${nowTime}`;
+        if (notify) {
+          showToast(`Synced athlete profile & ${state.customSwimMeters}m workout to Supabase (${state.account.region})!`, 'success');
+        }
+        return true;
+      } catch (err) {
+        console.error('Supabase sync error:', err);
+        if (syncLbl) syncLbl.textContent = 'Sync check needed';
+        if (notify) {
+          showToast(`Supabase sync notice: ${err.message || 'Verify blswim_athletes table via supabase_setup.sql'}`, 'warning');
+        }
+        return false;
+      }
+    }
+
+    async function launchRealStripeCheckout(tier, isAnnual, email, phoneFull) {
+      const endpoint = (state.cloudConfig?.stripeCheckoutUrl || '').trim();
+      const stripePk = (state.cloudConfig?.stripePk || '').trim();
+      if (!endpoint) return false;
+
+      // Case A: Direct Stripe Payment Link (https://buy.stripe.com/...)
+      if (endpoint.includes('buy.stripe.com')) {
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const targetUrl = `${endpoint}${sep}prefilled_email=${encodeURIComponent(email)}&client_reference_id=${encodeURIComponent(tier.id + '_' + state.billingCycle)}`;
+        showToast('Redirecting to Stripe Secure 14-Day Trial Checkout...', 'info');
+        window.location.href = targetUrl;
+        return true;
+      }
+
+      // Case B: Supabase Edge Function or Backend Checkout API
+      try {
+        showToast('Creating encrypted Stripe 14-Day Free Trial session...', 'info');
+        const headers = { 'Content-Type': 'application/json' };
+        if (state.cloudConfig?.supabaseAnonKey) {
+          headers['Authorization'] = `Bearer ${state.cloudConfig.supabaseAnonKey.trim()}`;
+        }
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            planId: tier.id,
+            planName: tier.name,
+            billingCycle: isAnnual ? 'annual' : 'monthly',
+            trialPeriodDays: 14,
+            unitAmountCents: Math.round((isAnnual ? tier.monthlyPrice * 0.90 : tier.monthlyPrice) * 100),
+            customerEmail: email,
+            customerPhone: phoneFull,
+            paymentChannel: state.paymentChannel,
+            successUrl: window.location.href.split('?')[0] + '?trial=success',
+            cancelUrl: window.location.href.split('?')[0] + '?trial=cancelled'
+          })
+        });
+        const data = await res.json();
+        if (data.url) {
+          window.location.href = data.url;
+          return true;
+        }
+        if (data.sessionId && stripePk && window.Stripe) {
+          const stripe = window.Stripe(stripePk);
+          const { error } = await stripe.redirectToCheckout({ sessionId: data.sessionId });
+          if (error) throw error;
+          return true;
+        }
+      } catch (err) {
+        console.error('Stripe checkout redirect error:', err);
+        showToast(`Stripe Checkout notice: ${err.message || 'Check Edge Function URL'}`, 'warning');
+      }
+      return false;
+    }
+
+    async function activateTrialSubscription() {
       const email = (document.getElementById('chk-email')?.value || state.account.email || '').trim();
       const phone = (document.getElementById('chk-phone')?.value || state.account.phone || '').trim();
       const dial = document.getElementById('chk-dial-code')?.value || state.account.dialCode || '+1';
@@ -3779,8 +4060,16 @@
       syncAccountUI();
 
       const tier = SUBSCRIPTION_TIERS.find(t => t.id === state.selectedPlan) || SUBSCRIPTION_TIERS[1];
-      const liveHint = state.cloudConfig.stripePk ? ' (Connected to Live Stripe Key)' : '';
-      showToast(`${tier.name} 14-Day Free Trial activated ($0.00 charged today)${liveHint}. Ends ${getTrialExpirationStr()}.`, 'success');
+      const isAnnual = state.billingCycle === 'annual';
+      await syncStateToSupabase(false);
+
+      const redirected = await launchRealStripeCheckout(tier, isAnnual, email, `${dial}${phone}`);
+      if (!redirected) {
+        const liveHint = state.cloudConfig.stripePk
+          ? ' (Add Stripe Checkout URL in Account for live redirect)'
+          : ' (Sandbox active — add Stripe Checkout URL in Account for live card billing)';
+        showToast(`${tier.name} 14-Day Free Trial activated ($0.00 charged today)${liveHint}. Ends ${getTrialExpirationStr()}.`, 'success');
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -4025,14 +4314,16 @@
       renderNutrition();
     }
 
-    function registerGlobalAccount() {
+    async function registerGlobalAccount() {
       const name = (document.getElementById('reg-name')?.value || 'Athlete').trim();
       const email = (document.getElementById('reg-email')?.value || '').trim();
-      const dial = document.getElementById('reg-dial-code')?.value || '+1';
+      const dial = document.getElementById('reg-dial-code')?.value || '+359';
       const phone = (document.getElementById('reg-phone')?.value || '').trim();
       const region = document.getElementById('reg-region')?.value || 'EU-Central (Frankfurt • GDPR)';
       const supaUrl = (document.getElementById('cfg-supabase-url')?.value || '').trim();
+      const supaAnon = (document.getElementById('cfg-supabase-anon')?.value || '').trim();
       const stripePk = (document.getElementById('cfg-stripe-pk')?.value || '').trim();
+      const stripeEndpoint = (document.getElementById('cfg-stripe-endpoint')?.value || '').trim();
 
       if (!email || !email.includes('@')) {
         showToast('Please enter a valid global email address.', 'warning');
@@ -4050,11 +4341,19 @@
       state.account.phone = phone;
       state.account.region = region;
       state.cloudConfig.supabaseUrl = supaUrl;
+      state.cloudConfig.supabaseAnonKey = supaAnon;
       state.cloudConfig.stripePk = stripePk;
+      state.cloudConfig.stripeCheckoutUrl = stripeEndpoint;
 
       saveAthleteBiometrics();
       syncAccountUI();
-      showToast(`Global profile saved in ${region}!`, 'success');
+      const cloudOk = await syncStateToSupabase(false);
+      showToast(
+        cloudOk
+          ? `Global profile saved & synced to Supabase (${region})!`
+          : `Global profile saved locally for ${region}!`,
+        'success'
+      );
     }
 
     function syncAccountUI() {
@@ -4070,12 +4369,20 @@
       if (document.getElementById('bio-height')) document.getElementById('bio-height').value = a.height;
 
       if (document.getElementById('cfg-supabase-url')) document.getElementById('cfg-supabase-url').value = state.cloudConfig.supabaseUrl || '';
+      if (document.getElementById('cfg-supabase-anon')) document.getElementById('cfg-supabase-anon').value = state.cloudConfig.supabaseAnonKey || '';
       if (document.getElementById('cfg-stripe-pk')) document.getElementById('cfg-stripe-pk').value = state.cloudConfig.stripePk || '';
+      if (document.getElementById('cfg-stripe-endpoint')) document.getElementById('cfg-stripe-endpoint').value = state.cloudConfig.stripeCheckoutUrl || '';
 
       const cloudPill = document.getElementById('cloud-mode-pill');
       if (cloudPill) {
-        const isLive = Boolean(state.cloudConfig.supabaseUrl || state.cloudConfig.stripePk);
-        cloudPill.textContent = isLive ? 'LIVE API LINKED' : 'SANDBOX READY';
+        const isSupabaseLive = Boolean(state.cloudConfig.supabaseUrl && state.cloudConfig.supabaseAnonKey);
+        const isStripeLive = Boolean(state.cloudConfig.stripePk || state.cloudConfig.stripeCheckoutUrl);
+        const isLive = isSupabaseLive || isStripeLive;
+        cloudPill.textContent = isSupabaseLive && isStripeLive
+          ? 'CLOUD + STRIPE LIVE'
+          : isLive
+          ? 'LIVE API LINKED'
+          : 'SANDBOX READY';
         cloudPill.className = isLive
           ? 'text-[10px] font-mono px-2 py-0.5 rounded bg-coastal-sageTint text-coastal-sage font-bold'
           : 'text-[10px] font-mono px-2 py-0.5 rounded bg-coastal-tealTint text-coastal-teal font-bold';
