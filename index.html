@@ -176,10 +176,10 @@
           <button type="button" onclick="setLanguage('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-bold transition">FR</button>
         </div>
 
-        <!-- Install Mobile App (PWA / iOS / Android) -->
-        <button type="button" onclick="triggerMobileAppInstall()" id="btn-install-pwa" data-i18n-title="title_install_pwa" title="Install BLSwim on iOS / Android" class="hidden sm:flex items-center gap-1.5 px-2.5 py-2 rounded-xl surface-subcard hover:border-coastal-teal text-main text-xs font-bold transition">
+<!-- Install Mobile App (PWA / iOS / Android) -->
+<button type="button" onclick="triggerMobileAppInstall()" id="btn-install-pwa" data-i18n-title="title_install_pwa" title="Install BLSwim on iOS / Android" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl surface-subcard hover:border-coastal-teal text-main text-xs font-bold transition">
           <i class="fa-solid fa-mobile-screen-button text-coastal-teal"></i>
-          <span data-i18n="btn_get_app">Get App</span>
+          <span data-i18n="btn_get_app" class="hidden sm:inline">Get App</span>
         </button>
 
         <!-- Eye-Comfort Mode Toggle -->
@@ -1031,7 +1031,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-soft pb-4">
             <div>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-coastal-sageTint text-coastal-sage mb-2" data-i18n="trial_badge">
-                14-DAY FREE TRIAL • $0.00 DUE TODAY
+                14-DAY FREE TRIAL • €0.00 DUE TODAY
               </span>
               <h2 class="text-lg sm:text-xl font-extrabold text-main" data-i18n="plans_heading">Choose Your BLSwim Performance Plan</h2>
               <p class="text-xs text-muted mt-0.5"><span data-i18n="trial_sub_prefix">Full access for 14 days. Cancel anytime with 1 click before trial ends on</span> <strong id="trial-end-date-lbl" class="text-main"></strong>.</p>
@@ -1052,7 +1052,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h3 class="font-extrabold text-sm sm:text-base text-main" data-i18n="chk_payment_channel">Select Payment Channel &amp; Activate 14-Day Trial</h3>
-                <p class="text-xs text-muted"><span data-i18n="lbl_selected_tier">Selected Tier:</span> <strong id="chk-selected-plan-name" class="text-coastal-teal">BLSwim Pro AI</strong> • <span id="chk-selected-price" class="font-mono font-bold">$21.60/mo (billed annually, -10%)</span></p>
+                <p class="text-xs text-muted"><span data-i18n="lbl_selected_tier">Selected Tier:</span> <strong id="chk-selected-plan-name" class="text-coastal-teal">BLSwim Pro AI</strong> • <span id="chk-selected-price" class="font-mono font-bold">€21.60/mo (billed annually, -10%)</span></p>
               </div>
               <button type="button" onclick="openPoliciesModal('terms')" class="text-xs font-bold text-coastal-teal hover:underline" data-i18n="btn_view_policies">Terms, Privacy &amp; Database Policy</button>
             </div>
@@ -1092,7 +1092,7 @@
                 <input id="chk-phone" type="tel" placeholder="888 123 456" class="surface-card px-3 py-2 text-xs font-mono text-main w-full outline-none focus:border-coastal-teal" />
               </div>
               <button type="button" onclick="activateTrialSubscription()" class="py-2.5 px-4 rounded-xl bg-coastal-teal hover:bg-coastal-tealHover text-white font-extrabold text-xs shadow-sm transition" data-i18n="btn_activate_trial">
-                Activate 14-Day Free Trial ($0.00 Today)
+                Activate 14-Day Free Trial (€0.00 Today)
               </button>
             </div>
 
@@ -1571,7 +1571,7 @@
         "sub_science_vault": "Coach & Nutrition Vault",
         "sub_wa_records": "World Aquatics & Drag",
         "sub_ai_coach": "BLSwim AI Coach",
-        "trial_badge": "14-DAY FREE TRIAL • $0.00 DUE TODAY",
+        "trial_badge": "14-DAY FREE TRIAL • €0.00 DUE TODAY",
         "plans_heading": "Choose Your BLSwim Performance Plan",
         "trial_sub_prefix": "Full access for 14 days. Cancel anytime with 1 click before trial ends on",
         "bill_monthly": "Monthly Billing",
@@ -1589,7 +1589,7 @@
         "pay_sepa_s": "EU & UK Instant",
         "pay_alipay_t": "Alipay / WeChat",
         "pay_alipay_s": "APAC & China Ready",
-        "btn_activate_trial": "Activate 14-Day Free Trial ($0.00 Today)",
+        "btn_activate_trial": "Activate 14-Day Free Trial (€0.00 Today)",
         "chk_consent_txt": "I agree to the BLSwim Terms of Service, 14-day trial billing terms, and encrypted biometric data processing.",
         "link_read": "Read Policies",
         "vault_title": "Licensed Coaches & Sports Nutrition Science Vault",
@@ -1812,7 +1812,7 @@
         "sub_science_vault": "Научна библиотека",
         "sub_wa_records": "World Aquatics и съпротивление",
         "sub_ai_coach": "BLSwim AI треньор",
-        "trial_badge": "14-ДНЕВЕН БЕЗПЛАТЕН ТЕСТ • $0.00 ДНЕС",
+        "trial_badge": "14-ДНЕВЕН БЕЗПЛАТЕН ТЕСТ • €0.00 ДНЕС",
         "plans_heading": "Избери своя план BLSwim Performance",
         "trial_sub_prefix": "Пълен достъп за 14 дни. Отказ по всяко време с 1 клик преди края на теста на",
         "bill_monthly": "Месечно плащане",
@@ -1830,7 +1830,7 @@
         "pay_sepa_s": "Моментално в ЕС и UK",
         "pay_alipay_t": "Alipay / WeChat",
         "pay_alipay_s": "Готово за Азия и Китай",
-        "btn_activate_trial": "Активирай 14-дневен безплатен тест ($0.00 днес)",
+        "btn_activate_trial": "Активирай 14-дневен безплатен тест (€0.00 днес)",
         "chk_consent_txt": "Съгласен съм с Общите условия на BLSwim, условията за 14-дневния тест и криптираната обработка на биометрични данни.",
         "link_read": "Прочети политиките",
         "vault_title": "Научна база на лицензирани треньори и спортни нутриционисти",
@@ -2053,7 +2053,7 @@
         "sub_science_vault": "Trainer- & Ernährungs-Vault",
         "sub_wa_records": "World Aquatics & Widerstand",
         "sub_ai_coach": "BLSwim KI-Coach",
-        "trial_badge": "14 TAGE GRATIS TESTEN • 0,00 $ HEUTE",
+        "trial_badge": "14 TAGE GRATIS TESTEN • 0,00 € HEUTE",
         "plans_heading": "Wähle deinen BLSwim Performance-Tarif",
         "trial_sub_prefix": "Voller Zugriff für 14 Tage. Jederzeit mit 1 Klick kündbar vor Testende am",
         "bill_monthly": "Monatliche Zahlung",
@@ -2071,7 +2071,7 @@
         "pay_sepa_s": "EU & UK Sofort",
         "pay_alipay_t": "Alipay / WeChat",
         "pay_alipay_s": "APAC & China bereit",
-        "btn_activate_trial": "14-Tage-Gratis-Test aktivieren (0,00 $ heute)",
+        "btn_activate_trial": "14-Tage-Gratis-Test aktivieren (0,00 € heute)",
         "chk_consent_txt": "Ich akzeptiere die BLSwim AGB, Testbedingungen und verschlüsselte Biometrie-Verarbeitung.",
         "link_read": "Lesen",
         "vault_title": "Trainer- & Sporternährungs-Wissensdatenbank",
@@ -2294,7 +2294,7 @@
         "sub_science_vault": "Base Entrenadores y Nutrición",
         "sub_wa_records": "World Aquatics y Arrastre",
         "sub_ai_coach": "Entrenador IA BLSwim",
-        "trial_badge": "PRUEBA GRATIS 14 DÍAS • $0.00 HOY",
+        "trial_badge": "PRUEBA GRATIS 14 DÍAS • €0.00 HOY",
         "plans_heading": "Elige tu Plan de Rendimiento BLSwim",
         "trial_sub_prefix": "Acceso completo durante 14 días. Cancela en 1 clic antes de que finalice la prueba el",
         "bill_monthly": "Facturación Mensual",
@@ -2312,7 +2312,7 @@
         "pay_sepa_s": "Instantáneo UE y UK",
         "pay_alipay_t": "Alipay / WeChat",
         "pay_alipay_s": "Listo APAC y China",
-        "btn_activate_trial": "Activar Prueba Gratis 14 Días ($0.00 Hoy)",
+        "btn_activate_trial": "Activar Prueba Gratis 14 Días (€0.00 Hoy)",
         "chk_consent_txt": "Acepto los Términos de BLSwim, la prueba de 14 días y el procesamiento biométrico cifrado.",
         "link_read": "Leer Políticas",
         "vault_title": "Base Científica de Entrenadores y Nutrición",
@@ -2535,7 +2535,7 @@
         "sub_science_vault": "教练与营养科学库",
         "sub_wa_records": "世界泳联积分与水阻",
         "sub_ai_coach": "BLSwim AI 教练",
-        "trial_badge": "14天免费试用 • 今日应付 $0.00",
+        "trial_badge": "14天免费试用 • 今日应付 €0.00",
         "plans_heading": "选择您的 BLSwim 表现提升套餐",
         "trial_sub_prefix": "畅享14天完整功能。在试用期结束前随时一键取消：",
         "bill_monthly": "按月付费",
@@ -2553,7 +2553,7 @@
         "pay_sepa_s": "欧洲与英国即时转账",
         "pay_alipay_t": "支付宝 / 微信支付",
         "pay_alipay_s": "亚太及中国区支持",
-        "btn_activate_trial": "激活14天免费试用（今日 $0.00）",
+        "btn_activate_trial": "激活14天免费试用（今日 €0.00）",
         "chk_consent_txt": "我同意 BLSwim 服务条款、14天试用规则及加密生物特征数据处理。",
         "link_read": "阅读政策",
         "vault_title": "持证教练与运动营养科学数据库",
@@ -2776,7 +2776,7 @@
         "sub_science_vault": "Base Coachs & Nutrition",
         "sub_wa_records": "World Aquatics & Traînée",
         "sub_ai_coach": "Coach IA BLSwim",
-        "trial_badge": "ESSAI GRATUIT 14 JOURS • 0,00 $ AUJOURD’HUI",
+        "trial_badge": "ESSAI GRATUIT 14 JOURS • 0,00 € AUJOURD’HUI",
         "plans_heading": "Choisissez Votre Offre Performance BLSwim",
         "trial_sub_prefix": "Accès complet pendant 14 jours. Annulation en 1 clic avant la fin de l'essai le",
         "bill_monthly": "Facturación Mensuelle",
@@ -2794,7 +2794,7 @@
         "pay_sepa_s": "Instantané UE & UK",
         "pay_alipay_t": "Alipay / WeChat",
         "pay_alipay_s": "Prêt APAC & Chine",
-        "btn_activate_trial": "Activer l’Essai Gratuit 14 Jours (0,00 $ Aujourd’hui)",
+        "btn_activate_trial": "Activer l’Essai Gratuit 14 Jours (0,00 € Aujourd’hui)",
         "chk_consent_txt": "J’accepte les Conditions d’Utilisation, l’essai de 14 jours et le traitement biométrique chiffré.",
         "link_read": "Lire les Politiques",
         "vault_title": "Base Scientifique Coachs & Nutrition Sportive",
@@ -2971,12 +2971,12 @@
         fr: 'Veuillez accepter les Conditions d’Utilisation et la politique biométrique RGPD.'
       },
       trial_activated: {
-        en: '{plan} 14-Day Free Trial activated ($0.00 charged today). Ends {date}.',
-        bg: '14-дневният безплатен тест за {plan} е активиран ($0.00 днес). Изтича на {date}.',
-        de: '14-Tage-Gratis-Test für {plan} aktiviert (0,00 $ heute). Endet am {date}.',
-        es: 'Prueba gratuita de 14 días para {plan} activada ($0.00 hoy). Finaliza el {date}.',
-        zh: '{plan} 14天免费试用已激活（今日扣款 $0.00）。将于 {date} 到期。',
-        fr: 'Essai gratuit 14 jours {plan} activé (0,00 $ débité aujourd’hui). Fin le {date}.'
+        en: '{plan} 14-Day Free Trial activated (€0.00 charged today). Ends {date}.',
+        bg: '14-дневният безплатен тест за {plan} е активиран (€0.00 днес). Изтича на {date}.',
+        de: '14-Tage-Gratis-Test für {plan} aktiviert (0,00 € heute). Endet am {date}.',
+        es: 'Prueba gratuita de 14 días para {plan} activada (€0.00 hoy). Finaliza el {date}.',
+        zh: '{plan} 14天免费试用已激活（今日扣款 €0.00）。将于 {date} 到期。',
+        fr: 'Essai gratuit 14 jours {plan} activé (0,00 € débité aujourd’hui). Fin le {date}.'
       },
       profile_saved_cloud: {
         en: 'Global profile saved & synced to Supabase ({region})!',
@@ -4159,7 +4159,7 @@ function normalizeDrillLabel(drill, lang = 'en') {
       const noteBox = document.getElementById('coach-methodology-note');
       const notesMap = COACH_METHODOLOGY_NOTES[state.lang] || COACH_METHODOLOGY_NOTES.en;
       if (noteBox) {
-        noteBox.innerHTML = notesMap[state.methodology] || notesMap.bowman;
+        noteBox.innerHTML = notesMap[state.methodology] || notesMap;
       }
 
 const cleanInjectedDrills = (state.injectedDrills || [])
@@ -4748,7 +4748,8 @@ if (cleanInjectedDrills.length > 0) {
       generateWorkout();
       renderDrylandPrograms();
       showToast(tToast('drill_injected', { drill: drillName }), 'success');
-    }
+      if (typeof renderTodayProgressBars === 'function') renderTodayProgressBars();
+     }
 
     function resizeBiomechCanvas() {
       const c = document.getElementById('biomech-canvas');
@@ -5481,61 +5482,60 @@ const injected = (state.injectedDrills || [])
         { id: 'elite', name: 'BLSwim Elite & Coach', monthlyPrice: 39, badge: 'COMPÉTITION & CLUBS', desc: 'Base scientifique complète Bob Bowman & Richard Chessor, temps de passage et profils multiples.', features: ['Tout Pro AI + Audits Vidéo Illimités', 'Base Scientifique Complète Bob Bowman & Chessor', 'Points World Aquatics & Traînée Hydrodynamique', 'Essai Gratuit 14 Jours • Coach IA Prioritaire'] }
       ]
     };
-
-    const PLANS_UI_I18N = {
+const PLANS_UI_I18N = {
       en: {
         mo: '/mo',
-        billedYr: 'Billed ${yr}/yr (Save 10%)',
-        dueToday: '$0.00 due today • 14-day free trial',
+        billedYr: 'Billed {yr}/yr (Save 10%)',
+        dueToday: '€0.00 due today • 14-day free trial',
         selected: 'Selected for 14d Trial',
         selectPlan: 'Select Plan',
-        billedAnnually: '${price}/mo (billed ${yr}/yr, -10% off)',
-        billedMonthly: '${price}/mo (billed monthly after 14d trial)'
+        billedAnnually: '{price}/mo (billed {yr}/yr, -10% off)',
+        billedMonthly: '{price}/mo (billed monthly after 14d trial)'
       },
       bg: {
         mo: '/мес',
-        billedYr: 'Годишно ${yr}/год (Спести 10%)',
-        dueToday: '$0.00 днес • 14-дневен безплатен тест',
+        billedYr: 'Годишно {yr}/год (Спести 10%)',
+        dueToday: '€0.00 днес • 14-дневен безплатен тест',
         selected: 'Избран за 14д тест',
         selectPlan: 'Избери план',
-        billedAnnually: '${price}/мес (годишно ${yr}/год, -10%)',
-        billedMonthly: '${price}/мес (месечно след 14-дневния тест)'
+        billedAnnually: '{price}/мес (годишно {yr}/год, -10%)',
+        billedMonthly: '{price}/мес (месечно след 14-дневния тест)'
       },
       de: {
-        mo: '/Mon.',
-        billedYr: 'Jährlich ${yr}/Jahr (10 % sparen)',
-        dueToday: '0,00 $ heute • 14 Tage gratis testen',
+        mo: '/Monat',
+        billedYr: 'Jährlich {yr}/Jahr (10% sparen)',
+        dueToday: '0,00 € heute • 14 Tage kostenlos testen',
         selected: 'Für 14T-Test gewählt',
-        selectPlan: 'Tarif wählen',
-        billedAnnually: '${price}/Mon. (${yr}/Jahr, -10 % Rabatt)',
-        billedMonthly: '${price}/Mon. (monatlich nach 14T-Test)'
+        selectPlan: 'Plan wählen',
+        billedAnnually: '{price}/Monat (jährlich {yr}/Jahr, -10%)',
+        billedMonthly: '{price}/Monat (monatlich nach 14T-Test)'
       },
       es: {
         mo: '/mes',
-        billedYr: 'Facturado ${yr}/año (Ahorra 10%)',
-        dueToday: '$0.00 hoy • Prueba gratis 14 días',
-        selected: 'Seleccionado para Prueba 14d',
-        selectPlan: 'Elegir Plan',
-        billedAnnually: '${price}/mes (facturado ${yr}/año, -10%)',
-        billedMonthly: '${price}/mes (mensual tras prueba de 14d)'
+        billedYr: 'Facturado {yr}/año (Ahorra 10%)',
+        dueToday: '€0.00 hoy • Prueba gratis de 14 días',
+        selected: 'Seleccionado (14d gratis)',
+        selectPlan: 'Elegir plan',
+        billedAnnually: '{price}/mes (facturado {yr}/año, -10%)',
+        billedMonthly: '{price}/mes (facturado mensualmente tras 14d)'
       },
       zh: {
         mo: '/月',
-        billedYr: '按年计费 ${yr}/年（立省 10%）',
-        dueToday: '今日应付 $0.00 • 14天免费试用',
-        selected: '已选14天免费试用',
-        selectPlan: '选择此套餐',
-        billedAnnually: '${price}/月（按年计费 ${yr}/年，享9折优惠）',
-        billedMonthly: '${price}/月（14天试用期满后按月计费）'
+        billedYr: '按年计费 {yr}/年 (省 10%)',
+        dueToday: '今日 €0.00 • 14天免费试用',
+        selected: '已选 14 天试用',
+        selectPlan: '选择方案',
+        billedAnnually: '{price}/月 (按年计费 {yr}/年, 9折)',
+        billedMonthly: '{price}/月 (14天试用后按月计费)'
       },
       fr: {
         mo: '/mois',
-        billedYr: 'Facturé ${yr}/an (Économisez 10 %)',
-        dueToday: '0,00 $ aujourd’hui • Essai gratuit 14j',
-        selected: 'Sélectionné pour Essai 14j',
-        selectPlan: 'Choisir cette Offre',
-        billedAnnually: '${price}/mois (facturé ${yr}/an, -10 %)',
-        billedMonthly: '${price}/mois (mensuel après essai 14j)'
+        billedYr: 'Facturé {yr}/an (-10%)',
+        dueToday: '0,00 € aujourd’hui • Essai gratuit 14 jours',
+        selected: 'Sélectionné (Essai 14j)',
+        selectPlan: 'Choisir ce plan',
+        billedAnnually: '{price}/mois (facturé {yr}/an, -10%)',
+        billedMonthly: '{price}/mois (facturé mensuellement après 14j)'
       }
     };
 
@@ -5606,9 +5606,9 @@ const injected = (state.injectedDrills || [])
                 </div>
                 <div class="pt-1">
                   <div class="flex items-baseline gap-1.5">
-                    <span class="font-mono font-extrabold text-2xl text-main">$${finalMo.toFixed(2)}</span>
+                    <span class="font-mono font-extrabold text-2xl text-main">€${finalMo.toFixed(2)}</span>
                     <span class="text-xs text-muted">${pUi.mo}</span>
-                    ${isAnnual ? `<span class="font-mono text-xs line-through text-subtle ml-1">$${p.monthlyPrice}</span>` : ''}
+                    ${isAnnual ? `<span class="font-mono text-xs line-through text-subtle ml-1">€${p.monthlyPrice}</span>` : ''}
                   </div>
                   <div class="text-[11px] font-semibold text-coastal-sage mt-0.5">
                     ${isAnnual ? pUi.billedYr.replace('{yr}', annualBilled) : pUi.dueToday}
@@ -5685,64 +5685,64 @@ const injected = (state.injectedDrills || [])
     // -----------------------------------------------------------------------
     // MODULE 5B: BOB BOWMAN & RICHARD CHESSOR SCIENCE VAULT
     // -----------------------------------------------------------------------
-    const SCIENCE_VAULT_I18N = {
+const SCIENCE_VAULT_I18N = {
       en: [
         {
           id: 'bowman_udk',
           tag: 'BOB BOWMAN • NBAC / ASU',
           title: 'The 15m Underwater Dolphin Kick (UDK) Rule',
-          summary: 'Bob Bowman mandates 7–10 fast, narrow-amplitude dolphin kicks off every wall in training. Underwater streamline velocity exceeds surface swimming by 0.25–0.40 m/s.',
-          actionLabel: 'Apply 7-Kick UDK Set to Pool Lab'
+          summary: 'Bob Bowman mandates 7–10 rapid, narrow-amplitude dolphin kicks off every wall. Streamlined underwater velocity exceeds surface swimming by 0.25–0.40 m/s.',
+          actionLabel: 'Apply 7-Kick UDK Set in Pool Lab'
         },
         {
           id: 'bowman_lactate',
           tag: 'BOB BOWMAN • RACE MODELING',
-          title: 'Descending Threshold & Peak Lactate Tolerance',
-          summary: 'Progressively descending repeats from aerobic threshold (CSS+3s) down to race pace (CSS-4s) trains the body to clear lactate while maintaining stroke length under fatigue.',
+          title: 'Descend Threshold & Peak Lactate Tolerance',
+          summary: 'Descending repeats from aerobic threshold (CSS+3s) down to race pace (CSS-4s) trains lactate clearance while preserving stroke length under fatigue.',
           actionLabel: 'Load Bowman Threshold Workout'
         },
         {
           id: 'chessor_fuel',
           tag: 'RICHARD CHESSOR • SPORTS NUTRITION',
           title: 'Periodized Glycogen ("Fuel for the Work Required")',
-          summary: 'Richard Chessor scales daily carbohydrate availability from 4.0 g/kg on technical recovery days up to 7.5+ g/kg prior to high-volume threshold and 10km open-water sessions.',
-          actionLabel: 'Sync Chessor Macros to Nutrition Lab'
+          summary: 'Richard Chessor scales daily carbohydrate intake from 4.0 g/kg on recovery days up to 7.5+ g/kg ahead of hard threshold or 10km open water sessions.',
+          actionLabel: 'Sync Chessor Macros in Fuel Lab'
         },
         {
           id: 'ows_tactics',
           tag: 'OPEN WATER • MARATHON SWIMMING',
-          title: 'Alligator Sighting & Pack Surge Tactics',
-          summary: 'Lift only the eyes above the bow wave every 6 strokes during inhalation to preserve hip alignment, paired with 15-stroke surges around turn buoys.',
+          title: 'Crocodile Sighting & Buoy Surge Tactics',
+          summary: 'Lift only the eyes above the bow wave every 6 strokes during inhalation to preserve hip height, paired with 15-stroke surges around turn buoys.',
           actionLabel: 'Generate Open Water Session'
         }
       ],
       bg: [
         {
           id: 'bowman_udk',
-          tag: 'BOB BOWMAN • NBAC / ASU',
-          title: 'Правилото за 15м подводен делфин (UDK)',
-          summary: 'Bob Bowman изисква 7–10 бързи подводни делфинови удара след всяка стена. Подводната скорост в стриймлайн превишава плуването на повърхността с 0.25–0.40 м/с.',
-          actionLabel: 'Приложи серията 7 UDK удара в Басейна'
+          tag: 'БОБ БОУМАН • NBAC / ASU',
+          title: 'Правилото за 15м подводни делфинови удари (UDK)',
+          summary: 'Боб Боуман изисква 7–10 бързи подводни делфинови удара след всяка стена. Подводната скорост надвишава повърхностното плуване с 0.25–0.40 м/сек.',
+          actionLabel: 'Приложи 7-ударен UDK протокол в Басейна'
         },
         {
           id: 'bowman_lactate',
-          tag: 'BOB BOWMAN • СЪСТЕЗАТЕЛНО МОДЕЛИРАНЕ',
-          title: 'Падащи прагови серии и лактатна поносимост',
-          summary: 'Прогресивното ускоряване от аеробен праг (CSS+3с) до състезателно темпо (CSS-4с) учи организма да изчиства лактата, запазвайки дължината на загребването.',
-          actionLabel: 'Зареди праговата тренировка на Bowman'
+          tag: 'БОБ БОУМАН • СЪСТЕЗАТЕЛЕН МОДЕЛ',
+          title: 'Низходящ праг и пикова лактатна толерантност',
+          summary: 'Низходящите серии от аеробен праг (CSS+3с) до състезателно темпо (CSS-4с) тренират изчистването на лактата при запазена дължина на загребването.',
+          actionLabel: 'Зареди прагова тренировка на Боуман'
         },
         {
           id: 'chessor_fuel',
-          tag: 'RICHARD CHESSOR • СПОРТНО ХРАНЕНЕ',
-          title: 'Периодизиран гликоген („Хранене според натоварването“)',
-          summary: 'Richard Chessor мащабира въглехидратите от 4.0 г/кг в дни за техника до 7.5+ г/кг преди тежки прагови или 10км тренировки в открити води.',
+          tag: 'РИЧАРД ЧЕСЪР • СПОРТНО ХРАНЕНЕ',
+          title: 'Периодизиран гликоген („Гориво според натоварването“)',
+          summary: 'Ричард Чесър мащабира въглехидратите от 4.0 г/кг в леки дни до 7.5+ г/кг преди тежки прагови серии или 10 км открити води.',
           actionLabel: 'Синхронизирай макросите в Хранене'
         },
         {
           id: 'ows_tactics',
           tag: 'ОТКРИТИ ВОДИ • МАРАТОНСКО ПЛУВАНЕ',
-          title: 'Ориентиране „Алигатор“ и тактика при шамандури',
-          summary: 'Повдигай само очите над вълната на всеки 6 загребвания по време на вдишване, за да не пропада тазът, съчетано с 15-ударен спринт около шамандурите.',
+          title: '„Крокодилско“ ориентиране и ускорения на шамандурите',
+          summary: 'Повдигай само очите над вълната на всеки 6 загребвания при вдишване, за да не потъва тазът, съчетано с 15-загребни ускорения около шамандурите.',
           actionLabel: 'Генерирай тренировка за открити води'
         }
       ],
@@ -5751,58 +5751,58 @@ const injected = (state.injectedDrills || [])
           id: 'bowman_udk',
           tag: 'BOB BOWMAN • NBAC / ASU',
           title: 'Die 15m-Unterwasser-Delfinkick-Regel (UDK)',
-          summary: 'Bob Bowman verlangt 7–10 schnelle Delfinkicks nach jeder Wende. In sauberer Streamline-Position ist man unter Wasser 0,25–0,40 m/s schneller als an der Oberfläche.',
-          actionLabel: '7-Kick-UDK-Serie im Pool-Labor laden'
+          summary: 'Bob Bowman schreibt 7–10 schnelle Delfinkicks nach jeder Wende vor. Die Unterwassergeschwindigkeit übertrifft das Oberflächenschwimmen um 0,25–0,40 m/s.',
+          actionLabel: '7-Kick-UDK-Serie im Pool-Labor anwenden'
         },
         {
           id: 'bowman_lactate',
-          tag: 'BOB BOWMAN • RENNMODELLIERUNG',
-          title: 'Descend-Schwellentraining & Laktattoleranz',
-          summary: 'Progressives Steigern von CSS+3s auf Renntempo (CSS-4s) trainiert den Laktatabbau bei stabiler Zuglänge unter Ermüdung.',
+          tag: 'BOB BOWMAN • WETTKAMPFMODELL',
+          title: 'Descend-Schwelle & Laktattoleranz',
+          summary: 'Progressiv gesteigerte Wiederholungen von CSS+3s bis CSS-4s trainieren den Laktatabbau bei stabiler Zuglänge unter Ermüdung.',
           actionLabel: 'Bowman-Schwellentraining laden'
         },
         {
           id: 'chessor_fuel',
           tag: 'RICHARD CHESSOR • SPORTERNÄHRUNG',
           title: 'Periodisiertes Glykogen („Fuel for the Work Required“)',
-          summary: 'Richard Chessor skaliert Kohlenhydrate von 4,0 g/kg an Techniktagen bis auf 7,5+ g/kg vor intensiven Schwellen- oder 10km-Freiwassereinheiten.',
-          actionLabel: 'Chessor-Makros in Ernährung übernehmen'
+          summary: 'Richard Chessor skaliert Kohlenhydrate von 4,0 g/kg an Techniktagen bis auf 7,5+ g/kg vor harten Schwellen- oder 10-km-Freiwassereinheiten.',
+          actionLabel: 'Chessor-Makros ins Ernährungs-Labor laden'
         },
         {
           id: 'ows_tactics',
           tag: 'FREIWASSER • MARATHONSCHWIMMEN',
-          title: 'Krokodil-Orientierungsblick & Bojentaktik',
-          summary: 'Hebe nur die Augen alle 6 Züge beim Einatmen über die Bugwelle, um die Hüftlage stabil zu halten, kombiniert mit 15-Zug-Antritten an Bojen.',
-          actionLabel: 'Freiwasser-Training generieren'
+          title: 'Krokodilblick-Orientierung & Bojen-Antritte',
+          summary: 'Hebe alle 6 Züge beim Einatmen nur die Augen über die Bugwelle, um die Hüftlage zu halten, kombiniert mit 15-Zug-Antritten an Wendebojen.',
+          actionLabel: 'Freiwasser-Einheit generieren'
         }
       ],
       es: [
         {
           id: 'bowman_udk',
           tag: 'BOB BOWMAN • NBAC / ASU',
-          title: 'La Regla de 15m de Patada Subacuática (UDK)',
-          summary: 'Bob Bowman exige 7–10 patadas delfín rápidas tras cada pared. En flecha subacuática se avanza 0.25–0.40 m/s más rápido que en superficie.',
+          title: 'La Regla de 15m Subacuáticos (UDK)',
+          summary: 'Bob Bowman exige 7–10 patadas delfín rápidas tras cada pared. La velocidad subacuática supera el nado en superficie en 0.25–0.40 m/s.',
           actionLabel: 'Aplicar Serie 7 Patadas UDK en Piscina'
         },
         {
           id: 'bowman_lactate',
-          tag: 'BOB BOWMAN • MODELADO DE CARRERA',
+          tag: 'BOB BOWMAN • MODELO DE COMPETICIÓN',
           title: 'Umbral Descendente y Tolerancia al Lactato',
-          summary: 'Descender progresivamente desde umbral (CSS+3s) hasta ritmo de competición (CSS-4s) enseña a aclarar lactato manteniendo amplitud de brazada.',
+          summary: 'Repeticiones descendentes desde CSS+3s hasta CSS-4s entrenan el aclarado de lactato manteniendo la longitud de brazada bajo fatiga.',
           actionLabel: 'Cargar Entrenamiento Umbral Bowman'
         },
         {
           id: 'chessor_fuel',
           tag: 'RICHARD CHESSOR • NUTRICIÓN DEPORTIVA',
           title: 'Glucógeno Periodizado ("Fuel for the Work Required")',
-          summary: 'Richard Chessor ajusta los carbohidratos desde 4.0 g/kg en días técnicos hasta 7.5+ g/kg antes de sesiones de alto volumen o 10km aguas abiertas.',
+          summary: 'Richard Chessor ajusta los carbohidratos desde 4.0 g/kg en días técnicos hasta 7.5+ g/kg antes de sesiones de umbral o 10km en aguas abiertas.',
           actionLabel: 'Sincronizar Macros Chessor en Nutrición'
         },
         {
           id: 'ows_tactics',
-          tag: 'AGUAS ABIERTAS • NATACIÓN LARGA DISTANCIA',
-          title: 'Avistamiento Cocodrilo y Táctica en Boyas',
-          summary: 'Eleva solo los ojos sobre la ola cada 6 brazadas al respirar para no hundir caderas, combinado con cambios de 15 brazadas en boyas.',
+          tag: 'AGUAS ABIERTAS • MARATÓN',
+          title: 'Avistamiento de Cocodrilo y Táctica en Boyas',
+          summary: 'Eleva solo los ojos sobre la ola cada 6 brazadas al inhalar para mantener la cadera alta, junto con aceleraciones de 15 brazadas en boyas.',
           actionLabel: 'Generar Sesión de Aguas Abiertas'
         }
       ],
@@ -5810,29 +5810,29 @@ const injected = (state.injectedDrills || [])
         {
           id: 'bowman_udk',
           tag: 'BOB BOWMAN • NBAC / ASU',
-          title: '15米水下海豚腿黄金法则 (UDK)',
-          summary: 'Bob Bowman 要求每次转身蹬壁后完成 7–10 次高频窄幅水下蝶泳腿。流线型水下速度比水面游进快 0.25–0.40 米/秒。',
-          actionLabel: '将 7 次水下腿训练应用至泳池实验室'
+          title: '15米水下蝶泳腿 (UDK) 黄金法则',
+          summary: 'Bob Bowman 要求每次转身蹬壁后完成 7–10 次快速窄幅水下蝶泳腿，流线型水下速度比水面游进快 0.25–0.40 米/秒。',
+          actionLabel: '在泳池实验室应用 7 次水下腿方案'
         },
         {
           id: 'bowman_lactate',
-          tag: 'BOB BOWMAN • 比赛建模',
+          tag: 'BOB BOWMAN • 比赛配速模型',
           title: '递加速阈值与峰值乳酸耐受',
-          summary: '从有氧阈值 (CSS+3秒) 逐趟递加速至比赛配速 (CSS-4秒)，训练身体在疲劳状态下清除乳酸并保持划幅。',
-          actionLabel: '加载 Bowman 阈值主项训练'
+          summary: '从有氧阈值 (CSS+3秒) 递加速至比赛配速 (CSS-4秒)，训练身体在高度疲劳下清除乳酸并保持划幅。',
+          actionLabel: '加载 Bowman 阈值训练课'
         },
         {
           id: 'chessor_fuel',
           tag: 'RICHARD CHESSOR • 运动营养学',
-          title: '周期化糖原管理（“按需供能”）',
-          summary: 'Richard Chessor 将每日碳水化合物摄入从技术恢复日的 4.0 克/公斤动态调整至高容量阈值及 10 公里公开水域赛前的 7.5+ 克/公斤。',
-          actionLabel: '同步 Chessor 营养目标至营养实验室'
+          title: '周期化糖原管理（按需供能原则）',
+          summary: 'Richard Chessor 将每日碳水摄入从技术恢复日的 4.0 克/公斤动态调整至高强度或 10 公里公开水域赛前的 7.5+ 克/公斤。',
+          actionLabel: '同步 Chessor 营养宏量至实验室'
         },
         {
           id: 'ows_tactics',
           tag: '公开水域 • 马拉松游泳',
-          title: '鳄鱼眼定位与绕标突围战术',
-          summary: '每 6 次划水结合吸气仅将双眼抬出水面观察浮标，保持髋部高位，并在绕标后连续 15 次划水强力加速。',
+          title: '鳄鱼眼定位与浮标变速战术',
+          summary: '吸气时每 6 次划水仅将双眼抬出水面观察方向以防髋部下沉，并在绕过浮标后立即加速 15 次划水。',
           actionLabel: '生成公开水域专项训练'
         }
       ],
@@ -5840,97 +5840,106 @@ const injected = (state.injectedDrills || [])
         {
           id: 'bowman_udk',
           tag: 'BOB BOWMAN • NBAC / ASU',
-          title: 'La Règle des 15m d’Ondulations Sous-Marines (UDK)',
-          summary: 'Bob Bowman impose 7 à 10 ondulations rapides après chaque mur. La vitesse en coulée sous-marine dépasse la nage en surface de 0,25 à 0,40 m/s.',
-          actionLabel: 'Appliquer la Série 7 Ondulations au Bassin'
+          title: 'La Règle des 15m d’Ondulations (UDK)',
+          summary: 'Bob Bowman impose 7 à 10 ondulations rapides après chaque mur. La vitesse sous-marine dépasse la nage en surface de 0,25 à 0,40 m/s.',
+          actionLabel: 'Appliquer le Protocole 7 Ondulations au Bassin'
         },
         {
           id: 'bowman_lactate',
-          tag: 'BOB BOWMAN • MODÉLISATION DE COURSE',
-          title: 'Seuil en Descend & Tolérance au Lactate',
-          summary: 'Descendre progressivement du seuil (CSS+3s) à l’allure de course (CSS-4s) entraîne l’élimination du lactate tout en gardant l’amplitude.',
+          tag: 'BOB BOWMAN • MODÉLISATION COURSE',
+          title: 'Seuil en Progression & Tolérance Lactique',
+          summary: 'Les répétitions descendantes de CSS+3s à CSS-4s entraînent l’élimination du lactate tout en préservant l’amplitude sous fatigue.',
           actionLabel: 'Charger la Séance Seuil Bowman'
         },
         {
           id: 'chessor_fuel',
           tag: 'RICHARD CHESSOR • NUTRITION SPORTIVE',
           title: 'Glycogène Périodisé (« Fuel for the Work Required »)',
-          summary: 'Richard Chessor adapte les glucides de 4,0 g/kg les jours techniques jusqu’à 7,5+ g/kg avant les séances haut volume ou 10km eau libre.',
+          summary: 'Richard Chessor adapte les glucides de 4,0 g/kg les jours techniques jusqu’à 7,5+ g/kg avant les séances seuil ou 10 km en eau libre.',
           actionLabel: 'Synchroniser les Macros Chessor'
         },
         {
           id: 'ows_tactics',
-          tag: 'EAU LIBRE • NAGE MARATHON',
+          tag: 'EAU LIBRE • MARATHON',
           title: 'Repérage Crocodile & Relances aux Bouées',
-          summary: 'Levez uniquement les yeux au-dessus de la vague tous les 6 coups de bras lors de l’inspiration, suivi de 15 coups de bras d’accélération aux bouées.',
+          summary: 'Sortez uniquement les yeux de l’eau tous les 6 coups de bras à l’inspiration pour garder les hanches hautes, suivi de 15 coups rapides aux bouées.',
           actionLabel: 'Générer une Séance Eau Libre'
         }
       ]
     };
 
     function renderScienceVault() {
-      const q = (document.getElementById('vault-search')?.value || '').toLowerCase();
       const grid = document.getElementById('science-vault-grid');
       if (!grid) return;
+      const query = (document.getElementById('vault-search')?.value || '').toLowerCase().trim();
       const items = SCIENCE_VAULT_I18N[state.lang] || SCIENCE_VAULT_I18N.en;
-      const filtered = items.filter(item =>
-        item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q)
-      );
+      const filtered = query
+        ? items.filter(it => `${it.tag} ${it.title} ${it.summary}`.toLowerCase().includes(query))
+        : items;
+
       grid.innerHTML = filtered.map(item => `
-        <div class="surface-subcard p-5 flex flex-col justify-between space-y-3 border border-soft">
-          <div class="space-y-1.5">
+        <div class="surface-subcard p-5 flex flex-col justify-between gap-4 border border-soft">
+          <div class="space-y-2">
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-coastal-teal">${item.tag}</span>
             <h3 class="font-extrabold text-sm text-main">${item.title}</h3>
             <p class="text-xs text-muted leading-relaxed">${item.summary}</p>
           </div>
-          <button type="button" onclick="applyVaultProtocol('${item.id}')" class="self-start px-3.5 py-2 rounded-xl bg-coastal-teal text-white font-bold text-xs hover:bg-coastal-tealHover transition">
-            ${item.actionLabel}
+          <button type="button" onclick="applyScienceVaultProtocol('${item.id}')" class="self-start px-3.5 py-2 rounded-xl bg-coastal-teal hover:bg-coastal-tealHover text-white font-bold text-xs transition">
+            <i class="fa-solid fa-bolt mr-1.5"></i>${item.actionLabel}
           </button>
         </div>
       `).join('');
     }
 
-    function applyVaultProtocol(id) {
+    function applyScienceVaultProtocol(id) {
       if (id === 'bowman_udk') {
+        state.methodology = 'bowman';
+        state.sessionFocus = 'underwater';
         document.getElementById('sel-methodology').value = 'bowman';
         document.getElementById('sel-session-focus').value = 'underwater';
-        generateWorkout();
         switchTab('pool');
         setSubTab('pool', 'generator');
+        generateWorkout();
         showToast(tToast('vault_bowman_udk'), 'success');
       } else if (id === 'bowman_lactate') {
+        state.methodology = 'bowman';
+        state.sessionFocus = 'racepace';
         document.getElementById('sel-methodology').value = 'bowman';
         document.getElementById('sel-session-focus').value = 'racepace';
-        generateWorkout();
         switchTab('pool');
         setSubTab('pool', 'generator');
+        generateWorkout();
         showToast(tToast('vault_bowman_lac'), 'success');
       } else if (id === 'chessor_fuel') {
-        renderNutrition();
         switchTab('dryland_fuel');
         setSubTab('df', 'nutrition');
+        renderNutrition();
         showToast(tToast('vault_chessor'), 'success');
       } else if (id === 'ows_tactics') {
+        state.venue = 'ows';
+        state.methodology = 'openwater';
         document.getElementById('sel-pool-len').value = 'ows';
         document.getElementById('sel-methodology').value = 'openwater';
-        generateWorkout();
         switchTab('pool');
         setSubTab('pool', 'generator');
+        generateWorkout();
         showToast(tToast('vault_ows'), 'success');
       }
     }
 
-    // -----------------------------------------------------------------------
-    // MODULE 5C: WORLD AQUATICS POINTS & HYDRODYNAMIC DRAG
-    // -----------------------------------------------------------------------
-    const WORLD_RECORDS = {
-      LCM: { M: { '50FR': 20.91, '100FR': 46.80, '200FR': 102.00, '400FR': 220.07, '1500FR': 870.67 }, F: { '50FR': 23.61, '100FR': 51.71, '200FR': 112.85, '400FR': 235.38, '1500FR': 920.48 } },
-      SCM: { M: { '50FR': 20.16, '100FR': 44.84, '200FR': 99.37, '400FR': 212.25, '1500FR': 846.88 }, F: { '50FR': 22.93, '100FR': 50.25, '200FR': 110.31, '400FR': 231.30, '1500FR': 908.24 } }
+    const WORLD_RECORDS_SEC = {
+      LCM: {
+        M: { '50FR': 20.91, '100FR': 46.80, '200FR': 102.00, '400FR': 220.07, '1500FR': 870.67 },
+        F: { '50FR': 23.61, '100FR': 51.71, '200FR': 112.85, '400FR': 235.38, '1500FR': 920.48 }
+      },
+      SCM: {
+        M: { '50FR': 20.16, '100FR': 44.84, '200FR': 99.37, '400FR': 212.25, '1500FR': 846.88 },
+        F: { '50FR': 22.93, '100FR': 50.25, '200FR': 110.31, '400FR': 231.30, '1500FR': 908.24 }
+      }
     };
 
     function parseSwimTimeSec(str) {
-      const clean = (str || '').trim();
-      if (!clean) return 52.4;
+      const clean = String(str || '').trim();
       if (clean.includes(':')) {
         const [m, s] = clean.split(':');
         return (parseInt(m, 10) || 0) * 60 + (parseFloat(s) || 0);
@@ -5939,179 +5948,127 @@ const injected = (state.injectedDrills || [])
     }
 
     function computeRaceAnalytics() {
-      const course = document.getElementById('wa-course').value;
-      const gender = document.getElementById('wa-gender').value;
-      const ev = document.getElementById('wa-event').value;
-      const wr = WORLD_RECORDS[course][gender][ev];
-      const userSec = Math.max(15, parseSwimTimeSec(document.getElementById('wa-time-input').value));
-      const pts = Math.round(1000 * Math.pow(wr / userSec, 3));
+      const course = document.getElementById('wa-course')?.value || 'LCM';
+      const gender = document.getElementById('wa-gender')?.value || 'M';
+      const event = document.getElementById('wa-event')?.value || '100FR';
+      const userSec = Math.max(15, parseSwimTimeSec(document.getElementById('wa-time-input')?.value));
+      const wrSec = WORLD_RECORDS_SEC[course]?.[gender]?.[event] || 46.80;
 
-      document.getElementById('wa-wr-display').textContent = formatPace(wr);
-      document.getElementById('wa-points-badge').textContent = `${pts} pts`;
+      const pts = Math.round(1000 * Math.pow(wrSec / userSec, 3));
+      const wrEl = document.getElementById('wa-wr-display');
+      const ptsEl = document.getElementById('wa-points-badge');
+      if (wrEl) wrEl.textContent = formatPace(wrSec);
+      if (ptsEl) ptsEl.textContent = `${pts} pts`;
 
-      const dist = parseInt(ev.replace(/\D/g, ''), 10) || 100;
-      const legs = dist === 50 ? 2 : Math.min(4, dist / 50);
-      const legDist = dist / legs;
-      const uM = getUnitM();
-      const splitLabel = state.lang === 'bg' ? 'Отсечка' : state.lang === 'zh' ? '分段' : state.lang === 'de' ? 'Abschnitt' : state.lang === 'es' ? 'Parcial' : state.lang === 'fr' ? 'Passage' : 'Split';
-      const splitList = document.getElementById('wa-splits-list');
-      if (splitList) {
-        splitList.innerHTML = Array.from({ length: legs }, (_, i) => {
-          const factor = i === 0 ? 0.965 : 1.011;
-          const legSec = (userSec / legs) * factor;
-          return `
+      const dist = parseInt(event, 10) || 100;
+      const splitsEl = document.getElementById('wa-splits-list');
+      if (splitsEl) {
+        const legs = dist === 50 ? 1 : dist === 100 ? 2 : dist === 200 ? 4 : dist === 400 ? 4 : 5;
+        const legDist = dist / legs;
+        const avgLeg = userSec / legs;
+        let html = '';
+        for (let i = 1; i <= legs; i++) {
+          const factor = i === 1 ? 0.97 : i === legs ? 1.01 : 1.005;
+          const legTime = avgLeg * factor;
+          html += `
             <div class="surface-subcard px-3 py-2 flex justify-between font-mono">
-              <span>${splitLabel} ${i + 1} (${legDist}${uM})</span>
-              <span class="font-bold text-coastal-teal">${formatPace(legSec)}</span>
+              <span class="text-muted">${i * legDist}m Split</span>
+              <span class="font-bold text-main">${formatPace(legTime)}</span>
             </div>
           `;
-        }).join('');
+        }
+        splitsEl.innerHTML = html;
       }
     }
 
     function updateHydroDrag() {
-      const v = parseFloat(document.getElementById('inp-drag-vel').value) || 1.65;
-      const pace100 = 100 / v;
+      const v = parseFloat(document.getElementById('inp-drag-vel')?.value) || 1.65;
+      const pace100 = formatPace(100 / v);
       const dragN = 24.0 * v * v;
       const powerW = dragN * v;
-      document.getElementById('drag-vel-lbl').textContent = `${v.toFixed(2)} m/s (${formatPace(pace100)} /100m)`;
+
+      document.getElementById('drag-vel-lbl').textContent = `${v.toFixed(2)} m/s (${pace100} /100m)`;
       document.getElementById('drag-force-val').textContent = `${dragN.toFixed(1)} N`;
       document.getElementById('drag-power-val').textContent = `${powerW.toFixed(1)} W`;
     }
 
-    // -----------------------------------------------------------------------
-    // MODULE 5D: BLSwIM AI COACH
-    // -----------------------------------------------------------------------
-    const COACH_CHAT_I18N = {
-      en: {
-        chips: ['How should I pace my main set today?', 'How do I fix a dropped elbow catch?', 'What should I eat 60 min before swimming?', 'Explain 14-day free trial & plans'],
-        welcome: 'Welcome to BLSwim AI! Your CSS is calibrated to <strong>{css}/100m</strong> with <strong>{readiness}%</strong> readiness for your <strong>{meters}m</strong> session.',
-        replyElbow: 'Your current EVF angle is <strong>{evf}°</strong> (optimal: 95°–122°). Focus on anchoring your fingertips downward first while keeping the elbow near the surface. Use the <em>Inject Corrective Drills</em> button in Technique Lab to add EVF sculling to today’s swim.',
-        replyNutri: 'Per <strong>Richard Chessor’s protocol</strong> for your {weight}kg body weight and {meters}m swim: eat <strong>{preC}g</strong> low-fiber carbs 60–90 min pre-swim, and refuel within 30 min post-swim with <strong>{postC}g carbs + {postP}g protein</strong>.',
-        replyTrial: 'All 3 BLSwim plans (Essential $12/mo, Pro AI $24/mo, Elite $39/mo) include a <strong>14-day $0.00 free trial</strong> and an extra <strong>10% annual discount</strong>. Open the Plans tab in Pro Hub to activate.',
-        replyDefault: 'Based on your <strong>{readiness}%</strong> readiness score and <strong>{css}/100m</strong> CSS, execute your <strong>{meters}m</strong> session with 7 crisp underwater dolphin kicks off every wall and hold steady pacing on the first 75% of your main set.'
-      },
-      bg: {
-        chips: ['Как да разпределя темпото днес?', 'Как да оправя пропадащ лакът (EVF)?', 'Какво да ям 60 мин. преди плуване?', 'Обясни 14-дневния тест и плановете'],
-        welcome: 'Добре дошъл в BLSwim AI! Твоят CSS е калибриран на <strong>{css}/100м</strong> с <strong>{readiness}%</strong> готовност за днешната тренировка от <strong>{meters}м</strong>.',
-        replyElbow: 'Текущият ти EVF ъгъл е <strong>{evf}°</strong> (оптимално: 95°–122°). Насочи пръстите надолу първи, докато държиш лакътя високо близо до повърхността. Използвай бутона в лаборатория <em>Техника</em>, за да добавиш коригиращи упражнения.',
-        replyNutri: 'Според <strong>протокола на Richard Chessor</strong> за твоето тегло ({weight}кг) и {meters}м плуване: приеми <strong>{preC}г</strong> леки въглехидрати 60–90 мин. преди тренировка и възстанови до 30 мин. след това с <strong>{postC}г въглехидрати + {postP}г протеин</strong>.',
-        replyTrial: 'И трите плана BLSwim (Essential $12/мес, Pro AI $24/мес, Elite $39/мес) включват <strong>14-дневен безплатен тест за $0.00</strong> и <strong>10% годишна отстъпка</strong>.',
-        replyDefault: 'Според твоята готовност от <strong>{readiness}%</strong> и CSS <strong>{css}/100м</strong>, изпълни тренировката от <strong>{meters}м</strong> със 7 стегнати подводни удара след всяка стена и контролирано темпо в първите 75% от основната серия.'
-      },
-      de: {
-        chips: ['Wie soll ich heute mein Pacing gestalten?', 'Wie korrigiere ich einen fallenden Ellbogen?', 'Was sollte ich 60 Min. vor dem Schwimmen essen?', 'Erkläre den 14-Tage-Test & Tarife'],
-        welcome: 'Willkommen beim BLSwim KI-Coach! Dein CSS liegt bei <strong>{css}/100m</strong> mit <strong>{readiness} %</strong> Bereitschaft für deine <strong>{meters}m</strong>-Einheit.',
-        replyElbow: 'Dein aktueller EVF-Winkel beträgt <strong>{evf}°</strong> (optimal: 95°–122°). Führe die Fingerspitzen zuerst nach unten, während der Ellbogen nah an der Wasseroberfläche bleibt.',
-        replyNutri: 'Nach dem <strong>Richard-Chessor-Protokoll</strong> für {weight}kg und {meters}m Schwimmen: <strong>{preC}g</strong> leichte Kohlenhydrate 60–90 Min. vorher, und innerhalb von 30 Min. danach <strong>{postC}g Kohlenhydrate + {postP}g Protein</strong>.',
-        replyTrial: 'Alle 3 BLSwim-Tarife (Essential 12 $/Mon., Pro AI 24 $/Mon., Elite 39 $/Mon.) bieten einen <strong>14-tägigen Gratis-Test (0,00 $)</strong> sowie <strong>10 % Jahresrabatt</strong>.',
-        replyDefault: 'Basierend auf <strong>{readiness} %</strong> Bereitschaft und <strong>{css}/100m</strong> CSS absolviere deine <strong>{meters}m</strong> mit 7 sauberen Delfinkicks nach jeder Wende.'
-      },
-      es: {
-        chips: ['¿Cómo debo regular mi ritmo hoy?', '¿Cómo corrijo el codo caído en el agarre?', '¿Qué comer 60 min antes de nadar?', 'Explica la prueba de 14 días y planes'],
-        welcome: '¡Bienvenido a BLSwim IA! Tu CSS está calibrado en <strong>{css}/100m</strong> con <strong>{readiness}%</strong> de preparación para tu sesión de <strong>{meters}m</strong>.',
-        replyElbow: 'Tu ángulo EVF actual es <strong>{evf}°</strong> (óptimo: 95°–122°). Orienta los dedos hacia abajo primero manteniendo el codo alto cerca de la superficie.',
-        replyNutri: 'Según el <strong>protocolo de Richard Chessor</strong> para tus {weight}kg y {meters}m: consume <strong>{preC}g</strong> de carbohidratos ligeros 60–90 min antes y recarga tras nadar con <strong>{postC}g carbohidratos + {postP}g proteína</strong>.',
-        replyTrial: 'Los 3 planes BLSwim (Essential $12/mes, Pro AI $24/mes, Elite $39/mes) incluyen <strong>14 días de prueba gratis ($0.00 hoy)</strong> y <strong>10% de descuento anual</strong>.',
-        replyDefault: 'Con tu preparación del <strong>{readiness}%</strong> y CSS de <strong>{css}/100m</strong>, ejecuta tus <strong>{meters}m</strong> con 7 patadas delfín firmes en cada pared.'
-      },
-      zh: {
-        chips: ['今天的主项该如何分配配速？', '如何纠正抱水时掉肘的问题？', '游泳前 60 分钟应该吃什么？', '介绍 14 天免费试用与会员套餐'],
-        welcome: '欢迎使用 BLSwim AI 教练！您当前的 CSS 为 <strong>{css}/100米</strong>，身体准备度为 <strong>{readiness}%</strong>，今日目标距离 <strong>{meters}米</strong>。',
-        replyElbow: '您当前的 EVF 高肘角为 <strong>{evf}°</strong>（最佳范围 95°–122°）。请保持肘部靠近水面高位，指尖率先向下锚定水流，可在“技术分析”中一键注入纠正练习。',
-        replyNutri: '根据 <strong>Richard Chessor 营养方案</strong>（体重 {weight}kg，今日 {meters}米）：游前 60–90 分钟摄入 <strong>{preC}克</strong> 低纤维碳水；游后 30 分钟内补充 <strong>{postC}克 碳水 + {postP}克 优质蛋白</strong>。',
-        replyTrial: 'BLSwim 全部三档套餐（Essential $12/月、Pro AI $24/月、Elite $39/月）均提供 <strong>14天 $0.00 免费试用</strong> 及 <strong>按年付费立减 10%</strong>。',
-        replyDefault: '结合您 <strong>{readiness}%</strong> 的恢复度与 <strong>{css}/100米</strong> 的 CSS 配速，建议在今日 <strong>{meters}米</strong> 训练中每次转身坚持 7 次高质量水下蝶泳腿。'
-      },
-      fr: {
-        chips: ['Comment gérer mon allure aujourd’hui ?', 'Comment corriger un coude qui chute ?', 'Que manger 60 min avant de nager ?', 'Expliquer l’essai gratuit de 14 jours'],
-        welcome: 'Bienvenue sur BLSwim IA ! Votre CSS est calibrée à <strong>{css}/100m</strong> avec <strong>{readiness} %</strong> de préparation pour votre séance de <strong>{meters}m</strong>.',
-        replyElbow: 'Votre angle EVF actuel est de <strong>{evf}°</strong> (optimal : 95°–122°). Orientez le bout des doigts vers le fond en gardant le coude haut près de la surface.',
-        replyNutri: 'Selon le <strong>protocole Richard Chessor</strong> pour {weight}kg et {meters}m : prenez <strong>{preC}g</strong> de glucides légers 60–90 min avant, puis <strong>{postC}g glucides + {postP}g protéines</strong> dans les 30 min après.',
-        replyTrial: 'Les 3 offres BLSwim (Essential 12 $/mois, Pro AI 24 $/mois, Elite 39 $/mois) incluent un <strong>essai gratuit de 14 jours à 0,00 $</strong> et <strong>10 % de remise annuelle</strong>.',
-        replyDefault: 'Avec votre préparation de <strong>{readiness} %</strong> et votre CSS à <strong>{css}/100m</strong>, réalisez vos <strong>{meters}m</strong> avec 7 ondulations toniques après chaque mur.'
-      }
-    };
-
     function renderCoachChips() {
       const chipsHost = document.getElementById('coach-quick-chips');
-      const log = document.getElementById('coach-chat-log');
-      const cDict = COACH_CHAT_I18N[state.lang] || COACH_CHAT_I18N.en;
-      if (chipsHost) {
-        chipsHost.innerHTML = cDict.chips.map(q => `
-          <button type="button" onclick="askCoachQuestion('${q.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl surface-subcard hover:border-coastal-teal text-xs font-semibold text-main transition">${q}</button>
-        `).join('');
-      }
-      if (log) {
-        const welcomeMsg = cDict.welcome
-          .replace('{css}', formatPace(getCssPace100()))
-          .replace('{readiness}', computeReadinessScore())
-          .replace('{meters}', state.customSwimMeters);
-        log.innerHTML = `
-          <div class="surface-card p-3 border-l-4 border-l-coastal-teal text-main">
-            <strong>BLSwim AI:</strong> ${welcomeMsg}
-          </div>
-        `;
+      const logHost = document.getElementById('coach-chat-log');
+      if (!chipsHost || !logHost) return;
+
+      const prompts = {
+        en: ['How do I lower my SWOLF?', 'Pre-race 400m Free fueling?', 'Fix dropping elbow on catch'],
+        bg: ['Как да намаля SWOLF индекса?', 'Хранене преди 400м кроул?', 'Как да оправя пропадащия лакът?'],
+        de: ['Wie senke ich meinen SWOLF?', 'Ernährung vor 400m Freistil?', 'Ellbogen beim Wasserfassen korrigieren'],
+        es: ['¿Cómo bajar mi SWOLF?', '¿Nutrición antes de 400m libre?', 'Corregir codo caído en el agarre'],
+        zh: ['如何降低我的 SWOLF 指数？', '400米自由泳赛前如何补充营养？', '如何纠正抱水时沉肘问题？'],
+        fr: ['Comment baisser mon SWOLF ?', 'Nutrition avant un 400m nage libre ?', 'Corriger le coude qui tombe à l’appui']
+      };
+      const list = prompts[state.lang] || prompts.en;
+      chipsHost.innerHTML = list.map(q => `
+        <button type="button" onclick="askAiCoach('${q.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl surface-subcard hover:border-coastal-teal text-xs font-bold text-coastal-teal transition">
+          ${q}
+        </button>
+      `).join('');
+
+      if (!logHost.innerHTML.trim()) {
+        const welcome = state.lang === 'bg'
+          ? `Здравей! Аз съм BLSwim AI. Текущото ти CSS темпо е <strong>${formatPace(getCssPace100())}/100м</strong>, а готовността ти днес е <strong>${computeReadinessScore()}%</strong>. Как мога да помогна?`
+          : `Ready! Your current CSS pace is <strong>${formatPace(getCssPace100())}/100m</strong> and today's readiness is <strong>${computeReadinessScore()}%</strong>. Ask me anything about pacing, EVF catch, or fueling.`;
+        logHost.innerHTML = `<div class="surface-card p-3 border-l-4 border-l-coastal-teal">${welcome}</div>`;
       }
     }
 
     function handleCoachSubmit(e) {
       e.preventDefault();
       const inp = document.getElementById('coach-input');
-      const q = (inp.value || '').trim();
+      const q = (inp?.value || '').trim();
       if (!q) return;
       inp.value = '';
-      askCoachQuestion(q);
+      askAiCoach(q);
     }
 
-    function askCoachQuestion(question) {
-      const log = document.getElementById('coach-chat-log');
-      if (!log) return;
-      log.innerHTML += `<div class="text-right"><span class="inline-block bg-coastal-teal text-white px-3 py-2 rounded-xl font-medium">${question}</span></div>`;
-
-      const ql = question.toLowerCase();
-      const readiness = computeReadinessScore();
-      const css = formatPace(getCssPace100());
+    function askAiCoach(question) {
+      const logHost = document.getElementById('coach-chat-log');
+      if (!logHost) return;
+      const cssStr = formatPace(getCssPace100());
       const w = state.account.weight || 75;
-      const cDict = COACH_CHAT_I18N[state.lang] || COACH_CHAT_I18N.en;
-      let reply = '';
+      const reply = state.lang === 'bg'
+        ? `Спрямо твоя CSS (<strong>${cssStr}/100м</strong>) и тегло <strong>${w} кг</strong>: фокусирай се върху 7 подводни делфинови удара след всяка стена, висок лакът (EVF 105°–118°) и прием на <strong>${Math.round(w * 1.1)}г въглехидрати</strong> 75 минути преди плуване.`
+        : `Based on your CSS (<strong>${cssStr}/100m</strong>) and <strong>${w} kg</strong> profile: hold 7 tight underwater dolphin kicks off each wall, anchor an Early Vertical Forearm catch (105°–118°), and fuel with <strong>${Math.round(w * 1.1)}g carbs</strong> 75 minutes pre-swim.`;
 
-      if (ql.includes('elbow') || ql.includes('evf') || ql.includes('catch') || ql.includes('лакът') || ql.includes('захват') || ql.includes('ellbogen') || ql.includes('codo') || ql.includes('抱水') || ql.includes('coude')) {
-        reply = cDict.replyElbow.replace('{evf}', state.biomechMetrics.evf);
-      } else if (ql.includes('eat') || ql.includes('fuel') || ql.includes('nutrition') || ql.includes('carb') || ql.includes('ям') || ql.includes('хранене') || ql.includes('essen') || ql.includes('comer') || ql.includes('吃') || ql.includes('manger')) {
-        reply = cDict.replyNutri
-          .replace('{weight}', w)
-          .replace('{meters}', state.customSwimMeters)
-          .replace('{preC}', Math.round(w * 1.1))
-          .replace('{postC}', Math.round(w * 1.2))
-          .replace('{postP}', Math.round(w * 0.35));
-      } else if (ql.includes('trial') || ql.includes('plan') || ql.includes('price') || ql.includes('тест') || ql.includes('план') || ql.includes('tarif') || ql.includes('prueba') || ql.includes('试用') || ql.includes('essai')) {
-        reply = cDict.replyTrial;
-      } else {
-        reply = cDict.replyDefault
-          .replace('{readiness}', readiness)
-          .replace('{css}', css)
-          .replace('{meters}', state.customSwimMeters);
-      }
-
-      log.innerHTML += `<div class="surface-card p-3 border-l-4 border-l-coastal-sage text-main"><strong>BLSwim AI:</strong> ${reply}</div>`;
-      log.scrollTop = log.scrollHeight;
+      logHost.innerHTML += `
+        <div class="text-right"><span class="inline-block bg-coastal-teal text-white px-3 py-2 rounded-xl font-semibold">${question}</span></div>
+        <div class="surface-card p-3 border-l-4 border-l-coastal-sage">${reply}</div>
+      `;
+      logHost.scrollTop = logHost.scrollHeight;
     }
 
-    // -----------------------------------------------------------------------
-    // WORLDWIDE ACCOUNT REGISTRATION, LIVE SUPABASE CLOUD SYNC, & POLICIES
-    // -----------------------------------------------------------------------
     function populateDialCodes() {
-      ['reg-dial-code', 'chk-dial-code'].forEach(id => {
+      ['chk-dial-code', 'reg-dial-code'].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         sel.innerHTML = GLOBAL_DIAL_CODES.map(d => `<option value="${d.code}">${d.label}</option>`).join('');
-        sel.value = state.account.dialCode || '+1';
+        sel.value = state.account.dialCode || '+359';
       });
     }
 
     function openProfileDrawer() {
       document.getElementById('profile-drawer').classList.remove('hidden');
+      document.getElementById('reg-name').value = state.account.name || '';
+      document.getElementById('reg-email').value = state.account.email || '';
+      document.getElementById('reg-dial-code').value = state.account.dialCode || '+359';
+      document.getElementById('reg-phone').value = state.account.phone || '';
+      document.getElementById('reg-region').value = state.account.region || 'EU-Central (Frankfurt • GDPR)';
+      document.getElementById('bio-sex').value = state.account.sex || 'male';
+      document.getElementById('bio-age').value = state.account.age || 27;
+      document.getElementById('bio-weight').value = state.account.weight || 75;
+      document.getElementById('bio-height').value = state.account.height || 182;
+      document.getElementById('cfg-supabase-url').value = state.cloudConfig.supabaseUrl || '';
+      document.getElementById('cfg-supabase-anon').value = state.cloudConfig.supabaseAnonKey || '';
+      document.getElementById('cfg-stripe-pk').value = state.cloudConfig.stripePk || '';
+      document.getElementById('cfg-stripe-endpoint').value = state.cloudConfig.stripeCheckoutUrl || '';
     }
 
     function closeProfileDrawer() {
@@ -6121,86 +6078,18 @@ const injected = (state.injectedDrills || [])
     function saveAthleteBiometrics() {
       state.account.sex = document.getElementById('bio-sex').value;
       state.account.age = parseInt(document.getElementById('bio-age').value, 10) || 27;
-      state.account.weight = parseFloat(document.getElementById('bio-weight').value) || 75;
-      state.account.height = parseFloat(document.getElementById('bio-height').value) || 182;
+      state.account.weight = parseInt(document.getElementById('bio-weight').value, 10) || 75;
+      state.account.height = parseInt(document.getElementById('bio-height').value, 10) || 182;
       saveAppState();
-      renderNutrition();
       generateWorkout();
+      renderNutrition();
     }
 
-    let supabaseClient = null;
-    async function syncStateToSupabase(manual = false) {
-      const urlInp = document.getElementById('cfg-supabase-url');
-      const keyInp = document.getElementById('cfg-supabase-anon');
-      const spkInp = document.getElementById('cfg-stripe-pk');
-      const sepInp = document.getElementById('cfg-stripe-endpoint');
-
-      if (urlInp) state.cloudConfig.supabaseUrl = urlInp.value.trim();
-      if (keyInp) state.cloudConfig.supabaseAnonKey = keyInp.value.trim();
-      if (spkInp) state.cloudConfig.stripePk = spkInp.value.trim();
-      if (sepInp) state.cloudConfig.stripeCheckoutUrl = sepInp.value.trim();
-      saveAppState();
-
-      const pill = document.getElementById('cloud-mode-pill');
-      const lbl = document.getElementById('cloud-last-sync-lbl');
-      const cloudPillMap = {
-        en: { live: 'LIVE POSTGRESQL', sandbox: 'SANDBOX READY', synced: 'Synced {time}', local: 'Local Storage Active' },
-        bg: { live: 'АКТИВЕН POSTGRESQL', sandbox: 'ЛОКАЛЕН РЕЖИМ', synced: 'Синхр. {time}', local: 'Локално съхранение' },
-        de: { live: 'LIVE POSTGRESQL', sandbox: 'SANDBOX BEREIT', synced: 'Synchr. {time}', local: 'Lokaler Speicher aktiv' },
-        es: { live: 'POSTGRESQL EN VIVO', sandbox: 'MODO LOCAL', synced: 'Sincr. {time}', local: 'Almacenamiento local' },
-        zh: { live: '实时 POSTGRESQL', sandbox: '本地沙盒就绪', synced: '已同步 {time}', local: '本地数据库已激活' },
-        fr: { live: 'POSTGRESQL EN DIRECT', sandbox: 'MODE LOCAL PRÊT', synced: 'Synchro {time}', local: 'Stockage local actif' }
-      };
-      const cMap = cloudPillMap[state.lang] || cloudPillMap.en;
-
-      if (state.cloudConfig.supabaseUrl && state.cloudConfig.supabaseAnonKey && window.supabase) {
-        try {
-          supabaseClient = window.supabase.createClient(state.cloudConfig.supabaseUrl, state.cloudConfig.supabaseAnonKey);
-          const payload = {
-            email: state.account.email || 'anonymous@blswim.app',
-            full_name: state.account.name,
-            phone_e164: `${state.account.dialCode}${state.account.phone}`,
-            region: state.account.region,
-            biometrics: state.account,
-            training_state: {
-              hrv: state.hrv,
-              rhr: state.rhr,
-              sleep: state.sleep,
-              soreness: state.soreness,
-              css100: getCssPace100(),
-              customSwimMeters: state.customSwimMeters
-            },
-            updated_at: new Date().toISOString()
-          };
-          await supabaseClient.from('blswim_profiles').upsert(payload, { onConflict: 'email' });
-          const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          if (pill) {
-            pill.textContent = cMap.live;
-            pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-coastal-sageTint text-coastal-sage font-bold';
-          }
-          if (lbl) lbl.textContent = cMap.synced.replace('{time}', nowTime);
-          if (manual) {
-            showToast(tToast('profile_saved_cloud', { region: state.account.region }), 'success');
-          }
-          return true;
-        } catch (err) {
-          if (pill) pill.textContent = cMap.sandbox;
-        }
-      } else {
-        if (pill) pill.textContent = cMap.sandbox;
-        if (lbl) lbl.textContent = cMap.local;
-        if (manual) {
-          showToast(tToast('profile_saved_local', { region: state.account.region }), 'info');
-        }
-      }
-      return false;
-    }
-
-    async function registerGlobalAccount() {
-      const name = (document.getElementById('reg-name').value || '').trim() || 'Alex Mercer';
-      const email = (document.getElementById('reg-email').value || '').trim();
-      const dial = document.getElementById('reg-dial-code').value || '+1';
-      const phone = (document.getElementById('reg-phone').value || '').trim();
+    function registerGlobalAccount() {
+      const name = document.getElementById('reg-name').value.trim() || 'Athlete';
+      const email = document.getElementById('reg-email').value.trim();
+      const dial = document.getElementById('reg-dial-code').value;
+      const phone = document.getElementById('reg-phone').value.trim();
       const region = document.getElementById('reg-region').value;
 
       if (!email || !email.includes('@')) {
@@ -6212,221 +6101,98 @@ const injected = (state.injectedDrills || [])
         return;
       }
 
-      saveAthleteBiometrics();
+      state.cloudConfig.supabaseUrl = document.getElementById('cfg-supabase-url').value.trim();
+      state.cloudConfig.supabaseAnonKey = document.getElementById('cfg-supabase-anon').value.trim();
+      state.cloudConfig.stripePk = document.getElementById('cfg-stripe-pk').value.trim();
+      state.cloudConfig.stripeCheckoutUrl = document.getElementById('cfg-stripe-endpoint').value.trim();
+
       state.account.verified = true;
       state.account.name = name;
       state.account.email = email;
       state.account.dialCode = dial;
       state.account.phone = phone;
       state.account.region = region;
-      saveAppState();
+      saveAthleteBiometrics();
       renderAccountState();
 
-      const syncedCloud = await syncStateToSupabase(false);
-      showToast(
-        tToast(syncedCloud ? 'profile_saved_cloud' : 'profile_saved_local', { region }),
-        'success'
-      );
-    }
-
-    function renderAccountState() {
-      const a = state.account;
-      const regName = document.getElementById('reg-name');
-      const regEmail = document.getElementById('reg-email');
-      const regDial = document.getElementById('reg-dial-code');
-      const regPhone = document.getElementById('reg-phone');
-      const regRegion = document.getElementById('reg-region');
-
-      if (regName) regName.value = a.name || 'Alex Mercer';
-      if (regEmail) regEmail.value = a.email || '';
-      if (regDial) regDial.value = a.dialCode || '+1';
-      if (regPhone) regPhone.value = a.phone || '';
-      if (regRegion && a.region) regRegion.value = a.region;
-
-      const bioSex = document.getElementById('bio-sex');
-      const bioAge = document.getElementById('bio-age');
-      const bioWeight = document.getElementById('bio-weight');
-      const bioHeight = document.getElementById('bio-height');
-      if (bioSex) bioSex.value = a.sex || 'male';
-      if (bioAge) bioAge.value = a.age || 27;
-      if (bioWeight) bioWeight.value = a.weight || 75;
-      if (bioHeight) bioHeight.value = a.height || 182;
-
-      const chkEmail = document.getElementById('chk-email');
-      const chkDial = document.getElementById('chk-dial-code');
-      const chkPhone = document.getElementById('chk-phone');
-      if (chkEmail && a.email) chkEmail.value = a.email;
-      if (chkDial && a.dialCode) chkDial.value = a.dialCode;
-      if (chkPhone && a.phone) chkPhone.value = a.phone;
-
-      const urlInp = document.getElementById('cfg-supabase-url');
-      const keyInp = document.getElementById('cfg-supabase-anon');
-      const spkInp = document.getElementById('cfg-stripe-pk');
-      const sepInp = document.getElementById('cfg-stripe-endpoint');
-      if (urlInp) urlInp.value = state.cloudConfig.supabaseUrl || '';
-      if (keyInp) keyInp.value = state.cloudConfig.supabaseAnonKey || '';
-      if (spkInp) spkInp.value = state.cloudConfig.stripePk || '';
-      if (sepInp) sepInp.value = state.cloudConfig.stripeCheckoutUrl || '';
-
-      const banner = document.getElementById('account-verified-banner');
-      const summaryLine = document.getElementById('acct-summary-line');
-      const hdrLabel = document.getElementById('header-account-label');
-      if (a.verified && a.email) {
-        if (banner) banner.classList.remove('hidden');
-        if (summaryLine) summaryLine.textContent = `${a.name} • ${a.email} • ${a.dialCode} ${a.phone} (${a.region})`;
-        if (hdrLabel) hdrLabel.textContent = a.name.split(' ')[0];
+      if (state.cloudConfig.supabaseUrl && state.cloudConfig.supabaseAnonKey) {
+        syncStateToSupabase(true);
       } else {
-        if (banner) banner.classList.add('hidden');
-        if (hdrLabel) hdrLabel.textContent = (I18N[state.lang] || I18N.en).btn_account;
+        showToast(tToast('profile_saved_local', { region }), 'success');
       }
     }
 
-    function exportUserDataJSON() {
-      const exportPayload = {
-        exportedAt: new Date().toISOString(),
-        gdprArticle: 'GDPR Art. 20 Right to Data Portability',
-        athleteProfile: state.account,
-        biometricsAndTraining: {
-          hrv: state.hrv,
-          rhr: state.rhr,
-          sleep: state.sleep,
-          soreness: state.soreness,
-          t400Sec: state.t400Sec,
-          t200Sec: state.t200Sec,
-          cssPace100: formatPace(getCssPace100()),
-          customSwimMeters: state.customSwimMeters,
-          venue: state.venue,
-          methodology: state.methodology
+    function renderAccountState() {
+      const banner = document.getElementById('account-verified-banner');
+      const summary = document.getElementById('acct-summary-line');
+      const headerLbl = document.getElementById('header-account-label');
+      if (state.account.verified) {
+        if (banner) banner.classList.remove('hidden');
+        if (summary) summary.textContent = `${state.account.name} • ${state.account.email} • ${state.account.dialCode} ${state.account.phone}`;
+        if (headerLbl) headerLbl.textContent = state.account.name.split(' ')[0];
+      }
+    }
+
+    async function syncStateToSupabase(notify = false) {
+      const url = (state.cloudConfig.supabaseUrl || '').trim();
+      const key = (state.cloudConfig.supabaseAnonKey || '').trim();
+      const pill = document.getElementById('cloud-mode-pill');
+      const lbl = document.getElementById('cloud-last-sync-lbl');
+
+      if (!url || !key || typeof window.supabase === 'undefined') {
+        if (notify) showToast(tToast('profile_saved_local', { region: state.account.region }), 'info');
+        return;
+      }
+
+      try {
+        const client = window.supabase.createClient(url, key);
+        const { error } = await client.from('blswim_athletes').upsert({
+          email: state.account.email,
+          full_name: state.account.name,
+          phone_e164: `${state.account.dialCode}${state.account.phone}`,
+          region: state.account.region,
+          payload: state,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'email' });
+
+        if (!error) {
+          if (pill) {
+            pill.textContent = 'LIVE SUPABASE';
+            pill.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-coastal-sageTint text-coastal-sage font-bold';
+          }
+          if (lbl) lbl.textContent = `Synced ${new Date().toLocaleTimeString()}`;
+          if (notify) showToast(tToast('profile_saved_cloud', { region: state.account.region }), 'success');
         }
-      };
-      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    function exportUserDataJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `blswim-athlete-archive-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
+      a.href = URL.createObjectURL(blob);
+      a.download = `blswim-athlete-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
       showToast(tToast('exported_json'), 'success');
     }
 
     function purgeUserDatabase() {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      const keepLang = state.lang;
+      localStorage.removeItem(STORAGE_KEY);
       state = JSON.parse(JSON.stringify(defaultState));
-      state.lang = keepLang;
-      saveAppState();
-      applyTranslations();
       renderAllViews();
+      closeProfileDrawer();
       showToast(tToast('purged_db'), 'warning');
     }
 
-    // -----------------------------------------------------------------------
-    // LEGAL, GDPR DATA PROCESSING & DATABASE STORAGE POLICIES MODAL
-    // -----------------------------------------------------------------------
     const POLICIES_I18N = {
       en: {
-        terms: `
-          <h3 class="font-extrabold text-sm text-coastal-teal">1. BLSwim Terms of Service &amp; 14-Day Free Trial</h3>
-          <p>• <strong>14-Day $0.00 Free Trial:</strong> Every new Essential, Pro AI, or Elite &amp; Coach membership includes 14 full calendar days of unrestricted access at $0.00 upfront charge.</p>
-          <p>• <strong>1-Click Cancellation:</strong> You may cancel anytime prior to day 14 with zero penalty. Annual subscriptions automatically apply a 10% discount compared to monthly billing.</p>
-          <p>• <strong>Sports Science Disclaimer:</strong> Workout paces, CSS calculations, and Richard Chessor fueling targets are educational performance tools and do not replace licensed medical advice.</p>
-        `,
-        privacy: `
-          <h3 class="font-extrabold text-sm text-coastal-sage">2. GDPR &amp; Global Biometric Data Processing</h3>
-          <p>• <strong>Data Minimization (GDPR Art. 5):</strong> Only athlete-authorized metrics (HRV, RHR, sleep duration, swim splits, and body mass) are processed to calibrate swim workouts and macro targets.</p>
-          <p>• <strong>On-Device Video Processing:</strong> MediaPipe Pose AI runs 100% locally inside your browser WebAssembly sandbox—swim videos and photos are never uploaded to external servers.</p>
-          <p>• <strong>Right to Portability &amp; Erasure (Art. 17 &amp; 20):</strong> Export your complete JSON record or permanently purge your database anytime from your Global Profile drawer.</p>
-        `,
-        database: `
-          <h3 class="font-extrabold text-sm text-coastal-amber">3. Multi-Region Database Architecture &amp; Encryption</h3>
-          <p>• <strong>Regional Residency:</strong> Choose EU-Central (Frankfurt • GDPR), US-East (Virginia • SOC2 / CCPA), or AP-Southeast (Singapore • PDPA) for cloud PostgreSQL row-level security.</p>
-          <p>• <strong>Encryption Standards:</strong> All cloud transmissions use TLS 1.3 in transit and AES-256 encryption at rest; payment credentials are tokenized exclusively via PCI-DSS Level 1 gateways (Stripe / Apple Pay / PayPal).</p>
-        `
+        terms: '<p><strong>14-Day Free Trial & Subscription Terms:</strong> Full access to BLSwim Pro features is provided for 14 days at $0.00. You may cancel with one click prior to the trial expiration date without charge.</p>',
+        privacy: '<p><strong>GDPR & Biometric Data Processing:</strong> Biometric inputs (HRV, RHR, sleep, weight, swim splits) are processed solely to generate personalized training and nutrition plans and are never sold to third parties.</p>',
+        database: '<p><strong>Database Storage & Encryption:</strong> Athlete profiles are stored with TLS 1.3 in transit and AES-256 encryption at rest in your chosen regional Supabase data center (EU-Central Frankfurt by default).</p>'
       },
       bg: {
-        terms: `
-          <h3 class="font-extrabold text-sm text-coastal-teal">1. Общи условия на BLSwim и 14-дневен безплатен тест</h3>
-          <p>• <strong>14-дневен тест за $0.00:</strong> Всеки нов план Essential, Pro AI или Elite включва 14 пълни календарни дни неограничен достъп без таксуване днес.</p>
-          <p>• <strong>Отказ с 1 клик:</strong> Можеш да прекратиш абонамента си по всяко време преди 14-ия ден без неустойки. Годишните планове автоматично прилагат 10% отстъпка.</p>
-          <p>• <strong>Спортно-научна бележка:</strong> CSS зоните, тренировките и хранителните препоръки по Richard Chessor са тренировъчни инструменти и не заместват лекарска консултация.</p>
-        `,
-        privacy: `
-          <h3 class="font-extrabold text-sm text-coastal-sage">2. GDPR и обработка на биометрични данни</h3>
-          <p>• <strong>Минимизиране на данните (чл. 5 от GDPR):</strong> Обработват се единствено въведените от теб показатели (HRV, пулс в покой, сън, сплитове и тегло) за калибриране на плана.</p>
-          <p>• <strong>Локален видео анализ в браузъра:</strong> MediaPipe Pose AI работи 100% локално на твоето устройство — видеоклиповете и снимките ти не се качват на външни сървъри.</p>
-          <p>• <strong>Право на експорт и изтриване (чл. 17 и 20):</strong> Можеш да изтеглиш JSON архив или да изтриеш напълно базата данни по всяко време от меню „Профил“.</p>
-        `,
-        database: `
-          <h3 class="font-extrabold text-sm text-coastal-amber">3. Регионална база данни и криптиране</h3>
-          <p>• <strong>Регионално съхранение:</strong> Избери между EU-Central (Франкфурт • GDPR), US-East (Вирджиния • SOC2) или AP-Southeast (Сингапур • PDPA) с Row-Level Security.</p>
-          <p>• <strong>Стандарти за сигурност:</strong> Комуникацията е защитена с TLS 1.3 и AES-256 криптиране в покой, а плащанията се обработват единствено през сертифицирани PCI-DSS Level 1 оператори.</p>
-        `
-      },
-      de: {
-        terms: `
-          <h3 class="font-extrabold text-sm text-coastal-teal">1. BLSwim Nutzungsbedingungen &amp; 14-Tage-Gratis-Test</h3>
-          <p>• <strong>14-Tage-Test für 0,00 $:</strong> Jede neue Mitgliedschaft beinhaltet 14 volle Kalendertage vollen Zugriff ohne sofortige Belastung.</p>
-          <p>• <strong>1-Klick-Kündigung:</strong> Jederzeit vor Ablauf der 14 Tage kündbar. Jährliche Zahlung gewährt automatisch 10 % Rabatt.</p>
-        `,
-        privacy: `
-          <h3 class="font-extrabold text-sm text-coastal-sage">2. DSGVO-Biometrie- &amp; Datenschutzverarbeitung</h3>
-          <p>• <strong>Lokale Videoanalyse:</strong> MediaPipe Pose KI läuft zu 100 % lokal im Browser — Videos und Fotos verlassen niemals dein Gerät.</p>
-          <p>• <strong>DSGVO Art. 17 &amp; 20:</strong> Vollständiger JSON-Datenexport und sofortige Löschung jederzeit im Profil möglich.</p>
-        `,
-        database: `
-          <h3 class="font-extrabold text-sm text-coastal-amber">3. Datenbank-Residenz &amp; Verschlüsselung</h3>
-          <p>• <strong>Regionale Speicherung:</strong> EU-Central (Frankfurt • DSGVO), US-East oder AP-Southeast mit TLS 1.3 &amp; AES-256 Verschlüsselung.</p>
-        `
-      },
-      es: {
-        terms: `
-          <h3 class="font-extrabold text-sm text-coastal-teal">1. Términos de BLSwim y Prueba Gratuita de 14 Días</h3>
-          <p>• <strong>Prueba de 14 días a $0.00:</strong> Incluye acceso completo durante 14 días naturales sin cargo inicial y cancelación en 1 clic.</p>
-          <p>• <strong>Descuento Anual:</strong> La facturación anual aplica un 10% de ahorro automático.</p>
-        `,
-        privacy: `
-          <h3 class="font-extrabold text-sm text-coastal-sage">2. Procesamiento Biométrico RGPD</h3>
-          <p>• <strong>Análisis Local en Dispositivo:</strong> MediaPipe Pose IA procesa vídeos y fotos 100% localmente en tu navegador sin subir archivos a servidores externos.</p>
-          <p>• <strong>Derechos ARCO / RGPD Art. 17 y 20:</strong> Exporta tus datos en JSON o purga la base de datos en cualquier momento.</p>
-        `,
-        database: `
-          <h3 class="font-extrabold text-sm text-coastal-amber">3. Arquitectura de Base de Datos y Cifrado</h3>
-          <p>• <strong>Residencia Regional:</strong> EU-Central (Fráncfort • RGPD), US-East o AP-Southeast con cifrado TLS 1.3 y AES-256.</p>
-        `
-      },
-      zh: {
-        terms: `
-          <h3 class="font-extrabold text-sm text-coastal-teal">1. BLSwim 服务条款与 14 天免费试用</h3>
-          <p>• <strong>14天 $0.00 免费试用：</strong> 所有新会员均享 14 个完整自然日的全功能无限制体验，试用期结束前随时一键取消。</p>
-          <p>• <strong>年付优惠：</strong> 选择按年计费自动享受 10% 折扣。</p>
-        `,
-        privacy: `
-          <h3 class="font-extrabold text-sm text-coastal-sage">2. 生物特征数据隐私与本地处理</h3>
-          <p>• <strong>100% 浏览器端本地 AI 推理：</strong> MediaPipe Pose AI 完全在您的设备本地运行，游泳视频与照片绝不会上传至任何外部服务器。</p>
-          <p>• <strong>数据导出与彻底清除：</strong> 可随时在个人档案中导出完整 JSON 数据或一键清空本地数据库。</p>
-        `,
-        database: `
-          <h3 class="font-extrabold text-sm text-coastal-amber">3. 多区域数据库与加密标准</h3>
-          <p>• <strong>区域数据驻留：</strong> 支持欧洲法兰克福 (GDPR)、美国弗吉尼亚 (SOC2) 及亚太新加坡 (PDPA) 节点，全程采用 TLS 1.3 与 AES-256 加密。</p>
-        `
-      },
-      fr: {
-        terms: `
-          <h3 class="font-extrabold text-sm text-coastal-teal">1. Conditions Générales BLSwim &amp; Essai Gratuit 14 Jours</h3>
-          <p>• <strong>Essai gratuit 14 jours à 0,00 $ :</strong> Accès complet pendant 14 jours calendaires sans débit immédiat, résiliable en 1 clic.</p>
-          <p>• <strong>Remise Annuelle :</strong> La facturation annuelle applique automatiquement 10 % de réduction.</p>
-        `,
-        privacy: `
-          <h3 class="font-extrabold text-sm text-coastal-sage">2. Traitement Biométrique &amp; RGPD</h3>
-          <p>• <strong>Traitement Vidéo 100 % Local :</strong> MediaPipe Pose IA s’exécute localement dans votre navigateur ; vos vidéos et photos ne sont jamais envoyées vers un serveur externe.</p>
-          <p>• <strong>Droits RGPD Art. 17 &amp; 20 :</strong> Exportation JSON complète et purge immédiate disponibles à tout moment dans votre profil.</p>
-        `,
-        database: `
-          <h3 class="font-extrabold text-sm text-coastal-amber">3. Architecture Base de Données &amp; Chiffrement</h3>
-          <p>• <strong>Résidence Régionale :</strong> EU-Central (Francfort • RGPD), US-East ou AP-Southeast avec chiffrement TLS 1.3 et AES-256.</p>
-        `
+        terms: '<p><strong>14-дневен безплатен тест и абонамент:</strong> Получавате пълен достъп до BLSwim за 14 дни при €0.00 такса днес. Можете да прекратите абонамента с 1 клик преди изтичането на пробния период.</p>',
+        privacy: '<p><strong>GDPR и защита на личните данни:</strong> Биометричните данни (HRV, пулс, сън, тегло, плувни времена) се обработват единствено за изчисляване на вашите тренировки и хранене и не се споделят с трети страни.</p>',
+        database: '<p><strong>Съхранение и криптиране на базата данни:</strong> Всички профили се съхраняват криптирани (TLS 1.3 / AES-256) в избрания регионален сървър на Supabase (по подразбиране Франкфурт, ЕС).</p>'
       }
     };
 
@@ -6440,75 +6206,652 @@ const injected = (state.injectedDrills || [])
     }
 
     function switchPolicyTab(tab) {
-      document.querySelectorAll('.pol-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-pol') === tab;
-        btn.className = active
-          ? 'pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-coastal-teal text-white transition'
-          : 'pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold surface-subcard text-muted hover:text-main transition';
+      document.querySelectorAll('.pol-tab-btn').forEach(b => {
+        const active = b.getAttribute('data-pol') === tab;
+        b.className = active
+          ? 'pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-coastal-teal text-white'
+          : 'pol-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold surface-subcard text-muted';
       });
-      const pDict = POLICIES_I18N[state.lang] || POLICIES_I18N.en;
-      const box = document.getElementById('policy-content-box');
-      if (box) box.innerHTML = pDict[tab] || pDict.terms;
+      const polDict = POLICIES_I18N[state.lang] || POLICIES_I18N.en;
+      document.getElementById('policy-content-box').innerHTML = polDict[tab] || polDict.terms;
+    }
+// -----------------------------------------------------------------------
+    // REAL WORKOUT LOG & LIVE CHARTS ENGINE (Pool Lab Diary + Today Charts)
+    // -----------------------------------------------------------------------
+    const WORKOUT_LOGS_KEY = 'blswim_workout_logs_v1';
+    window.__blswimLogsMemory = window.__blswimLogsMemory || [];
+
+    const LOG_I18N = {
+      en: {
+        title: 'Log Completed Swim Session',
+        subtitle: 'Save actual meters, 100m pace & strokes to update your diary and live Today charts.',
+        lblDate: 'Date',
+        lblMeters: 'Actual Meters',
+        lblPace: 'Avg Pace /100m (mm:ss)',
+        lblStrokes: 'Strokes / Length',
+        lblZone: 'Primary Energy Zone',
+        btnSave: 'Save Workout',
+        btnClearAll: 'Clear Log',
+        diaryTitle: 'Swim Training Diary',
+        emptyDiary: 'No workouts logged yet. Save your first session above to activate live charts.',
+        statSessions: 'Sessions',
+        statVolume: 'Logged Volume',
+        statSwolf: 'Avg SWOLF',
+        statSi: 'Avg Stroke Index',
+        toastSaved: 'Workout saved ({meters}m • SWOLF {swolf} • SI {si})!',
+        toastDeleted: 'Workout removed from diary.',
+        badgeLive: 'LIVE LOG',
+        badgePlanned: 'PLANNED'
+      },
+      bg: {
+        title: 'Запиши реална тренировка',
+        subtitle: 'Запази реално изплуваните метри, темпо на 100м и загребвания за живите графики в Today.',
+        lblDate: 'Дата',
+        lblMeters: 'Изплувани метри',
+        lblPace: 'Средно темпо /100м',
+        lblStrokes: 'Загребвания / дължина',
+        lblZone: 'Основна енергийна зона',
+        btnSave: 'Запиши тренировката',
+        btnClearAll: 'Изчисти дневника',
+        diaryTitle: 'Дневник на тренировките',
+        emptyDiary: 'Все още няма записани тренировки. Запиши първата си серия горе, за да активираш живите графики.',
+        statSessions: 'Тренировки',
+        statVolume: 'Общ обем',
+        statSwolf: 'Среден SWOLF',
+        statSi: 'Среден SI',
+        toastSaved: 'Тренировката е записана ({meters}м • SWOLF {swolf} • SI {si})!',
+        toastDeleted: 'Тренировката е изтрита от дневника.',
+        badgeLive: 'РЕАЛНИ ДАННИ',
+        badgePlanned: 'ПЛАН'
+      },
+      de: {
+        title: 'Absolvierte Schwimmeinheit speichern',
+        subtitle: 'Speichere geschwommene Meter, 100m-Pace & Züge für Live-Diagramme.',
+        lblDate: 'Datum',
+        lblMeters: 'Geschwommene Meter',
+        lblPace: 'Ø Pace /100m (mm:ss)',
+        lblStrokes: 'Züge / Bahn',
+        lblZone: 'Energiezone',
+        btnSave: 'Training speichern',
+        btnClearAll: 'Verlauf löschen',
+        diaryTitle: 'Schwimm-Trainingstagebuch',
+        emptyDiary: 'Noch keine Einheiten gespeichert.',
+        statSessions: 'Einheiten',
+        statVolume: 'Gesamtumfang',
+        statSwolf: 'Ø SWOLF',
+        statSi: 'Ø Stroke Index',
+        toastSaved: 'Training gespeichert ({meters}m • SWOLF {swolf} • SI {si})!',
+        toastDeleted: 'Eintrag gelöscht.',
+        badgeLive: 'LIVE-DATEN',
+        badgePlanned: 'GEPLANT'
+      },
+      es: {
+        title: 'Registrar sesión completada',
+        subtitle: 'Guarda metros reales, ritmo /100m y brazadas para actualizar las gráficas.',
+        lblDate: 'Fecha',
+        lblMeters: 'Metros nadados',
+        lblPace: 'Ritmo medio /100m',
+        lblStrokes: 'Brazadas / largo',
+        lblZone: 'Zona energética',
+        btnSave: 'Guardar entrenamiento',
+        btnClearAll: 'Borrar historial',
+        diaryTitle: 'Diario de entrenamientos',
+        emptyDiary: 'Aún no hay sesiones registradas.',
+        statSessions: 'Sesiones',
+        statVolume: 'Volumen total',
+        statSwolf: 'SWOLF medio',
+        statSi: 'Índice SI medio',
+        toastSaved: 'Sesión guardada ({meters}m • SWOLF {swolf} • SI {si})!',
+        toastDeleted: 'Sesión eliminada.',
+        badgeLive: 'DATOS REALES',
+        badgePlanned: 'PLAN'
+      },
+      zh: {
+        title: '记录已完成的游泳训练',
+        subtitle: '保存实际游进距离、100米配速和划水次数，实时更新图表。',
+        lblDate: '日期',
+        lblMeters: '实际距离 (米)',
+        lblPace: '平均配速 /100m',
+        lblStrokes: '单趟划水次数',
+        lblZone: '主要能量区间',
+        btnSave: '保存训练',
+        btnClearAll: '清空记录',
+        diaryTitle: '游泳训练日志',
+        emptyDiary: '暂无训练记录。保存您的第一堂训练课以激活实时图表。',
+        statSessions: '训练次数',
+        statVolume: '累计距离',
+        statSwolf: '平均 SWOLF',
+        statSi: '平均划水指数 SI',
+        toastSaved: '训练已保存 ({meters}m • SWOLF {swolf} • SI {si})！',
+        toastDeleted: '已删除该条训练记录。',
+        badgeLive: '实时记录',
+        badgePlanned: '计划'
+      },
+      fr: {
+        title: 'Enregistrer la séance effectuée',
+        subtitle: 'Sauvegardez mètres réels, allure /100m et coups de bras pour les graphiques.',
+        lblDate: 'Date',
+        lblMeters: 'Mètres nagés',
+        lblPace: 'Allure moy. /100m',
+        lblStrokes: 'Coups / longueur',
+        lblZone: 'Zone énergétique',
+        btnSave: 'Enregistrer la séance',
+        btnClearAll: 'Effacer le journal',
+        diaryTitle: 'Journal d’entraînement',
+        emptyDiary: 'Aucune séance enregistrée pour le moment.',
+        statSessions: 'Séances',
+        statVolume: 'Volume total',
+        statSwolf: 'SWOLF moyen',
+        statSi: 'Index SI moyen',
+        toastSaved: 'Séance enregistrée ({meters}m • SWOLF {swolf} • SI {si}) !',
+        toastDeleted: 'Séance supprimée.',
+        badgeLive: 'DONNÉES RÉELLES',
+        badgePlanned: 'PRÉVU'
+      }
+    };
+
+    function getLogDict() {
+      const lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'en';
+      return LOG_I18N[lang] || LOG_I18N.en;
     }
 
-    // -----------------------------------------------------------------------
-    // MASTER RENDER & APPLICATION BOOTSTRAP
-    // -----------------------------------------------------------------------
-    function hydrateInputsFromState() {
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; };
-      setVal('inp-hrv', state.hrv);
-      setVal('inp-rhr', state.rhr);
-      setVal('inp-sleep', state.sleep);
-      setVal('inp-soreness', state.soreness);
-      setVal('inp-t400-m', Math.floor((state.t400Sec || 380) / 60));
-      setVal('inp-t400-s', (state.t400Sec || 380) % 60);
-      setVal('inp-t200-m', Math.floor((state.t200Sec || 196) / 60));
-      setVal('inp-t200-s', (state.t200Sec || 196) % 60);
-      setVal('inp-custom-volume', state.customSwimMeters || 3200);
-      setVal('sel-pool-len', state.venue || '25m');
-      setVal('sel-methodology', state.methodology || 'bowman');
-      setVal('sel-stroke', state.stroke || 'freestyle');
-      setVal('sel-capability', state.capability || 'competitive');
-      setVal('sel-session-focus', state.sessionFocus || 'balanced');
-      setVal('inp-dryland-mins', state.drylandMins || 25);
-      setVal('sel-dryland-equip', state.drylandEquip || 'bands');
-      setVal('sel-dryland-pillar', state.drylandPillar || 'power');
-      const chkCrowd = document.getElementById('toggle-crowded');
-      if (chkCrowd) chkCrowd.checked = !!state.crowdedLane;
+    function loadWorkoutLogs() {
+      try {
+        const raw = localStorage.getItem(WORKOUT_LOGS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            window.__blswimLogsMemory = parsed;
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return window.__blswimLogsMemory;
+    }
+
+    function persistWorkoutLogs(logs) {
+      window.__blswimLogsMemory = logs;
+      try {
+        localStorage.setItem(WORKOUT_LOGS_KEY, JSON.stringify(logs));
+      } catch (e) {}
+      if (typeof state !== 'undefined') {
+        state.workoutLogs = logs;
+        if (typeof saveAppState === 'function') {
+          try { saveAppState(); } catch (e) {}
+        }
+      }
+    }
+
+    function parsePaceToSeconds(paceStr) {
+      const clean = String(paceStr || '').trim();
+      if (clean.includes(':')) {
+        const parts = clean.split(':');
+        const mins = parseInt(parts[0], 10) || 0;
+        const secs = parseFloat(parts[1]) || 0;
+        const total = mins * 60 + secs;
+        return total > 20 ? total : 92;
+      }
+      const numeric = parseFloat(clean);
+      return numeric > 20 ? numeric : 92;
+    }
+
+    function formatSecondsToPace(totalSec) {
+      const s = Math.max(25, Math.round(totalSec || 92));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function computeSwimMetrics(pace100Sec, strokesPerLen, poolLenMeters) {
+      const poolLen = (poolLenMeters === 50) ? 50 : 25;
+      const safePace = Math.max(25, pace100Sec || 92);
+      const safeStrokes = Math.max(5, Math.min(60, strokesPerLen || 14));
+      const speedMs = 100 / safePace;
+      const timePerLen = safePace * (poolLen / 100);
+      const dps = poolLen / safeStrokes;
+      const strokeIndex = Number((speedMs * dps).toFixed(2));
+      const swolf = Math.round(timePerLen + safeStrokes);
+      return { speedMs, dps, strokeIndex, swolf, poolLen };
+    }
+
+    function updateLogFormPreview() {
+      const paceVal = document.getElementById('log-inp-pace')?.value || '1:32';
+      const strokesVal = parseInt(document.getElementById('log-inp-strokes')?.value, 10) || 14;
+      const venueVal = parseInt(document.getElementById('sel-pool-len')?.value, 10) || 25;
+      const paceSec = parsePaceToSeconds(paceVal);
+      const m = computeSwimMetrics(paceSec, strokesVal, venueVal);
+
+      const swolfEl = document.getElementById('log-preview-swolf');
+      const siEl = document.getElementById('log-preview-si');
+      const dpsEl = document.getElementById('log-preview-dps');
+      if (swolfEl) swolfEl.textContent = `${m.swolf} (${m.poolLen}m)`;
+      if (siEl) siEl.textContent = `${m.strokeIndex.toFixed(2)} m²/s`;
+      if (dpsEl) dpsEl.textContent = `${m.dps.toFixed(2)} m`;
+    }
+
+    function mountWorkoutDiaryPanel() {
+      const poolHost =
+        document.getElementById('pool-sub-generator') ||
+        document.getElementById('sub-pool-generator') ||
+        document.getElementById('tab-pool') ||
+        document.getElementById('view-pool');
+
+      if (!poolHost) return;
+
+      let wrapper = document.getElementById('blswim-workout-diary-module');
+      if (!wrapper) {
+        wrapper = document.createElement('div');
+        wrapper.id = 'blswim-workout-diary-module';
+        wrapper.className = 'mt-6 space-y-5';
+        poolHost.appendChild(wrapper);
+      }
+
+      const d = getLogDict();
+      const defaultMeters = (typeof state !== 'undefined' && state.customSwimMeters) ? state.customSwimMeters : 3200;
+      const defaultCss = (typeof getCssPace100 === 'function') ? formatSecondsToPace(getCssPace100()) : '1:32';
+      const defaultFocus = (typeof state !== 'undefined' && state.sessionFocus) ? state.sessionFocus : 'threshold';
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      wrapper.innerHTML = `
+        <div class="surface-card p-5 space-y-4 border-l-4 border-l-coastal-teal">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-main flex items-center gap-2">
+                <i class="fa-solid fa-clipboard-check text-coastal-teal"></i>
+                <span>${d.title}</span>
+              </h3>
+              <p class="text-xs text-muted mt-0.5">${d.subtitle}</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono">
+              <span class="surface-subcard px-2.5 py-1 rounded-lg">SWOLF: <strong id="log-preview-swolf" class="text-coastal-teal">37</strong></span>
+              <span class="surface-subcard px-2.5 py-1 rounded-lg">SI: <strong id="log-preview-si" class="text-coastal-sage">1.94 m²/s</strong></span>
+              <span class="surface-subcard px-2.5 py-1 rounded-lg hidden sm:inline">DPS: <strong id="log-preview-dps" class="text-main">1.79 m</strong></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-muted mb-1">${d.lblDate}</label>
+              <input id="log-inp-date" type="date" value="${todayIso}" class="w-full surface-subcard border border-soft rounded-xl px-3 py-2 text-xs font-mono text-main">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-muted mb-1">${d.lblMeters}</label>
+              <input id="log-inp-meters" type="number" min="100" max="50000" step="50" value="${defaultMeters}" class="w-full surface-subcard border border-soft rounded-xl px-3 py-2 text-xs font-mono font-bold text-main">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-muted mb-1">${d.lblPace}</label>
+              <input id="log-inp-pace" type="text" value="${defaultCss}" placeholder="1:32" oninput="updateLogFormPreview()" class="w-full surface-subcard border border-soft rounded-xl px-3 py-2 text-xs font-mono font-bold text-main">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-muted mb-1">${d.lblStrokes}</label>
+              <input id="log-inp-strokes" type="number" min="5" max="50" value="14" oninput="updateLogFormPreview()" class="w-full surface-subcard border border-soft rounded-xl px-3 py-2 text-xs font-mono font-bold text-main">
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label class="block text-[11px] font-bold text-muted mb-1">${d.lblZone}</label>
+              <select id="log-sel-zone" class="w-full surface-subcard border border-soft rounded-xl px-2.5 py-2 text-xs font-semibold text-main">
+                <option value="endurance" ${defaultFocus === 'endurance' ? 'selected' : ''}>En-1 • Endurance</option>
+                <option value="threshold" ${defaultFocus === 'threshold' ? 'selected' : ''}>En-2 • CSS Threshold</option>
+                <option value="vo2max" ${defaultFocus === 'vo2max' ? 'selected' : ''}>En-3 • VO2 Max</option>
+                <option value="sprint" ${defaultFocus === 'sprint' ? 'selected' : ''}>Sp-1/2 • Sprint</option>
+                <option value="mixed" ${!['endurance','threshold','vo2max','sprint'].includes(defaultFocus) ? 'selected' : ''}>Mixed / Medley</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="saveLoggedWorkout()" class="px-5 py-2.5 rounded-xl bg-coastal-teal hover:bg-coastal-tealHover text-white text-xs font-extrabold shadow-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle"></i>
+              <span>${d.btnSave}</span>
+            </button>
+            <button type="button" onclick="clearAllWorkoutLogs()" class="px-3 py-2 rounded-xl surface-subcard text-xs font-semibold text-muted hover:text-rose-500 transition">
+              ${d.btnClearAll}
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-main flex items-center gap-2">
+              <i class="fa-solid fa-book-open text-coastal-sage"></i>
+              <span>${d.diaryTitle}</span>
+            </h4>
+            <div id="diary-summary-pills" class="flex flex-wrap gap-2 text-[11px] font-mono"></div>
+          </div>
+          <div id="diary-entries-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      `;
+
+      updateLogFormPreview();
+      renderWorkoutDiaryList();
+    }
+
+    function saveLoggedWorkout() {
+      const dateStr = document.getElementById('log-inp-date')?.value || new Date().toISOString().slice(0, 10);
+      const meters = Math.max(100, Math.min(50000, parseInt(document.getElementById('log-inp-meters')?.value, 10) || 2500));
+      const paceStr = document.getElementById('log-inp-pace')?.value || '1:32';
+      const strokes = Math.max(5, Math.min(50, parseInt(document.getElementById('log-inp-strokes')?.value, 10) || 14));
+      const zone = document.getElementById('log-sel-zone')?.value || 'threshold';
+      const strokeType = document.getElementById('sel-stroke')?.value || 'Freestyle';
+      const venueLen = parseInt(document.getElementById('sel-pool-len')?.value, 10) || 25;
+
+      const paceSec = parsePaceToSeconds(paceStr);
+      const metrics = computeSwimMetrics(paceSec, strokes, venueLen);
+
+      const entry = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: dateStr,
+        meters,
+        paceSec,
+        paceFormatted: formatSecondsToPace(paceSec),
+        strokes,
+        poolLen: metrics.poolLen,
+        swolf: metrics.swolf,
+        strokeIndex: metrics.strokeIndex,
+        dps: Number(metrics.dps.toFixed(2)),
+        zone,
+        stroke: strokeType
+      };
+
+      const logs = loadWorkoutLogs();
+      logs.unshift(entry);
+      logs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      persistWorkoutLogs(logs);
+
+      renderWorkoutDiaryList();
+      renderTodayProgressBars();
+
+      const d = getLogDict();
+      const msg = d.toastSaved
+        .replace('{meters}', meters.toLocaleString())
+        .replace('{swolf}', metrics.swolf)
+        .replace('{si}', metrics.strokeIndex.toFixed(2));
+      if (typeof showToast === 'function') {
+        showToast(msg, 'success');
+      }
+    }
+
+    function deleteLoggedWorkout(id) {
+      const logs = loadWorkoutLogs().filter(item => item.id !== id);
+      persistWorkoutLogs(logs);
+      renderWorkoutDiaryList();
+      renderTodayProgressBars();
+      if (typeof showToast === 'function') {
+        showToast(getLogDict().toastDeleted, 'info');
+      }
+    }
+
+    function clearAllWorkoutLogs() {
+      persistWorkoutLogs([]);
+      renderWorkoutDiaryList();
+      renderTodayProgressBars();
+    }
+
+    function renderWorkoutDiaryList() {
+      const listHost = document.getElementById('diary-entries-list');
+      const pillsHost = document.getElementById('diary-summary-pills');
+      if (!listHost) return;
+
+      const d = getLogDict();
+      const logs = loadWorkoutLogs();
+
+      if (pillsHost) {
+        const totalM = logs.reduce((acc, x) => acc + (x.meters || 0), 0);
+        const avgSwolf = logs.length ? (logs.reduce((acc, x) => acc + (x.swolf || 0), 0) / logs.length).toFixed(1) : '—';
+        const avgSi = logs.length ? (logs.reduce((acc, x) => acc + (x.strokeIndex || 0), 0) / logs.length).toFixed(2) : '—';
+        pillsHost.innerHTML = `
+          <span class="surface-subcard px-2.5 py-1 rounded-lg">${d.statSessions}: <strong>${logs.length}</strong></span>
+          <span class="surface-subcard px-2.5 py-1 rounded-lg text-coastal-teal">${d.statVolume}: <strong>${totalM.toLocaleString()}m</strong></span>
+          <span class="surface-subcard px-2.5 py-1 rounded-lg">${d.statSwolf}: <strong>${avgSwolf}</strong></span>
+          <span class="surface-subcard px-2.5 py-1 rounded-lg text-coastal-sage">${d.statSi}: <strong>${avgSi}</strong></span>
+        `;
+      }
+
+      if (!logs.length) {
+        listHost.innerHTML = `<div class="surface-subcard p-4 rounded-xl text-xs text-muted text-center">${d.emptyDiary}</div>`;
+        return;
+      }
+
+      const zoneLabels = {
+        endurance: 'En-1',
+        threshold: 'En-2 (CSS)',
+        vo2max: 'En-3 (VO2)',
+        sprint: 'Sp-1/2',
+        mixed: 'Mixed'
+      };
+
+      listHost.innerHTML = logs.map(item => `
+        <div class="surface-subcard p-3 rounded-xl flex flex-wrap items-center justify-between gap-2 border border-soft">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-bold text-muted">${item.date}</span>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-coastal-tealTint text-coastal-teal">${zoneLabels[item.zone] || item.zone}</span>
+            <span class="text-xs font-semibold text-main capitalize">${item.stroke || 'Freestyle'} (${item.poolLen || 25}m)</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-mono">
+            <span class="font-extrabold text-main">${(item.meters || 0).toLocaleString()}m</span>
+            <span class="text-muted">${item.paceFormatted || '1:32'}/100m</span>
+            <span class="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700/60 font-bold">SWOLF ${item.swolf}</span>
+            <span class="px-2 py-0.5 rounded bg-coastal-sageTint text-coastal-sage font-bold">SI ${Number(item.strokeIndex || 0).toFixed(2)}</span>
+            <button type="button" onclick="deleteLoggedWorkout('${item.id}')" title="Delete" class="text-muted hover:text-rose-500 px-1.5 py-0.5 rounded transition">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getWeekStartMonday(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay();
+      const diff = (day === 0 ? -6 : 1 - day);
+      d.setDate(d.getDate() + diff);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function renderTodayProgressBars() {
+      const logs = loadWorkoutLogs();
+      const d = getLogDict();
+
+      // 1. Live Maglischo Energy Zone Distribution (#energy-zones-bars)
+      const zonesHost = document.getElementById('energy-zones-bars');
+      const totalLbl = document.getElementById('chart-total-m');
+
+      const zoneProfiles = {
+        endurance: { en1: 0.85, en2: 0.10, en3: 0.03, sp: 0.02 },
+        threshold: { en1: 0.35, en2: 0.55, en3: 0.07, sp: 0.03 },
+        vo2max:    { en1: 0.40, en2: 0.20, en3: 0.35, sp: 0.05 },
+        sprint:    { en1: 0.45, en2: 0.15, en3: 0.10, sp: 0.30 },
+        mixed:     { en1: 0.52, en2: 0.28, en3: 0.12, sp: 0.08 }
+      };
+
+      const sevenDaysAgo = new Date();
+      sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+      const recentLogs = logs.filter(l => {
+        const dt = new Date(l.date + 'T00:00:00');
+        return !isNaN(dt.getTime()) && dt >= sevenDaysAgo;
+      });
+      const activeLogs = recentLogs.length ? recentLogs : logs;
+
+      let totalMeters = 0;
+      let zoneMeters = { en1: 0, en2: 0, en3: 0, sp: 0 };
+
+      if (activeLogs.length > 0) {
+        activeLogs.forEach(item => {
+          const m = item.meters || 0;
+          const prof = zoneProfiles[item.zone] || zoneProfiles.mixed;
+          totalMeters += m;
+          zoneMeters.en1 += m * prof.en1;
+          zoneMeters.en2 += m * prof.en2;
+          zoneMeters.en3 += m * prof.en3;
+          zoneMeters.sp  += m * prof.sp;
+        });
+      } else {
+        totalMeters = (typeof state !== 'undefined' && state.customSwimMeters) ? state.customSwimMeters : 3200;
+        zoneMeters.en1 = totalMeters * 0.52;
+        zoneMeters.en2 = totalMeters * 0.28;
+        zoneMeters.en3 = totalMeters * 0.12;
+        zoneMeters.sp  = totalMeters * 0.08;
+      }
+
+      if (totalLbl) {
+        const tag = activeLogs.length > 0 ? d.badgeLive : d.badgePlanned;
+        totalLbl.textContent = `${Math.round(totalMeters).toLocaleString()}m • ${tag}`;
+      }
+
+      if (zonesHost) {
+        const safeTotal = Math.max(1, totalMeters);
+        const zones = [
+          { name: 'En-1 • Aerobic Endurance', m: Math.round(zoneMeters.en1), pct: Math.round((zoneMeters.en1 / safeTotal) * 100), color: 'bg-coastal-teal' },
+          { name: 'En-2 • Anaerobic Threshold (CSS)', m: Math.round(zoneMeters.en2), pct: Math.round((zoneMeters.en2 / safeTotal) * 100), color: 'bg-sky-600' },
+          { name: 'En-3 • VO2 Max / Aerobic Power', m: Math.round(zoneMeters.en3), pct: Math.round((zoneMeters.en3 / safeTotal) * 100), color: 'bg-amber-500' },
+          { name: 'Sp-1/2 • Lactate Tolerance & Sprint', m: Math.round(zoneMeters.sp), pct: Math.round((zoneMeters.sp / safeTotal) * 100), color: 'bg-rose-500' }
+        ];
+
+        zonesHost.innerHTML = zones.map(z => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-main">${z.name}</span>
+              <span class="font-mono font-bold text-muted">${z.m.toLocaleString()}m (${z.pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200/70 dark:bg-slate-700/50 overflow-hidden">
+              <div class="${z.color} h-full rounded-full transition-all duration-500" style="width: ${Math.min(100, Math.max(2, z.pct))}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 2. Live 8-Week Stroke Index Progression (#si-progression-bars)
+      const siHost = document.getElementById('si-progression-bars');
+      if (siHost) {
+        const currentMonday = getWeekStartMonday(new Date());
+        const weekBuckets = [];
+
+        for (let i = 7; i >= 0; i--) {
+          const wStart = new Date(currentMonday);
+          wStart.setDate(wStart.getDate() - i * 7);
+          const wEnd = new Date(wStart);
+          wEnd.setDate(wEnd.getDate() + 7);
+
+          const wLogs = logs.filter(item => {
+            const dt = new Date(item.date + 'T12:00:00');
+            return !isNaN(dt.getTime()) && dt >= wStart && dt < wEnd;
+          });
+
+          const avgSi = wLogs.length
+            ? Number((wLogs.reduce((s, x) => s + (x.strokeIndex || 0), 0) / wLogs.length).toFixed(2))
+            : null;
+          const totalWeekMeters = wLogs.reduce((s, x) => s + (x.meters || 0), 0);
+
+          weekBuckets.push({
+            w: `W${8 - i}`,
+            si: avgSi,
+            meters: totalWeekMeters,
+            hasData: wLogs.length > 0
+          });
+        }
+
+        const populatedWeeks = weekBuckets.filter(b => b.hasData && b.si !== null);
+        let weeksToRender;
+
+        if (populatedWeeks.length > 0) {
+          const siValues = populatedWeeks.map(b => b.si);
+          const minSi = Math.min(...siValues);
+          const maxSi = Math.max(...siValues);
+          const span = Math.max(0.25, maxSi - minSi);
+
+          weeksToRender = weekBuckets.map(b => {
+            if (!b.hasData) {
+              return { w: b.w, siLabel: '—', h: 18, hasData: false, title: `${b.w}: 0m` };
+            }
+            const normHeight = Math.round(42 + ((b.si - minSi) / span) * 53);
+            return {
+              w: b.w,
+              siLabel: b.si.toFixed(2),
+              h: Math.min(96, Math.max(38, normHeight)),
+              hasData: true,
+              title: `${b.w}: SI ${b.si.toFixed(2)} • ${b.meters.toLocaleString()}m`
+            };
+          });
+
+          // Update efficiency delta badge next to heading if present
+          const headerBadge = siHost.parentElement?.querySelector('.text-coastal-sage, .font-mono');
+          if (headerBadge && populatedWeeks.length >= 2) {
+            const firstSi = populatedWeeks[0].si;
+            const lastSi = populatedWeeks[populatedWeeks.length - 1].si;
+            const pctDiff = (((lastSi - firstSi) / Math.max(0.1, firstSi)) * 100).toFixed(1);
+            const sign = Number(pctDiff) >= 0 ? '+' : '';
+            headerBadge.textContent = `${sign}${pctDiff}% Efficiency`;
+          } else if (headerBadge && populatedWeeks.length === 1) {
+            headerBadge.textContent = `SI ${populatedWeeks[0].si.toFixed(2)} (${d.badgeLive})`;
+          }
+        } else {
+          // Baseline preview until first workout is logged
+          weeksToRender = [
+            { w: 'W1', siLabel: '2.84', h: 52, hasData: false, title: 'Baseline W1' },
+            { w: 'W2', siLabel: '2.89', h: 58, hasData: false, title: 'Baseline W2' },
+            { w: 'W3', siLabel: '2.93', h: 63, hasData: false, title: 'Baseline W3' },
+            { w: 'W4', siLabel: '2.98', h: 70, hasData: false, title: 'Baseline W4' },
+            { w: 'W5', siLabel: '3.02', h: 76, hasData: false, title: 'Baseline W5' },
+            { w: 'W6', siLabel: '3.07', h: 83, hasData: false, title: 'Baseline W6' },
+            { w: 'W7', siLabel: '3.11', h: 89, hasData: false, title: 'Baseline W7' },
+            { w: 'W8', siLabel: '3.15', h: 95, hasData: false, title: 'Baseline W8' }
+          ];
+        }
+
+        siHost.innerHTML = weeksToRender.map((item, idx) => `
+          <div class="flex-1 flex flex-col items-center justify-end h-full gap-1" title="${item.title}">
+            <span class="text-[10px] font-mono font-bold ${item.hasData ? 'text-main' : 'text-muted'}">${item.siLabel}</span>
+            <div class="w-full rounded-t-lg ${idx === 7 && item.hasData ? 'bg-coastal-sage' : (item.hasData ? 'bg-coastal-teal' : 'bg-slate-300/60 dark:bg-slate-700/50')} transition-all duration-500" style="height: ${item.h}%"></div>
+            <span class="text-[10px] font-bold text-muted">${item.w}</span>
+          </div>
+        `).join('');
+      }
     }
 
     function renderAllViews() {
+      applyEyeTheme();
+      applyTranslations();
+      populateDialCodes();
       renderWearablesGrid();
       renderCssCalculator();
-      computeStrokeEfficiency();
       updateBiometrics();
+      computeStrokeEfficiency();
+      generateWorkout();
+      mountWorkoutDiaryPanel();
+      renderTodayProgressBars();
       renderBiomechUI();
       renderDrylandPrograms();
+      renderNutrition();
       renderSubscriptionPlans();
       renderScienceVault();
       computeRaceAnalytics();
       updateHydroDrag();
       renderCoachChips();
       renderAccountState();
+      switchTab(state.activeTab || 'today');
+      setSubTab('pool', state.subTabs.pool || 'generator');
+      setSubTab('df', state.subTabs.df || 'dryland');
+      setSubTab('pro', state.subTabs.pro || 'plans');
     }
 
-    window.addEventListener('resize', resizeBiomechCanvas);
-
-    document.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       registerDynamicPwaManifest();
-      populateDialCodes();
-      hydrateInputsFromState();
-      applyEyeTheme();
-      applyTranslations();
-      switchTab(state.activeTab || 'today');
-      setSubTab('pool', state.subTabs?.pool || 'generator');
-      setSubTab('df', state.subTabs?.df || 'dryland');
-      setSubTab('pro', state.subTabs?.pro || 'plans');
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+      setVal('inp-hrv', state.hrv);
+      setVal('inp-rhr', state.rhr);
+      setVal('inp-sleep', state.sleep);
+      setVal('inp-soreness', state.soreness);
+      setVal('inp-custom-volume', state.customSwimMeters);
+      setVal('sel-pool-len', state.venue);
+      setVal('sel-methodology', state.methodology);
+      setVal('sel-stroke', state.stroke);
+      setVal('sel-capability', state.capability);
+      setVal('sel-session-focus', state.sessionFocus);
+      const chk = document.getElementById('toggle-crowded');
+      if (chk) chk.checked = !!state.crowdedLane;
       renderAllViews();
-      syncStateToSupabase(false);
       requestAnimationFrame(drawBiomechFrame);
     });
-  </script>
+</script>
 </body>
 </html>
-
