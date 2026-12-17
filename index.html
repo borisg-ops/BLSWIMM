@@ -7668,7 +7668,92 @@ const SCIENCE_VAULT_I18N = {
       setSubTab('df', state.subTabs.df || 'dryland');
       setSubTab('pro', state.subTabs.pro || 'plans');
     }
+// -----------------------------------------------------------------------
+    // SUPABASE CLOUD AUTH & WORKOUT DIARY SYNC
+    // -----------------------------------------------------------------------
+    const SUPABASE_URL = 'https://ТВОЯТ-ПРОЕКТ.supabase.co';
+    const SUPABASE_ANON_KEY = 'ТВОЯТ_ПУБЛИЧЕН_ANON_КЛЮЧ';
 
+    const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // Изпращане на Magic Link за вход по имейл
+    async function signInWithEmailLink(email) {
+      if (!sbClient) return;
+      const { error } = await sbClient.auth.signInWithOtp({
+        email: email.trim(),
+        options: { emailRedirectTo: window.location.origin }
+      });
+      if (error) {
+        if (typeof showToast === 'function') showToast(error.message, 'warning');
+      } else if (typeof showToast === 'function') {
+        showToast('Изпратихме линк за вход на ' + email, 'success');
+      }
+    }
+
+    // Изтегляне на тренировките от облака при отваряне на сайта
+    async function pullLogsFromSupabase() {
+      if (!sbClient) return;
+      const { data: { session } } = await sbClient.auth.getSession();
+      if (!session) return;
+
+      const { data, error } = await sbClient
+        .from('workout_logs')
+        .select('*')
+        .order('date', { ascending: false });
+
+      if (!error && Array.isArray(data)) {
+        const mapped = data.map(row => ({
+          id: row.id,
+          date: row.date,
+          meters: row.meters,
+          paceSec: row.pace_sec,
+          paceFormatted: row.pace_formatted,
+          strokes: row.strokes,
+          poolLen: row.pool_len,
+          swolf: row.swolf,
+          strokeIndex: Number(row.stroke_index),
+          dps: Number(row.dps || 0),
+          zone: row.zone,
+          stroke: row.stroke,
+          avgHr: row.avg_hr,
+          maxHr: row.max_hr
+        }));
+        persistWorkoutLogs(mapped);
+        if (typeof renderWorkoutDiaryList === 'function') renderWorkoutDiaryList();
+        if (typeof renderTodayProgressBars === 'function') renderTodayProgressBars();
+      }
+    }
+
+    // Записване на нова тренировка едновременно локално и в Supabase
+    async function pushWorkoutToSupabase(entry) {
+      if (!sbClient) return;
+      const { data: { session } } = await sbClient.auth.getSession();
+      if (!session) return;
+
+      await sbClient.from('workout_logs').insert({
+        date: entry.date,
+        meters: entry.meters,
+        pace_sec: entry.paceSec,
+        pace_formatted: entry.paceFormatted,
+        strokes: entry.strokes,
+        pool_len: entry.poolLen,
+        swolf: entry.swolf,
+        stroke_index: entry.strokeIndex,
+        dps: entry.dps,
+        zone: entry.zone,
+        stroke: entry.stroke,
+        avg_hr: entry.avgHr || null,
+        max_hr: entry.maxHr || null
+      });
+    }
+
+    if (sbClient) {
+      sbClient.auth.onAuthStateChange((_event, session) => {
+        if (session) pullLogsFromSupabase();
+      });
+    }
     window.addEventListener('DOMContentLoaded', () => {
       registerDynamicPwaManifest();
       const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
