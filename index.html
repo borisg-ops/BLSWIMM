@@ -7755,6 +7755,135 @@ const SCIENCE_VAULT_I18N = {
         if (session) pullLogsFromSupabase();
       });
     }
+    // -----------------------------------------------------------------------
+    // POLAR ACCESSLINK DIRECT OAUTH & LIVE SYNC
+    // -----------------------------------------------------------------------
+    window.__connectedProviders = new Set();
+
+    async function connectWearableProvider(provider) {
+      if (!sbClient || !window.__sbCurrentUser) {
+        if (typeof showToast === 'function') {
+          showToast('Първо влез с имейл в BLSwim Cloud Sync, за да свържеш часовника си.', 'warning');
+        }
+        return;
+      }
+
+      if (provider !== 'polar') {
+        if (typeof showToast === 'function') {
+          showToast(`Очаква се одобрение за ${provider.toUpperCase()} — използвай .FIT / .TCX импорт или Polar Live Sync.`, 'info');
+        }
+        return;
+      }
+
+      const { data: { session } } = await sbClient.auth.getSession();
+      const { data, error } = await sbClient.functions.invoke('wearable-oauth', {
+        body: { provider: 'polar' },
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+
+      if (error || !data?.url) {
+        if (typeof showToast === 'function') showToast('Грешка при стартиране на Polar OAuth връзката.', 'warning');
+        return;
+      }
+      window.location.href = data.url;
+    }
+
+    async function refreshWearableConnectionsUI() {
+      if (!sbClient || !window.__sbCurrentUser) return;
+      const { data } = await sbClient
+        .from('wearable_connections')
+        .select('provider, last_sync_at')
+        .eq('user_id', window.__sbCurrentUser.id);
+
+      window.__connectedProviders = new Set((data || []).map((r) => r.provider));
+      renderPolarConnectButton();
+
+      const { data: bio } = await sbClient
+        .from('biometric_logs')
+        .select('*')
+        .eq('user_id', window.__sbCurrentUser.id)
+        .order('date', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (bio) {
+        if (bio.hrv) { state.hrv = bio.hrv; const el = document.getElementById('inp-hrv'); if (el) el.value = bio.hrv; }
+        if (bio.rhr) { state.rhr = bio.rhr; const el = document.getElementById('inp-rhr'); if (el) el.value = bio.rhr; }
+        if (bio.sleep_hours) { state.sleep = Number(bio.sleep_hours); const el = document.getElementById('inp-sleep'); if (el) el.value = bio.sleep_hours; }
+        if (typeof updateBiometrics === 'function') updateBiometrics();
+      }
+    }
+
+    function renderPolarConnectButton() {
+      const bar = document.getElementById('blswim-cloud-sync-bar');
+      if (!bar) return;
+
+      let btn = document.getElementById('btn-polar-live-connect');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'btn-polar-live-connect';
+        btn.type = 'button';
+        btn.onclick = () => connectWearableProvider('polar');
+        bar.appendChild(btn);
+      }
+
+      if (window.__connectedProviders.has('polar')) {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1.5';
+        btn.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Polar Live Connected</span>';
+      } else {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition flex items-center gap-1.5';
+        btn.innerHTML = '<i class="fa-solid fa-heart-pulse"></i><span>Connect Polar</span>';
+      }
+    }
+
+    function startWearableRealtimeSync() {
+      if (!sbClient || !window.__sbCurrentUser || window.__wearableRtStarted) return;
+      window.__wearableRtStarted = true;
+      const uid = window.__sbCurrentUser.id;
+
+      sbClient
+        .channel('blswim-polar-realtime')
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'biometric_logs',
+          filter: `user_id=eq.${uid}`
+        }, (payload) => {
+          const b = payload.new;
+          if (!b) return;
+          if (b.hrv) { state.hrv = b.hrv; const el = document.getElementById('inp-hrv'); if (el) el.value = b.hrv; }
+          if (b.rhr) { state.rhr = b.rhr; const el = document.getElementById('inp-rhr'); if (el) el.value = b.rhr; }
+          if (typeof updateBiometrics === 'function') updateBiometrics();
+          if (typeof showToast === 'function') {
+            showToast(`Polar Live Sync: HRV ${b.hrv || '—'}ms • RHR ${b.rhr || '—'}bpm`, 'success');
+          }
+        })
+        .on('postgres_changes', {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'workout_logs',
+          filter: `user_id=eq.${uid}`
+        }, () => {
+          if (typeof pullLogsFromSupabase === 'function') pullLogsFromSupabase();
+          if (typeof showToast === 'function') {
+            showToast('Нова плувна тренировка пристигна автоматично от Polar!', 'success');
+          }
+        })
+        .subscribe();
+    }
+
+    (function checkWearableOAuthRedirect() {
+      const p = new URLSearchParams(window.location.search);
+      const connected = p.get('connected');
+      const err = p.get('wearable_error');
+      if (connected && typeof showToast === 'function') {
+        setTimeout(() => showToast(`${connected.toUpperCase()} е свързан! Живата синхронизация на плувания и HRV вече е активна.`, 'success'), 500);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else if (err && typeof showToast === 'function') {
+        setTimeout(() => showToast(`Wearable OAuth грешка: ${err}`, 'warning'), 500);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    })();
     window.addEventListener('DOMContentLoaded', () => {
       registerDynamicPwaManifest();
       const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
@@ -7773,6 +7902,161 @@ const SCIENCE_VAULT_I18N = {
       renderAllViews();
       requestAnimationFrame(drawBiomechFrame);
     });
+    // -----------------------------------------------------------------------
+    // POLAR ACCESSLINK DIRECT OAUTH & LIVE SYNC (SELF-CONTAINED)
+    // -----------------------------------------------------------------------
+    window.__connectedProviders = new Set();
+
+    async function connectWearableProvider(provider) {
+      if (typeof sbClient === 'undefined' || !sbClient || !window.__sbCurrentUser) {
+        if (typeof showToast === 'function') {
+          showToast('Първо влез с имейл в BLSwim Cloud Sync, за да свържеш часовника си.', 'warning');
+        }
+        return;
+      }
+
+      if (provider !== 'polar') {
+        if (typeof showToast === 'function') {
+          showToast(`Очаква се одобрение за ${provider.toUpperCase()} — използвай .FIT / .TCX импорт или Polar Live Sync.`, 'info');
+        }
+        return;
+      }
+
+      const { data: { session } } = await sbClient.auth.getSession();
+      const { data, error } = await sbClient.functions.invoke('wearable-oauth', {
+        body: { provider: 'polar' },
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+
+      if (error || !data?.url) {
+        if (typeof showToast === 'function') showToast('Грешка при стартиране на Polar OAuth връзката.', 'warning');
+        return;
+      }
+      window.location.href = data.url;
+    }
+
+    async function refreshWearableConnectionsUI() {
+      if (typeof sbClient === 'undefined' || !sbClient || !window.__sbCurrentUser) return;
+      const { data } = await sbClient
+        .from('wearable_connections')
+        .select('provider, last_sync_at')
+        .eq('user_id', window.__sbCurrentUser.id);
+
+      window.__connectedProviders = new Set((data || []).map((r) => r.provider));
+      renderPolarConnectButton();
+
+      const { data: bio } = await sbClient
+        .from('biometric_logs')
+        .select('*')
+        .eq('user_id', window.__sbCurrentUser.id)
+        .order('date', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (bio) {
+        if (bio.hrv) { state.hrv = bio.hrv; const el = document.getElementById('inp-hrv'); if (el) el.value = bio.hrv; }
+        if (bio.rhr) { state.rhr = bio.rhr; const el = document.getElementById('inp-rhr'); if (el) el.value = bio.rhr; }
+        if (bio.sleep_hours) { state.sleep = Number(bio.sleep_hours); const el = document.getElementById('inp-sleep'); if (el) el.value = bio.sleep_hours; }
+        if (typeof updateBiometrics === 'function') updateBiometrics();
+      }
+    }
+
+    function renderPolarConnectButton() {
+      const bar = document.getElementById('blswim-cloud-sync-bar');
+      if (!bar) return;
+
+      let btn = document.getElementById('btn-polar-live-connect');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'btn-polar-live-connect';
+        btn.type = 'button';
+        btn.onclick = () => connectWearableProvider('polar');
+        bar.appendChild(btn);
+      }
+
+      if (window.__connectedProviders.has('polar')) {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-400 text-xs font-extrabold flex items-center gap-1.5';
+        btn.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Polar Live Connected</span>';
+      } else {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition flex items-center gap-1.5';
+        btn.innerHTML = '<i class="fa-solid fa-heart-pulse"></i><span>Connect Polar</span>';
+      }
+    }
+
+    if (typeof mountSupabaseCloudBar === 'function') {
+      const _origMountCloudBar = mountSupabaseCloudBar;
+      mountSupabaseCloudBar = function() {
+        _origMountCloudBar();
+        renderPolarConnectButton();
+      };
+    }
+
+    function startWearableRealtimeSync() {
+      if (typeof sbClient === 'undefined' || !sbClient || !window.__sbCurrentUser || window.__wearableRtStarted) return;
+      window.__wearableRtStarted = true;
+      const uid = window.__sbCurrentUser.id;
+
+      sbClient
+        .channel('blswim-polar-realtime')
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'biometric_logs',
+          filter: `user_id=eq.${uid}`
+        }, (payload) => {
+          const b = payload.new;
+          if (!b) return;
+          if (b.hrv) { state.hrv = b.hrv; const el = document.getElementById('inp-hrv'); if (el) el.value = b.hrv; }
+          if (b.rhr) { state.rhr = b.rhr; const el = document.getElementById('inp-rhr'); if (el) el.value = b.rhr; }
+          if (typeof updateBiometrics === 'function') updateBiometrics();
+          if (typeof showToast === 'function') {
+            showToast(`Polar Live Sync: HRV ${b.hrv || '—'}ms • RHR ${b.rhr || '—'}bpm`, 'success');
+          }
+        })
+        .on('postgres_changes', {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'workout_logs',
+          filter: `user_id=eq.${uid}`
+        }, () => {
+          if (typeof pullLogsFromSupabase === 'function') pullLogsFromSupabase();
+          if (typeof showToast === 'function') {
+            showToast('Нова плувна тренировка пристигна автоматично от Polar!', 'success');
+          }
+        })
+        .subscribe();
+    }
+
+    if (typeof sbClient !== 'undefined' && sbClient) {
+      sbClient.auth.getSession().then(({ data: { session } }) => {
+        if (session?.user) {
+          window.__sbCurrentUser = session.user;
+          refreshWearableConnectionsUI();
+          startWearableRealtimeSync();
+        }
+      });
+
+      sbClient.auth.onAuthStateChange((_event, session) => {
+        if (session?.user) {
+          window.__sbCurrentUser = session.user;
+          refreshWearableConnectionsUI();
+          startWearableRealtimeSync();
+        }
+      });
+    }
+
+    (function checkWearableOAuthRedirect() {
+      const p = new URLSearchParams(window.location.search);
+      const connected = p.get('connected');
+      const err = p.get('wearable_error');
+      if (connected && typeof showToast === 'function') {
+        setTimeout(() => showToast(`${connected.toUpperCase()} е свързан! Живата синхронизация на плувания и HRV вече е активна.`, 'success'), 500);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else if (err && typeof showToast === 'function') {
+        setTimeout(() => showToast(`Wearable OAuth грешка: ${err}`, 'warning'), 500);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    })();
   </script>
 </body>
 </html>
