@@ -6807,6 +6807,840 @@ const SCIENCE_VAULT_I18N = {
         `).join('');
       }
     }
+    // LOCAL BROWSER PARSER FOR .FIT / .TCX / .GPX WATCH FILES
+    // Supports Garmin, Apple Watch (HealthFit/RunGap), COROS & Polar
+    // -----------------------------------------------------------------------
+    window.__lastParsedWatchWorkout = null;
+
+    const WATCH_IMPORT_I18N = {
+      en: {
+        dropTitle: 'Import Watch Swim File (.FIT / .TCX / .GPX)',
+        dropSub: 'Drop a real pool or open-water file from Garmin, Apple Watch, COROS or Polar — parsed 100% locally in your browser.',
+        btnBrowse: 'Select .FIT / .TCX File',
+        btnPoolImport: 'Import .FIT / .TCX',
+        btnSaveLog: 'Save to Diary & Update Charts',
+        btnFillForm: 'Load into Form',
+        btnDiscard: 'Dismiss',
+        lblDistance: 'Active Distance',
+        lblPace: 'Avg Pace /100m',
+        lblHr: 'Avg / Max HR',
+        lblLengths: 'Active Lengths',
+        lblStrokes: 'Strokes / Len',
+        toastParsed: 'Parsed {brand} swim: {meters}m @ {pace}/100m (SWOLF {swolf}).',
+        toastErr: 'Could not parse file. Please upload a valid .FIT, .TCX or .GPX workout.'
+      },
+      bg: {
+        dropTitle: 'Импорт на файл от часовник (.FIT / .TCX / .GPX)',
+        dropSub: 'Провлачи или избери реален файл от Garmin, Apple Watch, COROS или Polar — обработва се 100% локално в браузъра.',
+        btnBrowse: 'Избери .FIT / .TCX файл',
+        btnPoolImport: 'Импорт .FIT / .TCX',
+        btnSaveLog: 'Запиши в дневника и обнови графиките',
+        btnFillForm: 'Попълни във формата',
+        btnDiscard: 'Затвори',
+        lblDistance: 'Активна дистанция',
+        lblPace: 'Темпо /100м',
+        lblHr: 'Среден / Макс пулс',
+        lblLengths: 'Активни дължини',
+        lblStrokes: 'Загребвания / дълж.',
+        toastParsed: 'Разчетен файл от {brand}: {meters}м @ {pace}/100м (SWOLF {swolf}).',
+        toastErr: 'Файлът не може да бъде разчетен. Качи валиден .FIT, .TCX или .GPX файл.'
+      },
+      de: {
+        dropTitle: 'Uhr-Datei importieren (.FIT / .TCX / .GPX)',
+        dropSub: 'Garmin, Apple Watch, COROS oder Polar Datei auswählen — 100% lokal im Browser verarbeitet.',
+        btnBrowse: '.FIT / .TCX Datei wählen',
+        btnPoolImport: '.FIT / .TCX Import',
+        btnSaveLog: 'Im Tagebuch speichern & Diagramme aktualisieren',
+        btnFillForm: 'In Formular laden',
+        btnDiscard: 'Schließen',
+        lblDistance: 'Aktive Distanz',
+        lblPace: 'Ø Pace /100m',
+        lblHr: 'Ø / Max HF',
+        lblLengths: 'Aktive Bahnen',
+        lblStrokes: 'Züge / Bahn',
+        toastParsed: '{brand}-Einheit erkannt: {meters}m @ {pace}/100m (SWOLF {swolf}).',
+        toastErr: 'Datei konnte nicht gelesen werden. Bitte gültige .FIT, .TCX oder .GPX Datei wählen.'
+      },
+      es: {
+        dropTitle: 'Importar archivo de reloj (.FIT / .TCX / .GPX)',
+        dropSub: 'Sube tu archivo de Garmin, Apple Watch, COROS o Polar — procesado 100% localmente.',
+        btnBrowse: 'Elegir archivo .FIT / .TCX',
+        btnPoolImport: 'Importar .FIT / .TCX',
+        btnSaveLog: 'Guardar en diario y actualizar gráficas',
+        btnFillForm: 'Cargar en formulario',
+        btnDiscard: 'Cerrar',
+        lblDistance: 'Distancia activa',
+        lblPace: 'Ritmo /100m',
+        lblHr: 'FC Media / Máx',
+        lblLengths: 'Largos activos',
+        lblStrokes: 'Brazadas / largo',
+        toastParsed: 'Sesión {brand} leída: {meters}m @ {pace}/100m (SWOLF {swolf}).',
+        toastErr: 'No se pudo leer el archivo. Sube un .FIT, .TCX o .GPX válido.'
+      },
+      zh: {
+        dropTitle: '导入运动手表文件 (.FIT / .TCX / .GPX)',
+        dropSub: '选择 Garmin、Apple Watch、COROS 或 Polar 导出的原始游泳文件 — 100% 浏览器本地解析。',
+        btnBrowse: '选择 .FIT / .TCX 文件',
+        btnPoolImport: '导入 .FIT / .TCX',
+        btnSaveLog: '保存到日志并更新图表',
+        btnFillForm: '填入表单',
+        btnDiscard: '关闭',
+        lblDistance: '有效距离',
+        lblPace: '平均配速 /100m',
+        lblHr: '平均 / 最大心率',
+        lblLengths: '有效趟数',
+        lblStrokes: '单趟划水',
+        toastParsed: '已解析 {brand} 游泳数据：{meters}m @ {pace}/100m (SWOLF {swolf})。',
+        toastErr: '无法解析该文件，请上传有效的 .FIT、.TCX 或 .GPX 文件。'
+      },
+      fr: {
+        dropTitle: 'Importer un fichier montre (.FIT / .TCX / .GPX)',
+        dropSub: 'Déposez un fichier Garmin, Apple Watch, COROS ou Polar — analysé 100% localement.',
+        btnBrowse: 'Choisir un fichier .FIT / .TCX',
+        btnPoolImport: 'Importer .FIT / .TCX',
+        btnSaveLog: 'Enregistrer & mettre à jour les graphiques',
+        btnFillForm: 'Charger dans le formulaire',
+        btnDiscard: 'Fermer',
+        lblDistance: 'Distance active',
+        lblPace: 'Allure /100m',
+        lblHr: 'FC Moy / Max',
+        lblLengths: 'Longueurs actives',
+        lblStrokes: 'Coups / longueur',
+        toastParsed: 'Séance {brand} analysée : {meters}m @ {pace}/100m (SWOLF {swolf}).',
+        toastErr: 'Impossible de lire le fichier. Veuillez importer un .FIT, .TCX ou .GPX valide.'
+      }
+    };
+
+    function getWatchImportDict() {
+      const lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'en';
+      return WATCH_IMPORT_I18N[lang] || WATCH_IMPORT_I18N.en;
+    }
+
+    function detectWatchBrand(rawHint, fileName) {
+      const s = `${rawHint || ''} ${fileName || ''}`.toLowerCase();
+      if (s.includes('garmin') || s.includes('forerunner') || s.includes('fenix') || s.includes('swim 2') || s.includes('epix')) return 'Garmin';
+      if (s.includes('apple') || s.includes('watchos') || s.includes('healthfit') || s.includes('rungap')) return 'Apple Watch';
+      if (s.includes('coros') || s.includes('pace') || s.includes('apex') || s.includes('vertix')) return 'COROS';
+      if (s.includes('polar') || s.includes('vantage') || s.includes('pacer') || s.includes('grit')) return 'Polar';
+      return 'Smartwatch';
+    }
+
+    function inferEnergyZoneFromPace(pace100Sec) {
+      const css = (typeof getCssPace100 === 'function') ? getCssPace100() : 92;
+      if (pace100Sec <= css * 0.92) return 'sprint';
+      if (pace100Sec <= css * 0.98) return 'vo2max';
+      if (pace100Sec <= css * 1.04) return 'threshold';
+      return 'endurance';
+    }
+
+    function mapFitStrokeEnum(code) {
+      const map = {
+        0: 'freestyle',
+        1: 'backstroke',
+        2: 'breaststroke',
+        3: 'butterfly',
+        4: 'freestyle',
+        5: 'im',
+        6: 'im'
+      };
+      return map[code] || 'freestyle';
+    }
+
+    function mapFitManufacturer(id) {
+      const map = {
+        1: 'Garmin',
+        15: 'Dynastream',
+        32: 'Wahoo',
+        123: 'Polar',
+        260: 'Zwift',
+        281: 'Apple Watch',
+        294: 'COROS'
+      };
+      return map[id] || '';
+    }
+
+    // Binary .FIT Protocol Decoder (Garmin / COROS / Polar / HealthFit)
+    function parseFitArrayBuffer(arrayBuffer, fileName) {
+      const view = new DataView(arrayBuffer);
+      const bytes = new Uint8Array(arrayBuffer);
+      if (bytes.length < 14) throw new Error('FIT file too short');
+
+      const headerSize = bytes[0];
+      if (headerSize < 12 || headerSize > bytes.length) throw new Error('Invalid FIT header');
+
+      const sig = String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]);
+      if (sig !== '.FIT') throw new Error('Missing .FIT signature');
+
+      const dataSize = view.getUint32(4, true);
+      const endOffset = dataSize > 0
+        ? Math.min(bytes.length, headerSize + dataSize)
+        : Math.max(headerSize, bytes.length - 2);
+
+      const localDefs = {};
+      let offset = headerSize;
+
+      let manufacturerName = '';
+      let sessionData = null;
+      const laps = [];
+      const lengths = [];
+      const hrSamples = [];
+      let maxRecordDist = 0;
+
+      function readFieldValue(off, size, baseType, littleEndian) {
+        const typeNum = baseType & 0x1F;
+        if (off + size > bytes.length) return null;
+        try {
+          switch (typeNum) {
+            case 0: // enum
+            case 2: // uint8
+            case 10: { // uint8z
+              const v = view.getUint8(off);
+              return (typeNum === 10 ? v === 0 : v === 0xFF) ? null : v;
+            }
+            case 1: { // sint8
+              const v = view.getInt8(off);
+              return v === 0x7F ? null : v;
+            }
+            case 3: { // sint16
+              if (size < 2) return null;
+              const v = view.getInt16(off, littleEndian);
+              return v === 0x7FFF ? null : v;
+            }
+            case 4: // uint16
+            case 11: { // uint16z
+              if (size < 2) return null;
+              const v = view.getUint16(off, littleEndian);
+              return (typeNum === 11 ? v === 0 : v === 0xFFFF) ? null : v;
+            }
+            case 5: { // sint32
+              if (size < 4) return null;
+              const v = view.getInt32(off, littleEndian);
+              return v === 0x7FFFFFFF ? null : v;
+            }
+            case 6: // uint32
+            case 12: { // uint32z
+              if (size < 4) return null;
+              const v = view.getUint32(off, littleEndian);
+              return (typeNum === 12 ? v === 0 : v === 0xFFFFFFFF) ? null : v;
+            }
+            case 7: { // string
+              let str = '';
+              for (let i = 0; i < size; i++) {
+                const c = bytes[off + i];
+                if (c === 0) break;
+                str += String.fromCharCode(c);
+              }
+              return str.trim();
+            }
+            case 8: { // float32
+              if (size < 4) return null;
+              const v = view.getFloat32(off, littleEndian);
+              return Number.isFinite(v) ? v : null;
+            }
+            default:
+              return null;
+          }
+        } catch (e) {
+          return null;
+        }
+      }
+
+      while (offset < endOffset) {
+        const recordHeader = bytes[offset++];
+        const isCompressedTs = (recordHeader & 0x80) !== 0;
+
+        if (isCompressedTs) {
+          const localMsgType = (recordHeader >> 5) & 0x03;
+          const def = localDefs[localMsgType];
+          if (!def) break;
+          offset += def.totalBytes;
+          continue;
+        }
+
+        const isDefinition = (recordHeader & 0x40) !== 0;
+        const hasDevFields = (recordHeader & 0x20) !== 0;
+        const localMsgType = recordHeader & 0x0F;
+
+        if (isDefinition) {
+          if (offset + 5 > endOffset) break;
+          const arch = bytes[offset + 1]; // 0 = LE, 1 = BE
+          const littleEndian = arch === 0;
+          const globalMsgNum = view.getUint16(offset + 2, littleEndian);
+          const numFields = bytes[offset + 4];
+          offset += 5;
+
+          const fields = [];
+          let totalBytes = 0;
+          for (let i = 0; i < numFields; i++) {
+            if (offset + 3 > endOffset) break;
+            const fieldDefNum = bytes[offset];
+            const size = bytes[offset + 1];
+            const baseType = bytes[offset + 2];
+            fields.push({ fieldDefNum, size, baseType });
+            totalBytes += size;
+            offset += 3;
+          }
+
+          if (hasDevFields && offset < endOffset) {
+            const numDevFields = bytes[offset++];
+            for (let i = 0; i < numDevFields; i++) {
+              if (offset + 3 > endOffset) break;
+              totalBytes += bytes[offset + 1];
+              offset += 3;
+            }
+          }
+
+          localDefs[localMsgType] = { globalMsgNum, littleEndian, fields, totalBytes };
+        } else {
+          const def = localDefs[localMsgType];
+          if (!def || offset + def.totalBytes > bytes.length) break;
+
+          const msg = {};
+          let fOff = offset;
+          for (const f of def.fields) {
+            const val = readFieldValue(fOff, f.size, f.baseType, def.littleEndian);
+            if (val !== null) msg[f.fieldDefNum] = val;
+            fOff += f.size;
+          }
+          offset += def.totalBytes;
+
+          // Global Message 0: file_id
+          if (def.globalMsgNum === 0 && msg[1] !== undefined) {
+            manufacturerName = mapFitManufacturer(msg[1]) || manufacturerName;
+          }
+          // Global Message 18: session
+          else if (def.globalMsgNum === 18) {
+            sessionData = msg;
+          }
+          // Global Message 19: lap
+          else if (def.globalMsgNum === 19) {
+            laps.push(msg);
+          }
+          // Global Message 101: length (pool swim length)
+          else if (def.globalMsgNum === 101) {
+            lengths.push(msg);
+          }
+          // Global Message 20: record
+          else if (def.globalMsgNum === 20) {
+            if (msg[3] && msg[3] > 30 && msg[3] < 240) hrSamples.push(msg[3]);
+            if (msg[5] && msg[5] / 100 > maxRecordDist) maxRecordDist = msg[5] / 100;
+          }
+        }
+      }
+
+      // Extract metrics from session / lengths / laps
+      const poolLenMeters = (sessionData && sessionData[44])
+        ? Math.round(sessionData[44] / 100)
+        : ((typeof state !== 'undefined' && state.venue) ? state.venue : 25);
+      const validPoolLen = (poolLenMeters === 50) ? 50 : 25;
+
+      // Active lengths from message 101 (length_type === 1 means active swim length)
+      const activeLengths = lengths.filter(l => l[12] === undefined || l[12] === 1);
+
+      let totalMeters = 0;
+      let activeTimeSec = 0;
+      let totalStrokes = 0;
+      let activeLengthCount = activeLengths.length;
+      const strokeCounts = {};
+
+      if (activeLengths.length > 0) {
+        activeLengths.forEach(l => {
+          const tSec = (l[4] || l[3] || 0) / 1000;
+          if (tSec > 3 && tSec < 600) activeTimeSec += tSec;
+          if (l[5]) totalStrokes += l[5];
+          if (l[7] !== undefined) {
+            const st = mapFitStrokeEnum(l[7]);
+            strokeCounts[st] = (strokeCounts[st] || 0) + 1;
+          }
+        });
+        totalMeters = activeLengths.length * validPoolLen;
+      }
+
+      // Override or supplement with session message (18)
+      if (sessionData) {
+        if (sessionData[9]) totalMeters = Math.round(sessionData[9] / 100);
+        if (activeTimeSec <= 0 && (sessionData[8] || sessionData[2])) {
+          activeTimeSec = (sessionData[8] || sessionData[2]) / 1000;
+        }
+        if (totalStrokes <= 0 && sessionData[10]) totalStrokes = sessionData[10];
+        if (activeLengthCount <= 0 && (sessionData[47] || sessionData[33])) {
+          activeLengthCount = sessionData[47] || sessionData[33];
+        }
+      }
+
+      // Fallback to laps if sessionData was missing
+      if (totalMeters <= 0 && laps.length > 0) {
+        laps.forEach(lap => {
+          if (lap[9]) totalMeters += Math.round(lap[9] / 100);
+          if (lap[8] || lap[7]) activeTimeSec += (lap[8] || lap[7]) / 1000;
+          if (lap[10]) totalStrokes += lap[10];
+        });
+      }
+
+      if (totalMeters <= 0 && maxRecordDist > 0) {
+        totalMeters = Math.round(maxRecordDist);
+      }
+
+      if (totalMeters <= 0) throw new Error('No swim distance found in FIT file');
+
+      if (activeLengthCount <= 0) {
+        activeLengthCount = Math.max(1, Math.round(totalMeters / validPoolLen));
+      }
+
+      // Pace /100m
+      let pace100Sec = activeTimeSec > 0
+        ? (activeTimeSec / totalMeters) * 100
+        : ((sessionData && (sessionData[124] || sessionData[14]))
+            ? 100 / ((sessionData[124] || sessionData[14]) / 1000)
+            : 92);
+      pace100Sec = Math.max(30, Math.min(360, pace100Sec));
+
+      // Strokes per length
+      let strokesPerLen = totalStrokes > 0
+        ? Math.round(totalStrokes / activeLengthCount)
+        : 14;
+      strokesPerLen = Math.max(5, Math.min(50, strokesPerLen));
+
+      // Heart rate
+      const avgHr = (sessionData && sessionData[16])
+        ? sessionData[16]
+        : (hrSamples.length ? Math.round(hrSamples.reduce((a, b) => a + b, 0) / hrSamples.length) : null);
+      const maxHr = (sessionData && sessionData[17])
+        ? sessionData[17]
+        : (hrSamples.length ? Math.max(...hrSamples) : null);
+
+      // Date (FIT Epoch starts 1989-12-31T00:00:00Z = 631065600 Unix)
+      let dateStr = new Date().toISOString().slice(0, 10);
+      const fitTs = (sessionData && (sessionData[2] || sessionData[253])) || (lengths[0] && lengths[0][253]);
+      if (fitTs && fitTs > 100000000) {
+        const dt = new Date((fitTs + 631065600) * 1000);
+        if (!isNaN(dt.getTime())) dateStr = dt.toISOString().slice(0, 10);
+      }
+
+      // Dominant stroke
+      let dominantStroke = 'freestyle';
+      let bestCnt = 0;
+      Object.entries(strokeCounts).forEach(([k, v]) => {
+        if (v > bestCnt) { bestCnt = v; dominantStroke = k; }
+      });
+
+      const metrics = computeSwimMetrics(pace100Sec, strokesPerLen, validPoolLen);
+      const brand = detectWatchBrand(manufacturerName, fileName);
+
+      return {
+        brand,
+        fileName,
+        date: dateStr,
+        meters: totalMeters,
+        activeTimeSec: Math.round(activeTimeSec || (totalMeters / 100) * pace100Sec),
+        paceSec: Math.round(pace100Sec),
+        paceFormatted: formatSecondsToPace(pace100Sec),
+        strokes: strokesPerLen,
+        poolLen: validPoolLen,
+        activeLengths: activeLengthCount,
+        swolf: metrics.swolf,
+        strokeIndex: metrics.strokeIndex,
+        dps: Number(metrics.dps.toFixed(2)),
+        avgHr,
+        maxHr,
+        stroke: dominantStroke,
+        zone: inferEnergyZoneFromPace(pace100Sec)
+      };
+    }
+
+    // XML .TCX & .GPX Parser (Garmin Connect, Polar Flow, COROS, Apple Watch exports)
+    function parseTcxOrGpxText(xmlText, fileName) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'application/xml');
+      if (doc.querySelector('parsererror')) throw new Error('Invalid XML structure');
+
+      const creatorText = doc.querySelector('Creator Name, creator, metadata name')?.textContent || '';
+      const notesText = doc.querySelector('Notes')?.textContent || '';
+      const brand = detectWatchBrand(creatorText, fileName);
+
+      // Detect pool length from Notes or Extensions (e.g. "25m", "50 m", <PoolLength>25</PoolLength>)
+      let poolLen = (typeof state !== 'undefined' && state.venue) ? state.venue : 25;
+      const poolExt = doc.querySelector('PoolLength, pool_length');
+      if (poolExt && parseFloat(poolExt.textContent) >= 20) {
+        poolLen = Math.round(parseFloat(poolExt.textContent)) === 50 ? 50 : 25;
+      } else if (/50\s*m/i.test(notesText)) {
+        poolLen = 50;
+      } else if (/25\s*m/i.test(notesText)) {
+        poolLen = 25;
+      }
+
+      const laps = Array.from(doc.querySelectorAll('Lap'));
+      let totalMeters = 0;
+      let activeTimeSec = 0;
+      let totalStrokes = 0;
+      let hrSum = 0;
+      let hrWeight = 0;
+      let maxHr = 0;
+      let activeLapCount = 0;
+
+      if (laps.length > 0) {
+        laps.forEach(lap => {
+          const dist = parseFloat(lap.querySelector('DistanceMeters')?.textContent || '0') || 0;
+          const time = parseFloat(lap.querySelector('TotalTimeSeconds')?.textContent || '0') || 0;
+          const intensity = (lap.querySelector('Intensity')?.textContent || 'Active').trim();
+          const avgHrNode = lap.querySelector('AverageHeartRateBpm Value');
+          const maxHrNode = lap.querySelector('MaximumHeartRateBpm Value');
+
+          if (maxHrNode) {
+            const mh = parseInt(maxHrNode.textContent, 10) || 0;
+            if (mh > maxHr) maxHr = mh;
+          }
+          if (avgHrNode && time > 0) {
+            const ah = parseInt(avgHrNode.textContent, 10) || 0;
+            if (ah > 30) { hrSum += ah * time; hrWeight += time; }
+          }
+
+          if (dist > 0 && intensity.toLowerCase() !== 'resting') {
+            totalMeters += dist;
+            activeTimeSec += time;
+            activeLapCount++;
+
+            // Check strokes in Extensions or Cadence
+            let lapStrokes = 0;
+            lap.querySelectorAll('*').forEach(el => {
+              const ln = (el.localName || el.nodeName || '').toLowerCase();
+              if (ln === 'totalstrokes' || ln === 'strokes') {
+                const v = parseInt(el.textContent, 10) || 0;
+                if (v > lapStrokes) lapStrokes = v;
+              }
+            });
+            if (lapStrokes <= 0) {
+              const cad = parseFloat(lap.querySelector('Cadence')?.textContent || '0') || 0;
+              if (cad > 0 && time > 0) {
+                // If cadence is strokes/min, convert to total strokes for this lap
+                lapStrokes = cad > 45 ? Math.round((cad / 60) * time) : Math.round(cad * Math.max(1, dist / poolLen));
+              }
+            }
+            totalStrokes += lapStrokes;
+          }
+        });
+      }
+
+      // Trackpoint fallback (TCX Trackpoints or GPX trkpt)
+      const trackpoints = Array.from(doc.querySelectorAll('Trackpoint, trkpt'));
+      if (trackpoints.length > 0) {
+        let prevLat = null, prevLon = null, gpxDist = 0;
+        const tpHrs = [];
+        let firstTime = null, lastTime = null;
+
+        trackpoints.forEach(tp => {
+          const tNode = tp.querySelector('Time, time');
+          if (tNode) {
+            const tMs = Date.parse(tNode.textContent.trim());
+            if (!isNaN(tMs)) {
+              if (firstTime === null) firstTime = tMs;
+              lastTime = tMs;
+            }
+          }
+
+          // HR in TCX or GPX extensions
+          const hrEl = tp.querySelector('HeartRateBpm Value') || Array.from(tp.querySelectorAll('*')).find(el => (el.localName || '').toLowerCase() === 'hr');
+          if (hrEl) {
+            const hv = parseInt(hrEl.textContent, 10) || 0;
+            if (hv > 30 && hv < 240) tpHrs.push(hv);
+          }
+
+          // GPX lat/lon Haversine distance
+          if (tp.hasAttribute('lat') && tp.hasAttribute('lon')) {
+            const lat = parseFloat(tp.getAttribute('lat'));
+            const lon = parseFloat(tp.getAttribute('lon'));
+            if (prevLat !== null && !isNaN(lat) && !isNaN(lon)) {
+              const R = 6371000;
+              const dLat = (lat - prevLat) * Math.PI / 180;
+              const dLon = (lon - prevLon) * Math.PI / 180;
+              const a = Math.sin(dLat / 2) ** 2 + Math.cos(prevLat * Math.PI / 180) * Math.cos(lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+              gpxDist += R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+            prevLat = lat;
+            prevLon = lon;
+          }
+        });
+
+        if (totalMeters <= 0 && gpxDist > 20) totalMeters = Math.round(gpxDist);
+        if (activeTimeSec <= 0 && firstTime && lastTime && lastTime > firstTime) {
+          activeTimeSec = (lastTime - firstTime) / 1000;
+        }
+        if (hrWeight === 0 && tpHrs.length > 0) {
+          hrSum = tpHrs.reduce((a, b) => a + b, 0);
+          hrWeight = tpHrs.length;
+          maxHr = Math.max(maxHr, ...tpHrs);
+        }
+      }
+
+      totalMeters = Math.round(totalMeters);
+      if (totalMeters <= 0) throw new Error('No swim distance found in TCX/GPX');
+
+      const activeLengths = Math.max(activeLapCount, Math.round(totalMeters / poolLen));
+      const pace100Sec = activeTimeSec > 0
+        ? Math.max(30, Math.min(360, (activeTimeSec / totalMeters) * 100))
+        : 92;
+      const strokesPerLen = totalStrokes > 0
+        ? Math.max(5, Math.min(50, Math.round(totalStrokes / Math.max(1, activeLengths))))
+        : 14;
+
+      const idTime = doc.querySelector('Activity Id, metadata time, Time, time')?.textContent || '';
+      let dateStr = new Date().toISOString().slice(0, 10);
+      if (idTime) {
+        const parsedDt = new Date(idTime.trim());
+        if (!isNaN(parsedDt.getTime())) dateStr = parsedDt.toISOString().slice(0, 10);
+      }
+
+      const metrics = computeSwimMetrics(pace100Sec, strokesPerLen, poolLen);
+      const avgHr = hrWeight > 0 ? Math.round(hrSum / hrWeight) : null;
+
+      return {
+        brand,
+        fileName,
+        date: dateStr,
+        meters: totalMeters,
+        activeTimeSec: Math.round(activeTimeSec || (totalMeters / 100) * pace100Sec),
+        paceSec: Math.round(pace100Sec),
+        paceFormatted: formatSecondsToPace(pace100Sec),
+        strokes: strokesPerLen,
+        poolLen,
+        activeLengths,
+        swolf: metrics.swolf,
+        strokeIndex: metrics.strokeIndex,
+        dps: Number(metrics.dps.toFixed(2)),
+        avgHr,
+        maxHr: maxHr > 0 ? maxHr : null,
+        stroke: 'freestyle',
+        zone: inferEnergyZoneFromPace(pace100Sec)
+      };
+    }
+
+    async function handleWatchFileSelected(fileList) {
+      const file = fileList && fileList[0];
+      if (!file) return;
+
+      const d = getWatchImportDict();
+      const nameLower = file.name.toLowerCase();
+
+      try {
+        let parsed;
+        if (nameLower.endsWith('.fit')) {
+          const buf = await file.arrayBuffer();
+          parsed = parseFitArrayBuffer(buf, file.name);
+        } else {
+          const txt = await file.text();
+          parsed = parseTcxOrGpxText(txt, file.name);
+        }
+
+        window.__lastParsedWatchWorkout = parsed;
+        renderWatchImportPreview(parsed);
+
+        if (typeof showToast === 'function') {
+          const msg = d.toastParsed
+            .replace('{brand}', parsed.brand)
+            .replace('{meters}', parsed.meters.toLocaleString())
+            .replace('{pace}', parsed.paceFormatted)
+            .replace('{swolf}', parsed.swolf);
+          showToast(msg, 'success');
+        }
+      } catch (err) {
+        if (typeof showToast === 'function') {
+          showToast(d.toastErr, 'warning');
+        }
+      }
+    }
+
+    function renderWatchImportPreview(parsed) {
+      const hosts = [
+        document.getElementById('watch-import-preview-today'),
+        document.getElementById('watch-import-preview-pool')
+      ].filter(Boolean);
+
+      const d = getWatchImportDict();
+      if (!parsed) {
+        hosts.forEach(h => { h.innerHTML = ''; });
+        return;
+      }
+
+      const mins = Math.floor(parsed.activeTimeSec / 60);
+      const secs = String(parsed.activeTimeSec % 60).padStart(2, '0');
+      const hrText = parsed.avgHr
+        ? `${parsed.avgHr}${parsed.maxHr ? ' / ' + parsed.maxHr : ''} bpm`
+        : '—';
+
+      const cardHtml = `
+        <div class="surface-subcard p-4 rounded-2xl border border-coastal-teal/40 space-y-3 mt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-coastal-teal text-white text-[11px] font-extrabold">${parsed.brand}</span>
+              <span class="text-xs font-mono font-bold text-main">${parsed.fileName}</span>
+              <span class="text-[11px] font-mono text-muted">• ${parsed.date} • ${parsed.poolLen}m</span>
+            </div>
+            <span class="text-xs font-mono font-bold text-coastal-sage">${mins}:${secs} active</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
+            <div class="surface-card p-2.5 rounded-xl">
+              <div class="text-[10px] text-muted font-bold">${d.lblDistance}</div>
+              <div class="font-mono font-extrabold text-sm text-main">${parsed.meters.toLocaleString()}m</div>
+            </div>
+            <div class="surface-card p-2.5 rounded-xl">
+              <div class="text-[10px] text-muted font-bold">${d.lblPace}</div>
+              <div class="font-mono font-extrabold text-sm text-coastal-teal">${parsed.paceFormatted}</div>
+            </div>
+            <div class="surface-card p-2.5 rounded-xl">
+              <div class="text-[10px] text-muted font-bold">${d.lblHr}</div>
+              <div class="font-mono font-extrabold text-sm text-rose-500">${hrText}</div>
+            </div>
+            <div class="surface-card p-2.5 rounded-xl">
+              <div class="text-[10px] text-muted font-bold">${d.lblLengths}</div>
+              <div class="font-mono font-extrabold text-sm text-main">${parsed.activeLengths} × ${parsed.poolLen}m</div>
+            </div>
+            <div class="surface-card p-2.5 rounded-xl">
+              <div class="text-[10px] text-muted font-bold">SWOLF</div>
+              <div class="font-mono font-extrabold text-sm text-coastal-teal">${parsed.swolf}</div>
+            </div>
+            <div class="surface-card p-2.5 rounded-xl">
+              <div class="text-[10px] text-muted font-bold">Stroke Index</div>
+              <div class="font-mono font-extrabold text-sm text-coastal-sage">${parsed.strokeIndex.toFixed(2)}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="saveImportedWatchWorkout()" class="px-4 py-2 rounded-xl bg-coastal-teal hover:bg-coastal-tealHover text-white text-xs font-extrabold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>${d.btnSaveLog}</span>
+            </button>
+            <button type="button" onclick="applyImportedToPoolForm()" class="px-3.5 py-2 rounded-xl surface-card border border-soft text-xs font-bold text-main hover:border-coastal-teal transition">
+              ${d.btnFillForm}
+            </button>
+            <button type="button" onclick="renderWatchImportPreview(null)" class="px-3 py-2 rounded-xl text-xs font-semibold text-muted hover:text-main transition">
+              ${d.btnDiscard}
+            </button>
+          </div>
+        </div>
+      `;
+
+      hosts.forEach(h => { h.innerHTML = cardHtml; });
+    }
+
+    function saveImportedWatchWorkout() {
+      const p = window.__lastParsedWatchWorkout;
+      if (!p) return;
+
+      const entry = {
+        id: 'watch_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: p.date,
+        meters: p.meters,
+        paceSec: p.paceSec,
+        paceFormatted: p.paceFormatted,
+        strokes: p.strokes,
+        poolLen: p.poolLen,
+        swolf: p.swolf,
+        strokeIndex: p.strokeIndex,
+        dps: p.dps,
+        zone: p.zone,
+        stroke: `${p.stroke} • ${p.brand}`,
+        avgHr: p.avgHr,
+        maxHr: p.maxHr
+      };
+
+      const logs = loadWorkoutLogs();
+      logs.unshift(entry);
+      logs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      persistWorkoutLogs(logs);
+
+      renderWorkoutDiaryList();
+      renderTodayProgressBars();
+      renderWatchImportPreview(null);
+
+      const d = getLogDict();
+      if (typeof showToast === 'function') {
+        const msg = d.toastSaved
+          .replace('{meters}', p.meters.toLocaleString())
+          .replace('{swolf}', p.swolf)
+          .replace('{si}', p.strokeIndex.toFixed(2));
+        showToast(msg, 'success');
+      }
+    }
+
+    function applyImportedToPoolForm() {
+      const p = window.__lastParsedWatchWorkout;
+      if (!p) return;
+      if (typeof switchTab === 'function') switchTab('pool');
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setV('log-inp-date', p.date);
+      setV('log-inp-meters', p.meters);
+      setV('log-inp-pace', p.paceFormatted);
+      setV('log-inp-strokes', p.strokes);
+      setV('log-sel-zone', p.zone);
+      setV('sel-pool-len', p.poolLen);
+      updateLogFormPreview();
+    }
+
+    function mountWatchFileImporter() {
+      const d = getWatchImportDict();
+
+      // 1. Mount dropzone inside Today -> Wearable Ecosystem Sync card
+      const wearablesGrid = document.getElementById('wearables-grid');
+      const wearableCard = wearablesGrid ? wearablesGrid.parentElement : null;
+      if (wearableCard) {
+        let host = document.getElementById('blswim-watch-file-importer');
+        if (!host) {
+          host = document.createElement('div');
+          host.id = 'blswim-watch-file-importer';
+          host.className = 'mt-4 pt-4 border-t border-soft';
+          wearableCard.appendChild(host);
+        }
+
+        host.innerHTML = `
+          <div id="watch-dropzone"
+               ondragover="event.preventDefault(); this.classList.add('border-coastal-teal','bg-coastal-tealTint/40')"
+               ondragleave="this.classList.remove('border-coastal-teal','bg-coastal-tealTint/40')"
+               ondrop="event.preventDefault(); this.classList.remove('border-coastal-teal','bg-coastal-tealTint/40'); handleWatchFileSelected(event.dataTransfer.files)"
+               class="border-2 border-dashed border-soft rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 transition">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-coastal-tealTint text-coastal-teal flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-file-waveform"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-main">${d.dropTitle}</div>
+                <div class="text-[11px] text-muted mt-0.5">${d.dropSub}</div>
+              </div>
+            </div>
+            <label class="px-4 py-2 rounded-xl bg-coastal-teal hover:bg-coastal-tealHover text-white text-xs font-extrabold cursor-pointer transition shrink-0 flex items-center gap-2">
+              <i class="fa-solid fa-upload"></i>
+              <span>${d.btnBrowse}</span>
+              <input type="file" accept=".fit,.tcx,.gpx,.xml" onchange="handleWatchFileSelected(this.files); this.value=''" class="hidden">
+            </label>
+          </div>
+          <div id="watch-import-preview-today"></div>
+        `;
+      }
+
+      // 2. Also add quick Import button inside Pool Lab Diary header
+      const diaryModule = document.getElementById('blswim-workout-diary-module');
+      if (diaryModule && !document.getElementById('pool-watch-import-bar')) {
+        const bar = document.createElement('div');
+        bar.id = 'pool-watch-import-bar';
+        bar.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-soft">
+            <span class="text-[11px] text-muted"><i class="fa-solid fa-watch-fitness text-coastal-teal mr-1"></i> Garmin • Apple Watch • COROS • Polar</span>
+            <label class="px-3.5 py-1.5 rounded-xl surface-subcard border border-soft hover:border-coastal-teal text-xs font-extrabold text-main cursor-pointer transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-import text-coastal-teal"></i>
+              <span>${d.btnPoolImport}</span>
+              <input type="file" accept=".fit,.tcx,.gpx,.xml" onchange="handleWatchFileSelected(this.files); this.value=''" class="hidden">
+            </label>
+          </div>
+          <div id="watch-import-preview-pool"></div>
+        `;
+        const firstCard = diaryModule.querySelector('.surface-card');
+        if (firstCard) firstCard.appendChild(bar);
+      }
+
+      if (window.__lastParsedWatchWorkout) {
+        renderWatchImportPreview(window.__lastParsedWatchWorkout);
+      }
+    }
 
     function renderAllViews() {
       applyEyeTheme();
@@ -6818,6 +7652,7 @@ const SCIENCE_VAULT_I18N = {
       computeStrokeEfficiency();
       generateWorkout();
       mountWorkoutDiaryPanel();
+      mountWatchFileImporter();
       renderTodayProgressBars();
       renderBiomechUI();
       renderDrylandPrograms();
@@ -6852,6 +7687,6 @@ const SCIENCE_VAULT_I18N = {
       renderAllViews();
       requestAnimationFrame(drawBiomechFrame);
     });
-</script>
+  </script>
 </body>
 </html>
