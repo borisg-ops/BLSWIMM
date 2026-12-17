@@ -8058,5 +8058,291 @@ const SCIENCE_VAULT_I18N = {
       }
     })();
   </script>
+  <script>
+    // -----------------------------------------------------------------------
+    // BLSWIM CLOUD SYNC + POLAR ACCESSLINK OAUTH & LIVE SYNC
+    // -----------------------------------------------------------------------
+    var BLSWIM_SB_URL = 'https://qyrvhadloltgpglmjdxp.supabase.co';
+    var BLSWIM_SB_KEY = 'sb_publishable_y9ErayC_tI1NgaplMEhuBQ_0CCpiWTO';
+    var sbClient = window.sbClient || null;
+    window.__sbCurrentUser = window.__sbCurrentUser || null;
+    window.__connectedProviders = window.__connectedProviders || new Set();
+
+    function initBlswimSupabaseClient() {
+      if (sbClient) return sbClient;
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        sbClient = window.supabase.createClient(BLSWIM_SB_URL, BLSWIM_SB_KEY);
+        window.sbClient = sbClient;
+        bindBlswimAuthListeners();
+      }
+      return sbClient;
+    }
+
+    (function ensureSupabaseSdkLoaded() {
+      if (initBlswimSupabaseClient()) return;
+      if (document.querySelector('script[data-blswim-sb="1"]')) return;
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.setAttribute('data-blswim-sb', '1');
+      s.onload = function() {
+        initBlswimSupabaseClient();
+        mountSupabaseCloudBar();
+      };
+      document.head.appendChild(s);
+    })();
+
+    function mountSupabaseCloudBar() {
+      var container = document.getElementById('view-today') || document.querySelector('main');
+      if (!container) return;
+
+      var bar = document.getElementById('blswim-cloud-sync-bar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'blswim-cloud-sync-bar';
+        bar.className = 'mb-5 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/70 text-white flex flex-wrap items-center justify-between gap-3 shadow-lg';
+        container.prepend(bar);
+      }
+
+      var user = window.__sbCurrentUser;
+      if (user) {
+        bar.innerHTML =
+          '<div class="flex items-center gap-2.5 text-xs font-bold">' +
+            '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>' +
+            '<span>Cloud Sync активен: <span class="text-sky-300">' + user.email + '</span></span>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2" id="blswim-cloud-actions">' +
+            '<button type="button" onclick="pullLogsFromSupabase()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold transition">Синхронизирай</button>' +
+            '<button type="button" onclick="signOutBlswimCloud()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">Изход</button>' +
+          '</div>';
+        renderPolarConnectButton();
+      } else {
+        bar.innerHTML =
+          '<div class="flex items-center gap-2 text-xs font-bold">' +
+            '<i class="fa-solid fa-cloud text-sky-400"></i>' +
+            '<span>BLSwim Cloud & Watch Sync</span>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<input id="blswim-cloud-email" type="email" placeholder="Твоят имейл..." class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400" />' +
+            '<button type="button" onclick="signInBlswimCloud()" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition">Вход с линк</button>' +
+          '</div>';
+      }
+    }
+
+    async function signInBlswimCloud() {
+      var client = initBlswimSupabaseClient();
+      if (!client) return;
+      var inp = document.getElementById('blswim-cloud-email');
+      var email = (inp && inp.value ? inp.value : '').trim();
+      if (!email || email.indexOf('@') === -1) {
+        if (typeof showToast === 'function') showToast('Въведи валиден имейл адрес.', 'warning');
+        return;
+      }
+      var res = await client.auth.signInWithOtp({
+        email: email,
+        options: { emailRedirectTo: window.location.origin }
+      });
+      if (res.error) {
+        if (typeof showToast === 'function') showToast('Грешка при вход: ' + res.error.message, 'warning');
+      } else {
+        if (typeof showToast === 'function') showToast('Изпратихме линк за вход на имейла ти! Провери пощата си.', 'success');
+      }
+    }
+
+    async function signOutBlswimCloud() {
+      var client = initBlswimSupabaseClient();
+      if (!client) return;
+      await client.auth.signOut();
+      window.__sbCurrentUser = null;
+      window.__connectedProviders = new Set();
+      mountSupabaseCloudBar();
+    }
+
+    async function pullLogsFromSupabase() {
+      var client = initBlswimSupabaseClient();
+      if (!client || !window.__sbCurrentUser) return;
+      var res = await client
+        .from('workout_logs')
+        .select('*')
+        .eq('user_id', window.__sbCurrentUser.id)
+        .order('date', { ascending: false });
+
+      if (Array.isArray(res.data) && typeof state !== 'undefined' && Array.isArray(state.logs)) {
+        state.logs = res.data.map(function(r) {
+          return {
+            id: r.id,
+            date: r.date,
+            meters: r.meters,
+            paceSec: r.pace_sec,
+            paceFormatted: r.pace_formatted,
+            strokes: r.strokes,
+            poolLen: r.pool_len,
+            swolf: r.swolf,
+            strokeIndex: r.stroke_index,
+            dps: r.dps,
+            zone: r.zone,
+            stroke: r.stroke
+          };
+        });
+        if (typeof saveState === 'function') saveState();
+        if (typeof renderAllViews === 'function') renderAllViews();
+      }
+    }
+
+    async function connectWearableProvider(provider) {
+      var client = initBlswimSupabaseClient();
+      if (!client || !window.__sbCurrentUser) {
+        if (typeof showToast === 'function') {
+          showToast('Първо влез с имейл в BLSwim Cloud Sync, за да свържеш часовника си.', 'warning');
+        }
+        return;
+      }
+
+      if (provider !== 'polar') {
+        if (typeof showToast === 'function') {
+          showToast('Очаква се одобрение за ' + provider.toUpperCase() + ' — използвай .FIT / .TCX импорт или Polar Live Sync.', 'info');
+        }
+        return;
+      }
+
+      var sessionRes = await client.auth.getSession();
+      var token = sessionRes.data && sessionRes.data.session ? sessionRes.data.session.access_token : '';
+      var fnRes = await client.functions.invoke('wearable-oauth', {
+        body: { provider: 'polar' },
+        headers: { Authorization: 'Bearer ' + token }
+      });
+
+      if (fnRes.error || !fnRes.data || !fnRes.data.url) {
+        if (typeof showToast === 'function') showToast('Грешка при стартиране на Polar OAuth връзката.', 'warning');
+        return;
+      }
+      window.location.href = fnRes.data.url;
+    }
+
+    async function refreshWearableConnectionsUI() {
+      var client = initBlswimSupabaseClient();
+      if (!client || !window.__sbCurrentUser) return;
+      var connRes = await client
+        .from('wearable_connections')
+        .select('provider, last_sync_at')
+        .eq('user_id', window.__sbCurrentUser.id);
+
+      window.__connectedProviders = new Set((connRes.data || []).map(function(r) { return r.provider; }));
+      renderPolarConnectButton();
+
+      var bioRes = await client
+        .from('biometric_logs')
+        .select('*')
+        .eq('user_id', window.__sbCurrentUser.id)
+        .order('date', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      var bio = bioRes.data;
+      if (bio && typeof state !== 'undefined') {
+        if (bio.hrv) { state.hrv = bio.hrv; var elH = document.getElementById('inp-hrv'); if (elH) elH.value = bio.hrv; }
+        if (bio.rhr) { state.rhr = bio.rhr; var elR = document.getElementById('inp-rhr'); if (elR) elR.value = bio.rhr; }
+        if (bio.sleep_hours) { state.sleep = Number(bio.sleep_hours); var elS = document.getElementById('inp-sleep'); if (elS) elS.value = bio.sleep_hours; }
+        if (typeof updateBiometrics === 'function') updateBiometrics();
+      }
+    }
+
+    function renderPolarConnectButton() {
+      var actions = document.getElementById('blswim-cloud-actions');
+      if (!actions) return;
+
+      var btn = document.getElementById('btn-polar-live-connect');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'btn-polar-live-connect';
+        btn.type = 'button';
+        btn.onclick = function() { connectWearableProvider('polar'); };
+        actions.prepend(btn);
+      }
+
+      if (window.__connectedProviders.has('polar')) {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs font-extrabold flex items-center gap-1.5';
+        btn.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Polar Live Connected</span>';
+      } else {
+        btn.className = 'px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition flex items-center gap-1.5';
+        btn.innerHTML = '<i class="fa-solid fa-heart-pulse"></i><span>Connect Polar</span>';
+      }
+    }
+
+    function startWearableRealtimeSync() {
+      var client = initBlswimSupabaseClient();
+      if (!client || !window.__sbCurrentUser || window.__wearableRtStarted) return;
+      window.__wearableRtStarted = true;
+      var uid = window.__sbCurrentUser.id;
+
+      client
+        .channel('blswim-polar-realtime')
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'biometric_logs',
+          filter: 'user_id=eq.' + uid
+        }, function(payload) {
+          var b = payload.new;
+          if (!b || typeof state === 'undefined') return;
+          if (b.hrv) { state.hrv = b.hrv; var elH = document.getElementById('inp-hrv'); if (elH) elH.value = b.hrv; }
+          if (b.rhr) { state.rhr = b.rhr; var elR = document.getElementById('inp-rhr'); if (elR) elR.value = b.rhr; }
+          if (typeof updateBiometrics === 'function') updateBiometrics();
+          if (typeof showToast === 'function') {
+            showToast('Polar Live Sync: HRV ' + (b.hrv || '—') + 'ms • RHR ' + (b.rhr || '—') + 'bpm', 'success');
+          }
+        })
+        .on('postgres_changes', {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'workout_logs',
+          filter: 'user_id=eq.' + uid
+        }, function() {
+          pullLogsFromSupabase();
+          if (typeof showToast === 'function') {
+            showToast('Нова плувна тренировка пристигна автоматично от Polar!', 'success');
+          }
+        })
+        .subscribe();
+    }
+
+    function bindBlswimAuthListeners() {
+      if (!sbClient || window.__blswimAuthBound) return;
+      window.__blswimAuthBound = true;
+
+      sbClient.auth.getSession().then(function(res) {
+        var session = res.data ? res.data.session : null;
+        if (session && session.user) {
+          window.__sbCurrentUser = session.user;
+          mountSupabaseCloudBar();
+          pullLogsFromSupabase();
+          refreshWearableConnectionsUI();
+          startWearableRealtimeSync();
+        }
+      });
+
+      sbClient.auth.onAuthStateChange(function(_event, session) {
+        window.__sbCurrentUser = session && session.user ? session.user : null;
+        mountSupabaseCloudBar();
+        if (session && session.user) {
+          pullLogsFromSupabase();
+          refreshWearableConnectionsUI();
+          startWearableRealtimeSync();
+        }
+      });
+    }
+
+    (function checkWearableOAuthRedirect() {
+      var p = new URLSearchParams(window.location.search);
+      var connected = p.get('connected');
+      var err = p.get('wearable_error');
+      if (connected && typeof showToast === 'function') {
+        setTimeout(function() { showToast(connected.toUpperCase() + ' е свързан! Живата синхронизация на плувания и HRV вече е активна.', 'success'); }, 500);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else if (err && typeof showToast === 'function') {
+        setTimeout(function() { showToast('Wearable OAuth грешка: ' + err, 'warning'); }, 500);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    })();
+  </script>
 </body>
 </html>
